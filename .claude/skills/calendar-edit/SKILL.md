@@ -5,12 +5,12 @@ description: Edit the CSSE 417 course calendar table in the root README.md — a
 
 # Editing the course calendar
 
-The calendar is the Markdown table under `## Calendar` in the root `README.md`. Columns: `Day | Date | Focus for the class day | References and links`.
+The calendar is the Markdown table under `## 📅 Calendar` in the root `README.md`. Columns: `Day | Date | Daily Content`. Daily Content lists the day's topics first, then its links (slides, assignments, due items).
 
 ## Row types
 
-- **Meeting row:** `| 21 | Tuesday<br>Jan 19 | focus | links |`. Day is the meeting count (1..39). Date is the full weekday name, then `<br>`, then the abbreviated month and day (Nov, Dec, Jan, Feb).
-- **Week divider:** `| **Week N** | | | |`, placed before the first meeting of each week.
+- **Meeting row:** `| 21 | Tuesday<br>Jan 19 | • topic<br>• 🎞️ [slides](...) |`. Day is the meeting count (1..39). Date is the full weekday name, then `<br>`, then the abbreviated month and day (Nov, Dec, Jan, Feb).
+- **Week divider:** `| **Week N** | | |`, placed before the first meeting of each week.
 - **Special rows:** `**Holiday Break**`, the MLK no-class row (blank Day cell), and `**Finals Week**`. These don't get Day numbers.
 - **Institutional notes** go in italics after another `<br>` in the Date cell (e.g. `*Last day to add a class*`).
 
@@ -18,7 +18,8 @@ The calendar is the Markdown table under `## Calendar` in the root `README.md`. 
 
 - Separate multiple items in a cell with `<br>`, starting each with `• `. Markdown tables can't hold real lists.
 - Use relative links: `[Project 1](Labs/Project_1_Podcast_Agent.md)`, `[Slides](Slides/Day05_Embeddings.md)`.
-- Write due items as `**Due:** ...` and assignments as `**Assign:** ...` so they stand out.
+- Write due items as `⏰ **Due:** ...` and assignments as `📌 **Assign:** ...` so they stand out.
+- Prefix lecture slide links with `🎞️ `, e.g. `• 🎞️ [Embeddings slides](Slides/...)`.
 - Escape any literal `|` inside a cell as `\|`.
 
 ## Procedure

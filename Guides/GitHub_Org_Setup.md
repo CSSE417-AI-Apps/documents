@@ -19,10 +19,8 @@ Next guides:
 
 These rules apply to every project, all term:
 
-1. **All code goes in a git repo in the CSSE417-AI-Apps org.** No personal repos, and no code that lives only on your laptop.
-2. **All repos are public.**
-3. **Nothing goes into `main` without a pull request (PR) that a teammate approves.** You can't approve your own PR.
-4. **Humans commit, push and create PRs, using GitHub Desktop.** Claude Code writes and fixes code, explains diffs, resolves merge conflicts and drafts review comments. Claude Code does **not** commit, push, or create, approve or merge PRs.
+1. **Nothing goes into `main` without a pull request (PR) that a teammate approves.** You can't approve your own PR.
+2. **Humans commit, push and create PRs.** We recommend GitHub Desktop for this. Claude Code writes and fixes code, explains diffs, resolves merge conflicts and drafts review comments. Claude Code does **not** commit, push, or create, approve or merge PRs.
 
 Why: code review is one of the most important habits a software engineer has, and it matters more when an AI writes much of the code. Your approval says "I read this and I vouch for it."
 
@@ -46,10 +44,13 @@ All course repos are public, and every commit records an email address. Use GitH
 ## 3. Join the CSSE417-AI-Apps org
 
 1. Go to Moodle and add your GitHub username to the team sign-up spreadsheet.
-2. You'll get an email invitation from GitHub. Accept it, or go to [github.com/orgs/CSSE417-AI-Apps/invitation](https://github.com/orgs/CSSE417-AI-Apps/invitation) while signed in.
-3. Check that you can see the org's repos at [github.com/CSSE417-AI-Apps](https://github.com/CSSE417-AI-Apps).
+2. Wait for Dr. Fisher to invite you. Invitations are sent by hand to everyone on the spreadsheet, so it may take a day or so. You'll be invited straight onto your **team** in the org, which is how your team gets access to its repos.
+3. You'll get an email invitation from GitHub. Accept it, or go to [github.com/orgs/CSSE417-AI-Apps/invitation](https://github.com/orgs/CSSE417-AI-Apps/invitation) while signed in.
+4. Check that you can see the org's repos at [github.com/CSSE417-AI-Apps](https://github.com/CSSE417-AI-Apps).
 
 ## 4. Install GitHub Desktop
+
+GitHub Desktop is the recommended way to commit, push and start PRs in this course. You're welcome to use the `git` command line or VS Code's Source Control view instead, but the guides show GitHub Desktop.
 
 1. Download and install GitHub Desktop from [desktop.github.com](https://desktop.github.com).
 2. Sign in to GitHub.com:
@@ -64,10 +65,20 @@ All course repos are public, and every commit records an email address. Use GitH
 
 ## 5. Clone the course documents repo
 
-1. In GitHub Desktop: **File → Clone repository → GitHub.com**.
-2. Pick **CSSE417-AI-Apps/documents** and choose where to save it.
+The documents repo is public, so you can clone it right now, even before your org invitation arrives.
+
+1. In GitHub Desktop: **File → Clone repository → URL**.
+2. Paste `https://github.com/CSSE417-AI-Apps/documents` and choose where to save it.
 3. Click **Clone**, then **Repository → Open in Visual Studio Code**.
+
+(Once you've joined the org, the course repos also show up in the **GitHub.com** tab of that same Clone dialog.)
 
 To get Dr. Fisher's latest updates later, click **Fetch origin**, then **Pull origin**.
 
 You're done when you're a member of the org, GitHub Desktop is signed in and uses your noreply email, and the documents repo is cloned.
+
+---
+
+## Next →
+
+[Making a new repo](GitHub_New_Repo.md): what to do every time your team starts a project

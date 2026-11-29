@@ -1,68 +1,67 @@
-# CSSE 417: Designing and Building AI Systems
+<img src="images/csse417_banner.svg" width="900" alt="CSSE 417: Designing and Building AI Systems, Winter 2026-27, Rose-Hulman, Dr. Fisher">
 
-Winter 2026-2027 · Rose-Hulman Institute of Technology · Dr. Fisher
+## Quick Links
 
-Quick links:
-- Syllabus *(TODO: add link)*
-- [Claude Pro setup](Guides/Claude_Pro_Setup.md) (do this before Day 2)
-- GitHub setup: [join the course org](Guides/GitHub_Org_Setup.md) · [make a new repo](Guides/GitHub_New_Repo.md) · [GitHub MCP](Guides/GitHub_MCP_Setup.md) · [PR workflow](Guides/GitHub_PR_Workflow.md)
-- Google Cloud credits setup *(coming soon)*
-- [Labs and projects](Labs/)
-- [Lecture slides](Slides/)
+&emsp;&emsp;📜 [Syllabus](https://moodle.rose-hulman.edu/mod/book/view.php?id=5766744) (on Moodle)<br>
+&emsp;&emsp;<img src="images/claude_spark.svg" width="16" alt="Claude"> [Claude Pro setup](Guides/Claude_Pro_Setup.md)<br>
+&emsp;&emsp;<img src="images/github_mark.svg" width="16" alt="GitHub"> GitHub setup: [join the course org](Guides/GitHub_Org_Setup.md) · [make a new repo](Guides/GitHub_New_Repo.md) · [GitHub MCP](Guides/GitHub_MCP_Setup.md) · [PR workflow](Guides/GitHub_PR_Workflow.md)<br>
+&emsp;&emsp;☁️ Google Cloud credits setup *(coming soon)*<br>
+&emsp;&emsp;🛠️ [Labs and projects](Labs/)<br>
+&emsp;&emsp;🎞️ [Lecture slides](Slides/)
 
 ## Calendar
 
-| Day | Date | Focus for the class day | References and links |
-|:---:|:---:|---|---|
-| **Week 1** | | | |
-| 1 | Monday<br>Nov 30 | • Course introduction<br>• Introduce Project 0: Git Workflow<br>• Introduce Project 1: Podcast Agent | • [Course intro slides](Slides/Day01_Course_Intro.md)<br>• **Assign:** [Project 0 instructions](Labs/Project_0_Git_Workflow.md)<br>• [Project 1 instructions](Labs/Project_1_Podcast_Agent.md) |
-| 2 | Tuesday<br>Dec 1 | • Chunking and vector search | • [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md)<br>• **Due:** [Claude Pro setup](Guides/Claude_Pro_Setup.md) |
-| 3 | Thursday<br>Dec 3 |  | • **Due:** [Project 0: Git Workflow](Labs/Project_0_Git_Workflow.md) |
-| 4 | Friday<br>Dec 4<br>*Last day to add a class* | • Flask app and generative text | • [Flask app and generative text slides](Slides/P1_Podcast_Search/Phase_1_Flask_App_and_Generative_Text.md) |
-| **Week 2** | | | |
-| 5 | Monday<br>Dec 7 |  | |
-| 6 | Tuesday<br>Dec 8 | • Firebase app using Google Cloud | • [Firebase app using GCP slides](Slides/P1_Podcast_Search/Phase_2_Firebase_App_Using_GCP.md) |
-| 7 | Thursday<br>Dec 10 |  | |
-| 8 | Friday<br>Dec 11 |  | |
-| **Week 3** | | | |
-| 9 | Monday<br>Dec 14 |  | |
-| 10 | Tuesday<br>Dec 15 |  | |
-| 11 | Thursday<br>Dec 17 |  | |
-| 12 | Friday<br>Dec 18 |  | |
-| **Holiday Break** | | *No class Dec 21 – Jan 1. Classes resume Monday Jan 4.* | |
-| **Week 4** | | | |
-| 13 | Monday<br>Jan 4 |  | |
-| 14 | Tuesday<br>Jan 5 |  | |
-| 15 | Thursday<br>Jan 7 |  | |
-| 16 | Friday<br>Jan 8 |  | |
-| **Week 5** | | | |
-| 17 | Monday<br>Jan 11 |  | |
-| 18 | Tuesday<br>Jan 12 |  | |
-| 19 | Thursday<br>Jan 14 |  | |
-| 20 | Friday<br>Jan 15 |  | |
-| **Week 6** | | | |
-| | Monday<br>Jan 18 | *No class: Martin Luther King, Jr. Day* | |
-| 21 | Tuesday<br>Jan 19 |  | |
-| 22 | Thursday<br>Jan 21 |  | |
-| 23 | Friday<br>Jan 22 |  | |
-| **Week 7** | | | |
-| 24 | Monday<br>Jan 25 |  | |
-| 25 | Tuesday<br>Jan 26 |  | |
-| 26 | Thursday<br>Jan 28 |  | |
-| 27 | Friday<br>Jan 29 |  | |
-| **Week 8** | | | |
-| 28 | Monday<br>Feb 1 |  | |
-| 29 | Tuesday<br>Feb 2 |  | |
-| 30 | Thursday<br>Feb 4 |  | |
-| 31 | Friday<br>Feb 5<br>*Last day to drop (W)* |  | |
-| **Week 9** | | | |
-| 32 | Monday<br>Feb 8 |  | |
-| 33 | Tuesday<br>Feb 9 |  | |
-| 34 | Thursday<br>Feb 11 |  | |
-| 35 | Friday<br>Feb 12 |  | |
-| **Week 10** | | | |
-| 36 | Monday<br>Feb 15 |  | |
-| 37 | Tuesday<br>Feb 16 |  | |
-| 38 | Thursday<br>Feb 18 |  | |
-| 39 | Friday<br>Feb 19 |  | |
-| **Finals Week** | Feb 22–25 | *Final exam period* | |
+| Day | Date | Content |
+|:---:|:---:|---|
+| **Week 1** | | |
+| 1 | Monday<br>Nov 30 | • Course introduction<br>• Introduce Project 0: Git Workflow<br>• Introduce Project 1: Podcast Agent<br>• 🎞️ [Course intro slides](Slides/Day01_Course_Intro.md)<br>• 📌 **Assign:** [Project 0 instructions](Labs/Project_0_Git_Workflow.md)<br>• [Project 1 instructions](Labs/Project_1_Podcast_Agent.md) |
+| 2 | Tuesday<br>Dec 1 | • Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md)<br>• ⏰ **Due:** [Claude Pro setup](Guides/Claude_Pro_Setup.md) |
+| 3 | Thursday<br>Dec 3 | • ⏰ **Due:** [Project 0: Git Workflow](Labs/Project_0_Git_Workflow.md) |
+| 4 | Friday<br>Dec 4 | • Flask app and generative text<br>• 🎞️ [Flask app and generative text slides](Slides/P1_Podcast_Search/Phase_1_Flask_App_and_Generative_Text.md) |
+| **Week 2** | | |
+| 5 | Monday<br>Dec 7 | |
+| 6 | Tuesday<br>Dec 8 | • Firebase app using Google Cloud<br>• 🎞️ [Firebase app using GCP slides](Slides/P1_Podcast_Search/Phase_2_Firebase_App_Using_GCP.md) |
+| 7 | Thursday<br>Dec 10 | |
+| 8 | Friday<br>Dec 11 | |
+| **Week 3** | | |
+| 9 | Monday<br>Dec 14 | |
+| 10 | Tuesday<br>Dec 15 | |
+| 11 | Thursday<br>Dec 17 | |
+| 12 | Friday<br>Dec 18 | |
+| 🎄 **Holiday Break** | | *No class Dec 21 – Jan 1. Classes resume Monday Jan 4.* |
+| **Week 4** | | |
+| 13 | Monday<br>Jan 4 | |
+| 14 | Tuesday<br>Jan 5 | |
+| 15 | Thursday<br>Jan 7 | |
+| 16 | Friday<br>Jan 8 | |
+| **Week 5** | | |
+| 17 | Monday<br>Jan 11 | |
+| 18 | Tuesday<br>Jan 12 | |
+| 19 | Thursday<br>Jan 14 | |
+| 20 | Friday<br>Jan 15 | |
+| **Week 6** | | |
+| | Monday<br>Jan 18 | 🕊️ *No class: Martin Luther King, Jr. Day* |
+| 21 | Tuesday<br>Jan 19 | |
+| 22 | Thursday<br>Jan 21 | |
+| 23 | Friday<br>Jan 22 | |
+| **Week 7** | | |
+| 24 | Monday<br>Jan 25 | |
+| 25 | Tuesday<br>Jan 26 | |
+| 26 | Thursday<br>Jan 28 | |
+| 27 | Friday<br>Jan 29 | |
+| **Week 8** | | |
+| 28 | Monday<br>Feb 1 | |
+| 29 | Tuesday<br>Feb 2 | |
+| 30 | Thursday<br>Feb 4 | |
+| 31 | Friday<br>Feb 5<br>*Last day to drop (W)* | |
+| **Week 9** | | |
+| 32 | Monday<br>Feb 8 | |
+| 33 | Tuesday<br>Feb 9 | |
+| 34 | Thursday<br>Feb 11 | |
+| 35 | Friday<br>Feb 12 | |
+| **Week 10** | | |
+| 36 | Monday<br>Feb 15 | |
+| 37 | Tuesday<br>Feb 16 | |
+| 38 | Thursday<br>Feb 18 | |
+| 39 | Friday<br>Feb 19 | |
+| 🎓 **Finals Week** | Feb 22–25 | *Final exam period* |

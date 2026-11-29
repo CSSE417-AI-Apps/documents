@@ -37,19 +37,19 @@ A large part of this course is learning to build software *with* an AI agent, no
 3. Select **monthly** billing and complete the checkout.
 4. Confirm your plan shows **Pro** under **Settings → Billing**.
 
-> Already on Claude Max? That also works. A free account does **not** include Claude Code.
+> Already on Claude Max? That also works, but a free account does **not** include Claude Code.
 
 ---
 
 ## 2. Install the Claude Code extension
 
-You need VS Code **1.94 or newer**. Check under **Code → About Visual Studio Code** (Mac) or **Help → About** (Windows).
-
 1. Open VS Code.
-2. Open the Extensions view: `Cmd+Shift+X` (Mac) or `Ctrl+Shift+X` (Windows/Linux).
+2. Click the **Extensions** icon <img src="images/vscode_extensions_icon.svg" width="18" alt="Extensions icon"> in the left sidebar.
 3. Search for **Claude Code**.
-4. Install the one published by **Anthropic** (ID: `anthropic.claude-code`). There are lookalike extensions, so check the publisher.
-5. If it doesn't appear after installing, open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **Developer: Reload Window**.
+4. Install **Claude Code for VS Code** by **Anthropic** (ID: `anthropic.claude-code`). There are lookalike extensions, so check the publisher.
+5. When the install finishes, look for the orange Claude spark <img src="../images/claude_spark.svg" width="16" alt="Claude spark icon"> in the left sidebar, next to the Extensions icon. That's where you'll open Claude Code.
+   - Don't see the spark? Open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **Developer: Reload Window**.
+6. VS Code may also have a **Copilot Chat** panel open on the right side of the window. VS Code ships with Copilot built in, and this course uses Claude instead. Close that panel with its **X** so it doesn't get confused with Claude Code.
 
 ---
 
@@ -89,7 +89,9 @@ Why does @app.py#20-35 crash when the list is empty?
 ```
 
 - `Option+K` (Mac) / `Alt+K` (Windows/Linux) inserts an `@` reference to your current selection, line numbers included.
-- `@terminal:<name>` gives Claude a terminal's output, so you don't have to copy and paste error messages.
+- `@terminal:<name>` gives Claude a terminal's output, so you don't have to copy and paste error messages. To make it reliable:
+  1. Right-click the terminal's tab, choose **Rename**, and give it a unique name (e.g. `forclaude`). The default `zsh` or `bash` name often matches the wrong terminal, or opens a new empty one.
+  2. Type `@terminal:forclaude` in your prompt. The popup will say **No files found**. Ignore it and send your message anyway.
 - You can paste screenshots straight into the prompt box.
 
 ### Permission modes: how much Claude does on its own
@@ -107,12 +109,18 @@ The mode shows at the bottom of the prompt box. Click it to change it.
 
 ### Slash commands
 
-Type `/` in the prompt box to see the commands. Useful ones:
+Type `/` in the prompt box to see the commands. A slash command must be the **only thing in the prompt**: type it and press Enter, with nothing else in the message.
 
-- `/init`: Claude reads your project and writes a `CLAUDE.md` file describing it (see below).
+**Try these four now:**
+
 - `/usage`: see how much of your Pro usage limit you've used.
 - `/model`: switch which Claude model you're using.
-- `/btw`: ask a quick side question without adding it to the conversation.
+- `/btw`: ask a quick side question. The question and answer stay out of your main conversation, so they don't clutter it or use up its context.
+- `/clear`: wipe the conversation and start fresh. Use it whenever you switch to a new task. Old, unrelated conversation confuses Claude and burns through your usage limit.
+
+Good to know about, but you won't need it in this class:
+
+- `/init`: Claude reads a project's code and writes a `CLAUDE.md` file describing it (see below). It's useful when you join an existing codebase that has no `CLAUDE.md` yet. That won't happen in this course, because every repo you work in here will already have one or you'll write it yourself.
 
 ### `CLAUDE.md`: give Claude standing instructions
 
@@ -133,7 +141,7 @@ A **skill** is a set of instructions for a task you do over and over, saved in `
 
 Pro has usage limits that reset every few hours. To make them last:
 
-- Start a **new conversation** for each new task. Long conversations use more of your limit.
+- Start a **new conversation** (or `/clear`) for each new task. Long conversations use more of your limit.
 - Be specific: point at files with `@` instead of saying "look through everything."
 - Check `/usage` if you're about to start a big task.
 
@@ -141,12 +149,11 @@ Pro has usage limits that reset every few hours. To make them last:
 
 ## 5. Practice: explore this course repo with Claude
 
-1. Clone this repo and open it in VS Code:
-
-   ```bash
-   git clone https://github.com/CSSE417-AI-Apps/documents.git
-   code documents
-   ```
+1. Clone this repo and open it in VS Code. There are several ways to clone (the `git` command line, VS Code, GitHub Desktop). Use **GitHub Desktop** here so you get used to it, because this course uses it to start pull requests, review diffs and more.
+   - Install it from [desktop.github.com](https://desktop.github.com) and sign in (full setup is in [GitHub org setup, step 4](GitHub_Org_Setup.md#4-install-github-desktop)).
+   - **File → Clone repository → URL**, paste `https://github.com/CSSE417-AI-Apps/documents`, choose where to save it, and click **Clone**.
+   - **Repository → Open in Visual Studio Code**.
+   - Already cloned it during GitHub setup? Just open it from GitHub Desktop.
 
 2. Open Claude Code and make sure you're in **Manual** mode.
 3. Try these prompts:
@@ -157,7 +164,3 @@ Pro has usage limits that reset every few hours. To make them last:
 4. Ask Claude to make a small change, such as `Add my name to the end of README.md`. Look at the diff, then **reject** it. (Don't push changes to the course repo. This is just practice.)
 
 You're done when Claude answers questions about the repo and you've seen an edit diff.
-
----
-
-*(TODO: add screenshots)*
