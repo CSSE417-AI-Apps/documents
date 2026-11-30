@@ -1,14 +1,14 @@
-# Project 2: Evaluation Guide
+# Lab 2: Evaluation Guide
 
-> **DRAFT.** Part of [Project 2: CSSE120 AI TA](Project_2_CSSE120_AI_TA.md).
+> **DRAFT.** Part of [Lab 2: CSSE120 AI TA](Lab_2_CSSE120_AI_TA.md).
 
-"It seemed to work when we tried it" isn't evidence. In this project you build an evaluation that runs with one command, gives you numbers, and catches regressions when you change the prompt.
+"It seemed to work when we tried it" isn't evidence. In this lab you build an evaluation that runs with one command, gives you numbers, and catches regressions when you change the prompt.
 
 There are three layers, from cheapest to most realistic:
 
 1. **Single-turn test cases:** one student message, one TA reply, graded.
 2. **Simulated conversations:** an LLM plays a student for several turns.
-3. **The human pilot:** real CSSE120 students (see the [pilot guide](Project_2_Pilot_Guide.md)).
+3. **The human pilot:** real CSSE120 students (see the [pilot guide](Lab_2_Pilot_Guide.md)).
 
 ## Folder layout
 

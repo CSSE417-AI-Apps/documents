@@ -17,7 +17,7 @@ The calendar is the Markdown table under `## 📅 Calendar` in the root `README.
 ## Cell contents
 
 - Separate multiple items in a cell with `<br>`, starting each with `• `. Markdown tables can't hold real lists.
-- Use relative links: `[Project 1](Labs/Project_1_Search_Podcast_Transcripts.md)`, `[Slides](Slides/Day05_Embeddings.md)`.
+- Use relative links: `[Lab 1](Labs/Lab_1_Search_Podcast_Transcripts.md)`, `[Slides](Slides/Day05_Embeddings.md)`.
 - Write due items as `⏰ **Due:** ...` and assignments as `📌 **Assign:** ...` so they stand out.
 - Prefix lecture slide links with `🎞️ `, e.g. `• 🎞️ [Embeddings slides](Slides/...)`.
 - Escape any literal `|` inside a cell as `\|`.

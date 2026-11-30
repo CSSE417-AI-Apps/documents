@@ -1,4 +1,4 @@
-# Project 1: Search Podcast Transcripts
+# Lab 1: Search Podcast Transcripts
 
 > **DRAFT.** These instructions are still being written.
 
@@ -6,9 +6,9 @@
 
 Pick a podcast. Turn its transcripts into a vector database, then build a website that lets people search the podcast and ask questions about it. Answers use **retrieval-augmented generation (RAG)**: your code finds the most relevant transcript chunks, then sends them to Gemini in a single prompt.
 
-This is **not** an agent. Each answer is one stateless model call, and your code (not the model) decides what to retrieve. You'll build an agent, a model that chooses which tools to call, in Project 2.
+This is **not** an agent. Each answer is one stateless model call, and your code (not the model) decides what to retrieve. You'll build an agent, a model that chooses which tools to call, in Lab 2.
 
-This project gets you started with the AI tools we'll use all term: Google Cloud, Vertex AI and Gemini.
+This lab gets you started with the AI tools we'll use all term: Google Cloud, Vertex AI and Gemini.
 
 ## Team and repo
 

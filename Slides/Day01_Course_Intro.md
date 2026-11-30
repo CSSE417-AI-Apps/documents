@@ -30,10 +30,10 @@ Credits setup guide: *(TODO: add link)*
 
 ---
 
-## Project 1: Search Podcast Transcripts
+## Lab 1: Search Podcast Transcripts
 
 - Pick a podcast
 - Build a vector database from its transcripts
 - Build a website to search it and answer questions about it (RAG)
 
-Details: [Project 1 instructions](../Labs/Project_1_Search_Podcast_Transcripts.md)
+Details: [Lab 1 instructions](../Labs/Lab_1_Search_Podcast_Transcripts.md)

@@ -1,12 +1,12 @@
-# Project 0: Git Workflow
+# Lab 0: Git Workflow
 
 > **DRAFT.** These instructions are still being written.
 
 ## Overview
 
-Before you build AI systems as a team, you need a team workflow that works. In this short project your team of 3 sets up a repo in the course org, protects `main`, and practices the full loop: branch, commit, pull request, code review, merge, plus one merge conflict on purpose.
+Before you build AI systems as a team, you need a team workflow that works. In this short lab your team of 3 sets up a repo in the course org, protects `main`, and practices the full loop: branch, commit, pull request, code review, merge, plus one merge conflict on purpose.
 
-You'll also start on Project 1: each of you proposes podcasts your team could build [Search Podcast Transcripts](Project_1_Search_Podcast_Transcripts.md) around.
+You'll also start on Lab 1: each of you proposes podcasts your team could build [Search Podcast Transcripts](Lab_1_Search_Podcast_Transcripts.md) around.
 
 **Team size:** 3. Sign up your team in the team sign-up spreadsheet on Moodle.
 
@@ -55,7 +55,7 @@ Add the `CLAUDE.md` from [Making a new repo](../Guides/GitHub_New_Repo.md#5-clon
 
 Each of you, on your own branch:
 
-1. Create `podcasts/<your-github-username>.md` with **2 podcasts** your team could use for Project 1. For each, give:
+1. Create `podcasts/<your-github-username>.md` with **2 podcasts** your team could use for Lab 1. For each, give:
    - The name and a link
    - Why its transcripts would be interesting to search and ask questions about
    - Where transcripts could come from (published transcripts, YouTube captions, or audio you'd transcribe yourself)
@@ -68,7 +68,7 @@ Each of you, on your own branch:
 
 ## Part 5: A merge conflict on purpose (everyone)
 
-1. Add a `## Our pick for Project 1` section to `README.md` through a PR, with one placeholder line: `TBD`. Merge it.
+1. Add a `## Our pick for Lab 1` section to `README.md` through a PR, with one placeholder line: `TBD`. Merge it.
 2. **Two** teammates each make a branch from that `main` and replace the `TBD` line with a *different* podcast choice. Both open PRs.
 3. Review and merge the first PR.
 4. The second PR now has a conflict. Its author resolves it with Claude, following [Merge conflicts](../Guides/GitHub_PR_Workflow.md#7-merge-conflicts). Make the resolved text show the team's real final pick, then push, have a teammate check the resolution, and merge.

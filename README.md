@@ -6,7 +6,9 @@
 &emsp;&emsp;<img src="images/claude_spark.svg" width="16" alt="Claude"> [Claude Pro setup](Guides/Claude_Pro_Setup.md)<br>
 &emsp;&emsp;<img src="images/github_mark.svg" width="16" alt="GitHub"> GitHub setup: [join the course org](Guides/GitHub_Org_Setup.md) · [make a new repo](Guides/GitHub_New_Repo.md) · [GitHub MCP](Guides/GitHub_MCP_Setup.md) · [PR workflow](Guides/GitHub_PR_Workflow.md)<br>
 &emsp;&emsp;☁️ Google Cloud credits setup *(coming soon)*<br>
-&emsp;&emsp;🛠️ [Labs and projects](Labs/)<br>
+&emsp;&emsp;🛠️ [Labs](Labs/)<br>
+&emsp;&emsp;🏗️ [Self-selected team project](LargerAssignments/SelfSelectedTeamProject.md)<br>
+&emsp;&emsp;🎤 [Friday lecture](LargerAssignments/FridayLecture.md)<br>
 &emsp;&emsp;🎞️ [Lecture slides](Slides/)
 
 ## Calendar
@@ -14,9 +16,9 @@
 | Day | Date | Content |
 |:---:|:---:|---|
 | **Week 1** | | |
-| 1 | Monday<br>Nov 30 | • Course introduction<br>• Introduce Project 0: Git Workflow<br>• Introduce Project 1: Search Podcast Transcripts<br>• 🎞️ [Course intro slides](Slides/Day01_Course_Intro.md)<br>• 📌 **Assign:** [Project 0 instructions](Labs/Project_0_Git_Workflow.md)<br>• [Project 1 instructions](Labs/Project_1_Search_Podcast_Transcripts.md) |
+| 1 | Monday<br>Nov 30 | • Course introduction<br>• Introduce Lab 0: Git Workflow<br>• Introduce Lab 1: Search Podcast Transcripts<br>• 🎞️ [Course intro slides](Slides/Day01_Course_Intro.md)<br>• 📌 **Assign:** [Lab 0 instructions](Labs/Lab_0_Git_Workflow.md)<br>• [Lab 1 instructions](Labs/Lab_1_Search_Podcast_Transcripts.md) |
 | 2 | Tuesday<br>Dec 1 | • Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md)<br>• ⏰ **Due:** [Claude Pro setup](Guides/Claude_Pro_Setup.md) |
-| 3 | Thursday<br>Dec 3 | • ⏰ **Due:** [Project 0: Git Workflow](Labs/Project_0_Git_Workflow.md) |
+| 3 | Thursday<br>Dec 3 | • ⏰ **Due:** [Lab 0: Git Workflow](Labs/Lab_0_Git_Workflow.md) |
 | 4 | Friday<br>Dec 4 | • Flask app and generative text<br>• 🎞️ [Flask app and generative text slides](Slides/P1_Podcast_Search/Phase_1_Flask_App_and_Generative_Text.md) |
 | **Week 2** | | |
 | 5 | Monday<br>Dec 7 | |

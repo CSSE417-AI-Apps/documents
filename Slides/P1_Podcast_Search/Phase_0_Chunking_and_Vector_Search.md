@@ -10,7 +10,7 @@ paginate: true
 
 <img src="../images/phase0_logo.svg" width="560" alt="Podcasts → Vector Database → Search">
 
-CSSE 417 · Project 1: Search Podcast Transcripts
+CSSE 417 · Lab 1: Search Podcast Transcripts
 
 <!--
 Running examples: Tech Won't Save Us (371 episodes) and Practical AI (383 episodes),
@@ -750,7 +750,7 @@ The embedding of "how much water does AI use" is almost as close to the single w
 as to "data centers use a lot of water" (0.52), so thousands of AI chunks compete with the right ones.
 Ways to fix this later: a bigger embedding model (Vertex AI in phase 2), hybrid keyword + vector search,
 or letting Gemini rewrite the question before searching.
-Your list of misses becomes your evaluation set in Project 2.
+Your list of misses becomes your evaluation set in Lab 2.
 -->
 
 ---
@@ -824,7 +824,7 @@ Then: try your chunk sizes on **5 questions you write yourselves**. Which wins, 
 
 <!--
 Step 5 is deliberate: a CLI search lets you judge retrieval quality without UI bugs in the way.
-The 5 questions are the first taste of evaluation; Project 2 does it properly.
+The 5 questions are the first taste of evaluation; Lab 2 does it properly.
 -->
 
 ---

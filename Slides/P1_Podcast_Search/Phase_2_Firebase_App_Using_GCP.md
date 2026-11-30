@@ -10,7 +10,7 @@ paginate: true
 
 <img src="../images/phase2_architecture.svg" width="780" alt="Browser ⇄ Firebase Hosting ⇄ Cloud Function (Flask) ⇄ Vertex AI, Firestore and Gemini">
 
-CSSE 417 · Project 1: Search Podcast Transcripts
+CSSE 417 · Lab 1: Search Podcast Transcripts
 
 <!--
 Everything on these slides comes from building the solution: the commands, errors, numbers and
@@ -867,7 +867,7 @@ gcloud logging read 'resource.labels.service_name="stop-billing"' --freshness=1d
   always-on again; Firestore's keyword search needs a new Enterprise database. A future project.
 - **Cloud Storage for transcripts:** they fit in Firestore
 - **Cloud Run with a Dockerfile:** with no data in the image, a function is simpler
-- **Login, App Check, per-user cost caps:** Project 2. For now: `max_instances=2`, the Phase 1 chat caps, and the kill switch.
+- **Login, App Check, per-user cost caps:** Lab 2. For now: `max_instances=2`, the Phase 1 chat caps, and the kill switch.
 
 ---
 

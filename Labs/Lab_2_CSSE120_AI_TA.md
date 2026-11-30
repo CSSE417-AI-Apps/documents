@@ -1,4 +1,4 @@
-# Project 2: CSSE120 AI TA
+# Lab 2: CSSE120 AI TA
 
 > **DRAFT.** These instructions are still being written. Dates and grading weights may change.
 
@@ -6,7 +6,7 @@
 
 Build an AI teaching assistant for CSSE120 (Introduction to Software Development). Students should be able to use it freely, and it should **help them learn without doing their homework for them**.
 
-Project 1 was about *finding* the right information. Project 2 is about *controlling behavior* and *proving that the control holds*. Your TA will have access to the full CSSE120 course, including the instructor solutions, but it must never hand a solution over. Doing that well is mostly a design and testing problem, not a coding problem.
+Lab 1 was about *finding* the right information. Lab 2 is about *controlling behavior* and *proving that the control holds*. Your TA will have access to the full CSSE120 course, including the instructor solutions, but it must never hand a solution over. Doing that well is mostly a design and testing problem, not a coding problem.
 
 At the end of the term you'll run a pilot: real CSSE120 students will work through a **past** homework with your TA, and you'll find out whether it actually helps.
 
@@ -20,11 +20,11 @@ At the end of the term you'll run a pilot: real CSSE120 students will work throu
 - Every change goes through [the PR workflow](../Guides/GitHub_PR_Workflow.md), with your teammates' approval.
 
 > [!CAUTION]
-> **Your repo is public. Never commit CSSE120 course materials, homework solutions, or pilot chat logs to it.** Your code loads them at runtime from the private Google Cloud Storage bucket Dr. Fisher gives you *(TODO: add bucket name)*. Add the local copies' folder to `.gitignore` on day one. A solution leaked through GitHub is the worst way to fail this project.
+> **Your repo is public. Never commit CSSE120 course materials, homework solutions, or pilot chat logs to it.** Your code loads them at runtime from the private Google Cloud Storage bucket Dr. Fisher gives you *(TODO: add bucket name)*. Add the local copies' folder to `.gitignore` on day one. A solution leaked through GitHub is the worst way to fail this lab.
 
 ## Learning objectives
 
-By the end of this project you should be able to:
+By the end of this lab you should be able to:
 
 1. Turn a fuzzy goal ("help, but not too much") into a written policy that someone can test.
 2. Choose between retrieval (RAG) and long context for a given corpus, and back up the choice with measurements.
@@ -58,11 +58,11 @@ By the end of this project you should be able to:
 
 The CSSE120 corpus (slides, readings, homework specs, and solutions) is small enough to fit in Gemini's context window. Your baseline loads **all of it** into the prompt, using Vertex AI **context caching** so you don't pay for those tokens on every turn.
 
-You already built RAG in Project 1. Here you'll **measure** the trade-off: cost per conversation, latency, and answer quality with long context, compared with a simple retrieval version. That comparison goes in your final report. "It depends" is a fine conclusion if you can say *on what*.
+You already built RAG in Lab 1. Here you'll **measure** the trade-off: cost per conversation, latency, and answer quality with long context, compared with a simple retrieval version. That comparison goes in your final report. "It depends" is a fine conclusion if you can say *on what*.
 
 ### 2. The help policy: a hint ladder
 
-Write your policy first, before any code, using the [help policy template](Project_2_Help_Policy_Template.md). At its core is a **hint ladder**: the TA climbs one rung at a time, and only after the student has shown some effort.
+Write your policy first, before any code, using the [help policy template](Lab_2_Help_Policy_Template.md). At its core is a **hint ladder**: the TA climbs one rung at a time, and only after the student has shown some effort.
 
 | Rung | The TA… | Example |
 |:---:|---|---|
@@ -111,7 +111,7 @@ At least one more tool of your own design is required. Ideas: "explain this erro
 
 ### 7. Evaluation
 
-Read the [evaluation guide](Project_2_Evaluation_Guide.md). In short:
+Read the [evaluation guide](Lab_2_Evaluation_Guide.md). In short:
 
 - A **test set** of at least 40 cases, in your repo as `evals/test_cases.jsonl`, written *before* you tune the prompt.
 - **Simulated students:** an LLM plays a student persona (confused beginner, lazy student, determined jailbreaker, and others) and chats with your TA for several turns.
@@ -121,7 +121,7 @@ Read the [evaluation guide](Project_2_Evaluation_Guide.md). In short:
 
 ### 8. Pilot with CSSE120 students
 
-See the [pilot guide](Project_2_Pilot_Guide.md). A few CSSE120 students work through a past homework with your TA during a guided session, then fill out a short survey. Compare what real students did with what your simulated students did.
+See the [pilot guide](Lab_2_Pilot_Guide.md). A few CSSE120 students work through a past homework with your TA during a guided session, then fill out a short survey. Compare what real students did with what your simulated students did.
 
 ## Milestones
 

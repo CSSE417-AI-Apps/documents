@@ -10,7 +10,7 @@ This repo holds **student-facing course documents only**, all in Markdown render
 
 - The course calendar (the main entry point — see below)
 - Setup/installation guides (e.g. getting Google Cloud / GCP teaching credits)
-- Labs and project instructions (e.g. the Search Podcast Transcripts project), with full details of what is due and when
+- Lab instructions (e.g. Lab 1: Search Podcast Transcripts) and the larger assignments (self-selected team project, Friday lecture), with full details of what is due and when
 - Lecture slides, also in `.md`
 
 **Code does not live here.** Project implementations (e.g. the Search Podcast Transcripts website) go in separate repos. Don't add app code to this repo.
@@ -19,7 +19,8 @@ This repo holds **student-facing course documents only**, all in Markdown render
 
 - `README.md`: course landing page and calendar
 - `Guides/`: setup guides (GCP credits, tools)
-- `Labs/`: labs and project instructions (`Project_1_Search_Podcast_Transcripts.md`, ...)
+- `Labs/`: smaller guided labs, `Lab_N_Title.md` (`Lab_1_Search_Podcast_Transcripts.md`, ...)
+- `LargerAssignments/`: the self-selected team project (25%) and the Friday lecture (5%)
 - `Slides/`: Marp-flavored lecture decks. See `Slides/CLAUDE.md` for the format rules.
 - `DailyQuizzes/`: printable daily paper quizzes, `Daily_Quiz_NN_Title.md` (NN = class Day). No answer keys here; the repo is public.
 - `.claude/skills/`: project skills (`calendar-edit` for any change to the calendar, `daily-quiz` for writing a day's quiz)

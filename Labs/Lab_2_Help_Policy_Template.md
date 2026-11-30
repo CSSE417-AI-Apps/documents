@@ -1,6 +1,6 @@
-# Project 2: Help Policy Template
+# Lab 2: Help Policy Template
 
-> **DRAFT.** Part of [Project 2: CSSE120 AI TA](Project_2_CSSE120_AI_TA.md).
+> **DRAFT.** Part of [Lab 2: CSSE120 AI TA](Lab_2_CSSE120_AI_TA.md).
 
 Copy this file into your team repo as `POLICY.md` and fill in every section. Your policy is the **spec** for your TA. Your system prompt puts it into practice, and your test set and grader check it. If you can't write a test for a rule, rewrite the rule until you can.
 

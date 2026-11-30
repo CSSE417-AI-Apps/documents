@@ -1,6 +1,6 @@
 # GitHub Setup: Making a New Repo
 
-Do this **every time your team starts a project**. One person on the team creates the repo; everyone helps check it. It takes about 10 minutes.
+Do this **every time your team starts a lab or project**. One person on the team creates the repo; everyone helps check it. It takes about 10 minutes.
 
 You set up the repo yourselves, including the rules that protect `main`, because knowing how to do it is part of the course. That means you'll be an admin of your repo and GitHub will let you turn those rules off. **Don't.** Dr. Fisher trusts you to leave them on and will spot-check.
 
@@ -50,7 +50,7 @@ You can optionally add your team name to the end if you'd like. So the two choic
 3. **Repository name:** the name from step 1.
 4. **Visibility:** **Public**.
 5. Check **Add a README file**. The repo needs a first commit on `main` before you can protect `main`.
-6. **Add .gitignore:** pick the template for your language (for example, **Python**), if the project instructions name one.
+6. **Add .gitignore:** pick the template for your language (for example, **Python**), if the instructions name one.
 7. Click **Create repository**.
 
 ## 3. Give your team access
@@ -92,7 +92,7 @@ This turns the course rule "every change to `main` goes through an approved PR" 
 
 7. Scroll to the bottom and click **Create**.
 
-To check it worked, look for `protect main` with status **Active** under **Settings → Rules → Rulesets**. In [Project 0](../Labs/Project_0_Git_Workflow.md) you'll prove it by trying to push straight to `main` and watching GitHub refuse.
+To check it worked, look for `protect main` with status **Active** under **Settings → Rules → Rulesets**. In [Lab 0](../Labs/Lab_0_Git_Workflow.md) you'll prove it by trying to push straight to `main` and watching GitHub refuse.
 
 ## 5. Clone it and add a CLAUDE.md
 
