@@ -21,7 +21,8 @@ This repo holds **student-facing course documents only**, all in Markdown render
 - `Guides/`: setup guides (GCP credits, tools)
 - `Labs/`: labs and project instructions (`Project_1_Search_Podcast_Transcripts.md`, ...)
 - `Slides/`: Marp-flavored lecture decks. See `Slides/CLAUDE.md` for the format rules.
-- `.claude/skills/`: project skills (`calendar-edit` for any change to the calendar)
+- `DailyQuizzes/`: printable daily paper quizzes, `Daily_Quiz_NN_Title.md` (NN = class Day). No answer keys here; the repo is public.
+- `.claude/skills/`: project skills (`calendar-edit` for any change to the calendar, `daily-quiz` for writing a day's quiz)
 
 Course design notes, open decisions, and the evolving plan live in `COURSE_PLAN.md` — read it before authoring new content. Keep this CLAUDE.md for stable rules; put changing plans there.
 

@@ -64,14 +64,14 @@ Each of you, on your own branch:
 2. Commit, push and open a PR.
 3. **Lead reviewer rotation:** each person is the lead reviewer on the next person's PR (A leads on B, B leads on C, C leads on A). The third teammate also reads it and approves, because `main` needs two approvals.
 4. Lead reviewers: use Claude and the GitHub MCP to draft comments, as in [Review a teammate's PR](../Guides/GitHub_PR_Workflow.md#4-review-a-teammates-pr). Then post **at least two comments in your own words**. Request at least one change.
-5. Authors: reply to each comment, push a fix, get re-approved, and merge.
+5. Authors: reply to each comment, push a fix, get the lead reviewer's approval (their **Request changes** blocks the merge until they approve), and merge.
 
 ## Part 5: A merge conflict on purpose (everyone)
 
 1. Add a `## Our pick for Project 1` section to `README.md` through a PR, with one placeholder line: `TBD`. Merge it.
 2. **Two** teammates each make a branch from that `main` and replace the `TBD` line with a *different* podcast choice. Both open PRs.
 3. Review and merge the first PR.
-4. The second PR now has a conflict. Its author resolves it with Claude, following [Merge conflicts](../Guides/GitHub_PR_Workflow.md#7-merge-conflicts). Make the resolved text show the team's real final pick, then push, get re-approved, and merge.
+4. The second PR now has a conflict. Its author resolves it with Claude, following [Merge conflicts](../Guides/GitHub_PR_Workflow.md#7-merge-conflicts). Make the resolved text show the team's real final pick, then push, have a teammate check the resolution, and merge.
 
 ## Part 6: Improve the course documents (everyone)
 
@@ -81,7 +81,7 @@ Each of you makes **one small PR**, and **reviews your teammates' PRs**:
 
 1. In GitHub Desktop, open your clone of `documents` (from [GitHub setup, step 5](../Guides/GitHub_Org_Setup.md#5-clone-the-course-documents-repo)). Click **Fetch origin**, then **Pull origin** if it appears, so you start from the latest `main`.
 2. Make a branch named `<your-github-username>-docs-fix`.
-3. Open it in VS Code and ask Claude to find something worth improving. For example:
+3. Open it in VS Code and ask Claude to find something worth improving. A great place to start is [the PR workflow guide](../Guides/GitHub_PR_Workflow.md): you just used it all week, so you know which parts were confusing. For example:
 
    ```text
    Read @Guides/GitHub_PR_Workflow.md and suggest three small wording changes that would make it clearer for a student. Don't edit anything yet.
@@ -109,7 +109,7 @@ Update `README.md` so it contains:
 Submit your repo URL *(TODO: add link)*. By the due date, your repo should have:
 
 - [ ] The `protect main` ruleset, active, with an empty bypass list
-- [ ] A `CLAUDE.md` with the course git rules, merged through a PR
+- [ ] A `CLAUDE.md` with the three required sections (who you are, how to help, git rules), merged through a PR
 - [ ] One `podcasts/<username>.md` PR per teammate, each approved by both teammates, each with at least two review comments from its lead reviewer and a follow-up fix
 - [ ] A PR with a resolved merge conflict
 - [ ] One merged `documents` PR per teammate, each approved by the other teammates

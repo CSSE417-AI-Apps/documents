@@ -43,6 +43,8 @@ A large part of this course is learning to build software *with* an AI agent, no
 
 ## 2. Install the Claude Code extension
 
+The guides use the VS Code extension. If you'd rather work in a terminal, Claude Code also has a command line version that does exactly the same things; you'll install it in [GitHub MCP setup](GitHub_MCP_Setup.md#1-install-the-claude-code-command-line). Use whichever you like.
+
 1. Open VS Code.
 2. Click the **Extensions** icon <img src="images/vscode_extensions_icon.svg" width="18" alt="Extensions icon"> in the left sidebar.
 3. Search for **Claude Code**.

@@ -16,6 +16,8 @@ branch → code (with Claude) → commit → push → PR → teammate review →
 
 Before this, set up your repo with [Making a new repo](GitHub_New_Repo.md).
 
+This is the last GitHub setup guide. When you're done, head back to the [course calendar](../README.md).
+
 **Who does what:**
 
 | Step | Who | Where |
@@ -80,8 +82,13 @@ Reviewing is a real job, not a rubber stamp. **Your approval is your name on the
 
 ## 5. Respond to review, then merge
 
-1. Reply to every comment. Fix the code (Claude can help: paste in the comment), then commit and push to the **same branch**. The PR updates by itself.
-2. New pushes **dismiss earlier approvals**, so ask your reviewer to look again.
+1. Reply to every comment. Fix the code, then commit and push to the **same branch**. The PR updates by itself. Claude can read the review for you through the [GitHub MCP](GitHub_MCP_Setup.md):
+
+   ```text
+   Use the GitHub MCP to read the review comments on PR #7 in CSSE417-AI-Apps/<your-repo>.
+   For each comment, explain what the reviewer is asking for and suggest a fix. Don't change anything yet.
+   ```
+2. Approvals **stay** when you push new commits, so you don't have to start over. If you changed more than something small, ask your reviewers to look again anyway. If a reviewer clicked **Request changes**, they have to approve before you can merge.
 3. When the PR is approved and every conversation is resolved, the **author** clicks **Merge pull request** on github.com, then **Delete branch**.
 
 ## 6. Sync and clean up
@@ -107,4 +114,10 @@ A conflict happens when your branch and `main` both changed the same lines. GitH
 4. Read Claude's changes. Make sure the code still runs.
 5. Back in GitHub Desktop, the files show as resolved. Click **Continue merge** to make the merge commit, then **Push origin**. The PR on github.com updates.
 
-Because you pushed, your reviewer needs to approve again.
+Approvals stay after you push, but a conflict resolution is easy to get wrong. Ask a teammate to check it before you merge.
+
+---
+
+## Next →
+
+[Course calendar](../README.md): back to the main page

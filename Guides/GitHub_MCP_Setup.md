@@ -1,8 +1,9 @@
 # GitHub Setup: The GitHub MCP for Claude Code
 
-**MCP** (Model Context Protocol) is how you give an AI agent new tools. The GitHub MCP server lets Claude Code read GitHub directly: pull requests and their diffs, review comments, issues and CI results. Without it, Claude only sees the files on your laptop.
+The GitHub **MCP** (Model Context Protocol) server lets Claude Code read pull requests on GitHub. You'll use it for two things:
 
-In this course you'll mostly use it to **help you review your teammates' pull requests**.
+- **Reviewing** a teammate's PR: Claude reads the changes and helps you draft comments.
+- **Responding** to reviews of your PR: Claude reads your teammates' comments and helps you fix what they found.
 
 1. [Install the Claude Code command line](#1-install-the-claude-code-command-line)
 2. [Create a read-only GitHub token](#2-create-a-read-only-github-token)
@@ -10,6 +11,9 @@ In this course you'll mostly use it to **help you review your teammates' pull re
 4. [Check that it works](#4-check-that-it-works)
 
 Before this, finish [Claude Pro setup](Claude_Pro_Setup.md) and [joining the course org](GitHub_Org_Setup.md).
+
+Next guides:
+- [The pull request workflow](GitHub_PR_Workflow.md): the branch → PR → review → merge loop you'll use all term
 
 ---
 
@@ -34,14 +38,17 @@ The VS Code extension doesn't add the `claude` command to your terminal, and you
 
 Close and reopen your terminal, then check that `claude --version` prints a version number. It uses the same Claude Pro login as the extension. If it asks, run `claude` once and sign in.
 
+> **Extension or command line? Your choice.** They're the same Claude Code underneath, with the same models, `CLAUDE.md`, skills, slash commands and MCP servers. If you'd rather work in a terminal, run `claude` from inside your repo folder (VS Code's built-in terminal works great) and use it instead of the extension, for this course or any part of it. The guides show the extension, but everything works in both.
+
 ## 2. Create a read-only GitHub token
 
-1. On github.com: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+1. Go to [github.com/settings/personal-access-tokens/new](https://github.com/settings/personal-access-tokens/new). (That's your personal settings: profile picture → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.)
 2. **Token name:** `csse417-mcp`.
-3. **Expiration:** **Custom**, set to **Mar 1, 2027** (after the term ends).
+3. **Expiration:** **Custom**, set to **Mar 1, 2027** (after the term ends). Don't choose **No expiration**: the course org blocks tokens that last more than a year, and you'll get a `403 ... token's lifetime is greater than 366 days` error.
 4. **Resource owner:** your own account.
-5. **Repository access:** **Public repositories**. This gives read-only access to every public repo on GitHub, including all course repos.
-6. Click **Generate token** and copy it. It starts with `github_pat_`. You won't be able to see it again.
+5. **Repository access:** **Public repositories**. This gives read-only access to every public repo on GitHub, including all course repos. That sounds broad, but it can only *read* what anyone on the internet can already read, and it can't see any private repos. Don't pick **All repositories** or **Only select repositories**: with your own account as the owner, those cover your personal repos, not the course org's.
+6. **Permissions:** leave this section empty. Don't click **Add permissions**. Public-repo read access is all the MCP needs.
+7. Click **Generate token** and copy it. It starts with `github_pat_`. You won't be able to see it again.
 
 > **Treat the token like a password.** Never paste it into a file in a repo, a chat with a classmate, or a commit. If it leaks, delete it on the same GitHub page and make a new one.
 
@@ -60,7 +67,11 @@ Run `claude mcp list` to confirm `github` shows as connected.
 
 ## 4. Check that it works
 
-1. In VS Code, run **Developer: Reload Window**, then open Claude Code.
+1. Reload VS Code so Claude Code picks up the new MCP server. It only reads its MCP list when it starts.
+   - Open the Command Palette: `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows/Linux).
+   - Type `reload window` and pick **Developer: Reload Window**.
+   - The window flickers and reopens with your files where they were. Then open Claude Code again (the spark icon). Your earlier conversations are still in its session history.
+   - Using the command line instead? Just quit `claude` and start it again.
 2. Type `/mcp` and check that **github** is listed and connected.
 3. Try these prompts:
    - `Use the GitHub MCP to list the repos in the CSSE417-AI-Apps org.`
@@ -71,6 +82,28 @@ The first time Claude uses a GitHub tool, it asks permission. Read the request a
 
 You're done when Claude can list the org's repos through the MCP.
 
-## Using it for code review
+## Need a new token?
 
-See [Reviewing a pull request](GitHub_PR_Workflow.md#4-review-a-teammates-pr) in the PR workflow guide.
+Make a new token if you:
+- set the wrong expiration (for example, **No expiration**, which gets a `403 ... 366 days` error from the course org),
+- picked the wrong repository access,
+- pasted your token somewhere it shouldn't be, or
+- your token expired.
+
+1. Go to [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens) and click your `csse417-mcp` token.
+   - **Wrong expiration or it expired:** click **Regenerate token**, set the expiration to **Mar 1, 2027**, and copy the new token.
+   - **Leaked or wrong access:** click **Delete**, then make a fresh one by following [step 2](#2-create-a-read-only-github-token) again.
+2. There's no command to edit a saved MCP server, so remove the old one and add it again with the new token:
+
+   ```bash
+   claude mcp remove github --scope user
+   claude mcp add --transport http --scope user github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_NEW_TOKEN" --header "X-MCP-Readonly: true"
+   ```
+
+3. Run `claude mcp list` to confirm `github` is connected, then reload VS Code and test it as in [step 4](#4-check-that-it-works).
+
+---
+
+## Next →
+
+[The pull request workflow](GitHub_PR_Workflow.md): the branch → PR → review → merge loop you'll use all term, including [how to use the MCP to review a teammate's PR](GitHub_PR_Workflow.md#4-review-a-teammates-pr).
