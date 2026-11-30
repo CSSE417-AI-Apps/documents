@@ -10,7 +10,7 @@ paginate: true
 
 <img src="../images/phase1_architecture.svg" width="760" alt="Web pages ⇄ Flask API ⇄ ChromaDB + data, and Gemini">
 
-CSSE 417 · Project 1: Podcast Agent
+CSSE 417 · Project 1: Search Podcast Transcripts
 
 <!--
 Same five podcasts as Phase 0, about 1,500 episodes. Everything on these slides comes

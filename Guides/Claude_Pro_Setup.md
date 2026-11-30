@@ -159,7 +159,7 @@ Pro has usage limits that reset every few hours. To make them last:
 3. Try these prompts:
    - `What is this repo for? Read @CLAUDE.md`
    - `Using @README.md, how many class meetings are there, and which days have no class?`
-   - `What do I need to do for Project 1? @Labs/Project_1_Podcast_Agent.md`
+   - `What do I need to do for Project 1? @Labs/Project_1_Search_Podcast_Transcripts.md`
    - Select a few rows of the calendar table in `README.md` and ask: `Explain the Markdown syntax in my selection.`
 4. Ask Claude to make a small change, such as `Add my name to the end of README.md`. Look at the diff, then **reject** it. (Don't push changes to the course repo. This is just practice.)
 

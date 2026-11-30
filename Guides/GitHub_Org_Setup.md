@@ -19,7 +19,7 @@ Next guides:
 
 These rules apply to every project, all term:
 
-1. **Nothing goes into `main` without a pull request (PR) that a teammate approves.** You can't approve your own PR.
+1. **Nothing goes into `main` without a pull request (PR) that your teammates approve.** You can't approve your own PR.
 2. **Humans commit, push and create PRs.** We recommend GitHub Desktop for this. Claude Code writes and fixes code, explains diffs, resolves merge conflicts and drafts review comments. Claude Code does **not** commit, push, or create, approve or merge PRs.
 
 Why: code review is one of the most important habits a software engineer has, and it matters more when an AI writes much of the code. Your approval says "I read this and I vouch for it."

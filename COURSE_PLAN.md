@@ -4,10 +4,11 @@ Instructor-facing planning doc. It changes often, and students aren't expected t
 
 ## Projects
 
-### Project 1: Podcast Agent website (first project; gets students started with AI tools)
+### Project 1: Search Podcast Transcripts website (first project; gets students started with AI tools)
+- Renamed from "Podcast Agent" (Nov 30, 2026): Project 1 has no agent. It is stateless RAG: our code retrieves chunks, then one prompt to Gemini. Agents (model chooses tools) are Project 2.
 - Each team picks a podcast.
 - They build a vector database from its transcripts.
-- They build a custom AI interface that lets people search the podcast and discuss its content.
+- They build a website that lets people search the podcast and ask questions about it (RAG answers).
 - Platform: GCP / Vertex AI / Gemini.
 - The implementation lives in a separate repo; this repo holds only the instructions.
 
@@ -52,8 +53,8 @@ Instructor-facing planning doc. It changes often, and students aren't expected t
 ## Git and GitHub policy (decided Nov 2026)
 - Every project is team work: teams of 3 (2 at minimum). There are no solo assignments, so every PR has a teammate who can review it.
 - All code lives in a **public** repo in the [CSSE417-AI-Apps](https://github.com/CSSE417-AI-Apps) org. No GitHub Education or paid plan; public repos get rulesets for free.
-- Repo names follow `<project-name>-team<NN>`. Teams pick the lowest unused number themselves (no central assignment).
-- `main` is protected by a per-repo ruleset that each team creates: PR required, 1 approval, stale approvals dismissed. Students do this in [GitHub_New_Repo.md](Guides/GitHub_New_Repo.md).
+- Repo names follow `<Term>-<Project-Name>-Team-<NN>`, optionally with a team name at the end (e.g. `W2627-Git-Workflow-Team-03`, `W2627-Search-Podcast-Transcripts-Team-01-Jarvis`). Team numbers are assigned: Dr. Fisher creates org teams `W2627 Team 01`–`09` (Team 01 is the three instructors) and invites students onto them.
+- `main` is protected by a per-repo ruleset that each team creates: PR required, 2 approvals (1 for a two-person team), stale approvals dismissed, conversations resolved. Starting strict on purpose; easier to relax later. Students are repo admins and are trusted not to turn it off (spot-check). Students do this in [GitHub_New_Repo.md](Guides/GitHub_New_Repo.md).
 - Humans commit, push and open PRs in GitHub Desktop. Claude Code may resolve conflicts and use read-only git. This is enforced with words (each repo's `CLAUDE.md`), not `.claude/settings.json` deny rules, for now.
 - GitHub MCP: read-only fine-grained token (resource owner: the student, "Public repositories"), so no org token-approval step for Dr. Fisher. Claude **drafts** review comments; students post them. Consider loosening this after Project 1.
 - Project 0 (git workflow) introduces all of this. It also collects podcast proposals for Project 1.
@@ -61,8 +62,8 @@ Instructor-facing planning doc. It changes often, and students aren't expected t
 ### One-time org setup (Dr. Fisher)
 - Invite students by GitHub username, taken from the team sign-up spreadsheet on Moodle.
 - Org **Settings → Member privileges**: allow members to create **public** repositories; base permission **No permission**. Public repos are readable by everyone anyway, and this keeps any private instructor repo in the org hidden from students.
-- Instructor repos (`documents`, demos, starter code) have no ruleset; the PR rule is for student work. Solutions live outside the course org, in one private repo under Dr. Fisher's personal account, with a folder per project.
-- Next year: repo names would collide with this year's. Use a new org, or add a term prefix to the naming pattern.
+- `documents`: every student team gets **Write** so students can improve course docs (Project 0, Part 6: one small PR each, reviewed and merged by teammates, no instructor approval). Needs a ruleset on `documents` (PR + 1 approval) with **Organization admin** on the bypass list, so Dr. Fisher can still push directly. Other instructor repos (demos, starter code) have no ruleset. Solutions live outside the course org, in one private repo under Dr. Fisher's personal account, with a folder per project.
+- Next year: same org; the term prefix (`W2728`, ...) and new `W2728 Team NN` org teams keep years apart.
 
 ## Open decisions
 - Grading breakdown

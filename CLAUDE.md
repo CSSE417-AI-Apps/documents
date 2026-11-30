@@ -10,16 +10,16 @@ This repo holds **student-facing course documents only**, all in Markdown render
 
 - The course calendar (the main entry point — see below)
 - Setup/installation guides (e.g. getting Google Cloud / GCP teaching credits)
-- Labs and project instructions (e.g. the Podcast Agent project), with full details of what is due and when
+- Labs and project instructions (e.g. the Search Podcast Transcripts project), with full details of what is due and when
 - Lecture slides, also in `.md`
 
-**Code does not live here.** Project implementations (e.g. the Podcast Agent website) go in separate repos. Don't add app code to this repo.
+**Code does not live here.** Project implementations (e.g. the Search Podcast Transcripts website) go in separate repos. Don't add app code to this repo.
 
 ### Layout
 
 - `README.md`: course landing page and calendar
 - `Guides/`: setup guides (GCP credits, tools)
-- `Labs/`: labs and project instructions (`Project_1_Podcast_Agent.md`, ...)
+- `Labs/`: labs and project instructions (`Project_1_Search_Podcast_Transcripts.md`, ...)
 - `Slides/`: Marp-flavored lecture decks. See `Slides/CLAUDE.md` for the format rules.
 - `.claude/skills/`: project skills (`calendar-edit` for any change to the calendar)
 

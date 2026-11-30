@@ -65,7 +65,7 @@ Reviewing is a real job, not a rubber stamp. **Your approval is your name on the
 2. Ask Claude for help. It reads the PR through the [GitHub MCP](GitHub_MCP_Setup.md):
 
    ```text
-   Use the GitHub MCP to review PR #7 in CSSE417-AI-Apps/podcast-agent-team03.
+   Use the GitHub MCP to review PR #7 in CSSE417-AI-Apps/W2627-Search-Podcast-Transcripts-Team-03.
    Summarize what it changes, then draft review comments: bugs, missing error
    handling, unclear names, missing tests, and questions I should ask the author.
    For each comment, give the file and line. Don't post anything.

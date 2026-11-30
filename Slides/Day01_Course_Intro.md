@@ -30,10 +30,10 @@ Credits setup guide: *(TODO: add link)*
 
 ---
 
-## Project 1: Podcast Agent
+## Project 1: Search Podcast Transcripts
 
 - Pick a podcast
 - Build a vector database from its transcripts
-- Build an AI interface to search and discuss the podcast
+- Build a website to search it and answer questions about it (RAG)
 
-Details: [Project 1 instructions](../Labs/Project_1_Podcast_Agent.md)
+Details: [Project 1 instructions](../Labs/Project_1_Search_Podcast_Transcripts.md)

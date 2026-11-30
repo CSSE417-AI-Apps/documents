@@ -10,7 +10,7 @@ paginate: true
 
 <img src="../images/phase2_architecture.svg" width="780" alt="Browser ⇄ Firebase Hosting ⇄ Cloud Function (Flask) ⇄ Vertex AI, Firestore and Gemini">
 
-CSSE 417 · Project 1: Podcast Agent
+CSSE 417 · Project 1: Search Podcast Transcripts
 
 <!--
 Everything on these slides comes from building the solution: the commands, errors, numbers and

@@ -10,7 +10,7 @@ paginate: true
 
 <img src="../images/phase0_logo.svg" width="560" alt="Podcasts → Vector Database → Search">
 
-CSSE 417 · Project 1: Podcast Agent
+CSSE 417 · Project 1: Search Podcast Transcripts
 
 <!--
 Running examples: Tech Won't Save Us (371 episodes) and Practical AI (383 episodes),

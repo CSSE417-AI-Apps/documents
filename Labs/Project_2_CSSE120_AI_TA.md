@@ -15,9 +15,9 @@ At the end of the term you'll run a pilot: real CSSE120 students will work throu
 ## Team and repo
 
 - **Team size:** 3.
-- **Repo name:** `csse120-ai-ta-team<NN>`. Use your team number; see [picking the repo name](../Guides/GitHub_New_Repo.md#1-pick-the-repo-name).
+- **Repo name:** `W2627-CSSE120-AI-TA-Team-<NN>`. Use your team number; see [picking the repo name](../Guides/GitHub_New_Repo.md#1-pick-the-repo-name).
 - Set up the repo with [Making a new repo](../Guides/GitHub_New_Repo.md): public, in the CSSE417-AI-Apps org, with `main` protected.
-- Every change goes through [the PR workflow](../Guides/GitHub_PR_Workflow.md), with a teammate's approval.
+- Every change goes through [the PR workflow](../Guides/GitHub_PR_Workflow.md), with your teammates' approval.
 
 > [!CAUTION]
 > **Your repo is public. Never commit CSSE120 course materials, homework solutions, or pilot chat logs to it.** Your code loads them at runtime from the private Google Cloud Storage bucket Dr. Fisher gives you *(TODO: add bucket name)*. Add the local copies' folder to `.gitignore` on day one. A solution leaked through GitHub is the worst way to fail this project.
