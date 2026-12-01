@@ -51,7 +51,8 @@ You can optionally add your team name to the end if you'd like. So the two choic
 4. **Visibility:** **Public**.
 5. Check **Add a README file**. The repo needs a first commit on `main` before you can protect `main`.
 6. **Add .gitignore:** pick the template for your language (for example, **Python**), if the instructions name one.
-7. Click **Create repository**.
+7. **Add license:** **MIT License**. It's a short, standard open-source license that lets anyone reuse your code as long as they keep your copyright notice.
+8. Click **Create repository**.
 
 ## 3. Give your team access
 

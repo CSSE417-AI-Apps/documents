@@ -58,6 +58,10 @@ Meeting weeks: Weeks 1-3 = Nov 30 – Dec 18 (12 meetings), holiday break, Weeks
 
 - Planned cloud platform: **Google Cloud (GCP), Vertex AI, and Gemini**, funded by Google Cloud Teaching Credits (applied for; decision pending as of Nov 2026). Guides should assume students use rose-hulman.edu accounts.
 
+## GitHub MCP
+
+A read-only GitHub MCP server (`mcp__github__*` tools) is available. Dr. Fisher wants it used **whenever it helps**: checking this repo and others in the `CSSE417-AI-Apps` org on GitHub (visibility, student team repos, PRs such as Friday Lecture sign-ups, issues, commits). Its token sees **public repos only**. The private `notes` repo returns 404; use local files for it.
+
 ## Conventions
 
 - Markdown that renders correctly on github.com. Use relative links between docs so they work on GitHub.

@@ -22,7 +22,7 @@ If 3 teams present on the same Friday, you get 15 minutes, max. If only 1 or 2 t
   • 🎤 Friday Lecture: Team 03, Running models locally with Ollama
   ```
 
-  Your PR follows the same rules as [Lab 0, Part 6](../Labs/Lab_0_Git_Workflow.md#part-6-improve-the-course-documents-everyone): your teammates approve it, then you merge it. A spot is yours once the PR is merged. If two teams want the same topic, the first merged PR wins, so check the calendar first.
+  Your PR follows the same rules as [Lab 0, Part 5](../Labs/Lab_0_Git_Workflow.md#part-5-improve-the-course-documents-one-person-everyone-reviews): your teammates approve it, then you merge it. A spot is yours once the PR is merged. If two teams want the same topic, the first merged PR wins, so check the calendar first.
 - Use your team number (and team name, if you have one). No real names; this repo is public.
 - Go early in the term if you want to be sure nobody takes your topic.
 
