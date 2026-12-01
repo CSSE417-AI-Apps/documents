@@ -48,7 +48,7 @@ Anything in the AI field that the course doesn't already cover in depth. Some st
 2. **A live demo.** Show it working. Have a backup (screenshots or a recording) in case the Wi-Fi or an API lets you down.
 3. **Resources.** A short list of links where classmates can go deeper: docs, tutorials, repos.
 4. **An activity.** About 3-5 minutes where the class *does* something: try a prompt, vote on a design choice, predict an output, discuss a tradeoff.
-5. **A quiz.** A short, printable [daily quiz](../DailyQuizzes/) (about 3-5 questions) on your talk. Each presenting team gives its own quiz, so on a day with 3 teams the class takes 3 short quizzes. Together they're still worth the usual 10 points for that day. Dr. Fisher grades them and returns them. Print enough copies for the class and bring them to hand out. Don't check your quiz into this repo.
+5. **A quiz.** A short, printable paper quiz (about 3-5 questions) on your talk. Model it on the daily quizzes you've been taking in class: same kind of header (name and grade lines), short easy questions, one page. Each presenting team gives its own quiz, so on a day with 3 teams the class takes 3 short quizzes. Together they're still worth the usual 10 points for that day. Dr. Fisher grades them and returns them. Print enough copies for the class and bring them to hand out. Don't check your quiz into this repo.
 
 Everyone on the team should speak.
 

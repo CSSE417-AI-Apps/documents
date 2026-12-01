@@ -12,7 +12,7 @@ You'll also start on Lab 1: each of you proposes podcasts your team could build 
 
 **Repo name:** `W2627-Git-Workflow-Team-<NN>` (see [picking the repo name](../Guides/GitHub_New_Repo.md#1-pick-the-repo-name)).
 
-**Assigned:** Day 1 (Monday, Nov 30). **Due:** Day 3 (Thursday, Dec 3).
+**Assigned:** Day 2 (Tuesday, Dec 1). **Due:** Day 4 (Friday, Dec 4).
 
 ## Learning objectives
 
