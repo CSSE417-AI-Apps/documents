@@ -1,16 +1,24 @@
 # Lab 0: Git Workflow
 
+This course has several [Guides](../Guides/) for setting up your environment and tools. A big part of Lab 0 is working through some of them, so you'll need this page **and** these guides:
+
+- [Claude Pro setup](../Guides/Claude_Pro_Setup.md): sign up for Claude Pro and use Claude Code in VS Code
+- [GitHub setup: join the course org](../Guides/GitHub_Org_Setup.md): get into the org and install GitHub Desktop
+- [Making a new repo](../Guides/GitHub_New_Repo.md): what to do every time your team starts a project
+- [GitHub MCP setup](../Guides/GitHub_MCP_Setup.md): let Claude Code read PRs and issues
+- [The pull request workflow](../Guides/GitHub_PR_Workflow.md): the branch → PR → review → merge loop you'll use all term
+
 ## Overview
 
 Before you build AI systems as a team, you need a team workflow that works. In this lab your team of 3 sets up a repo in the course org, protects `main`, and practices the full loop: branch, commit, pull request, code review, update from `main`, merge.
 
 You'll also start on Lab 1: each of you proposes podcasts your team could build [Search Podcast Transcripts](Lab_1_Search_Podcast_Transcripts.md) around.
 
-**Team:** 3 people, and your team is your team for the whole term. Team assignments are in the spreadsheet linked on Moodle. If you aren't on a team yet, get on one now.
+**Team:** 3 people. Team assignments are in the spreadsheet linked on Moodle. If you aren't on a team yet, get on one now.
 
 **Repo name:** `<Term>-Git-Workflow-Team-<NN>`, with an optional team name at the end. For example, `W2627-Git-Workflow-Team-01-Jarvis` (see [picking the repo name](../Guides/GitHub_New_Repo.md#1-pick-the-repo-name)).
 
-**Timing:** You'll start this lab together in class, but you won't finish it there. Finish it with your team outside class. The [Moodle quiz](#moodle-quiz) is due at the end of the week.
+**Timing:** You'll start this lab together in class, but you won't finish it there. Finish it with your team outside class. The [Moodle quiz](#deliverables) is due at the end of the week.
 
 ## Learning objectives
 
@@ -37,11 +45,11 @@ Then **everyone** clones it in GitHub Desktop.
 
 ## Part 3: Prove `main` is protected (everyone)
 
-1. In GitHub Desktop, **on `main`**, make a small edit to `README.md` and commit it to `main`.
-2. Click **Push origin**. GitHub should **reject** the push, because `main` requires a pull request.
-3. Undo your local commit: **History** tab → right-click the commit → **Undo Commit**. Then discard the change.
+1. In GitHub Desktop, **on `main`**, make a small edit to `README.md`.
+2. Look at the **Commit to main** button. It should be **disabled**, because `main` is protected and every change needs a pull request. (You could still commit from the command line, but GitHub would reject the push.)
+3. Discard the change: right-click `README.md` in the **Changes** list → **Discard changes**.
 
-If the push **succeeds**, your ruleset isn't working. Go back to [Protect `main`](../Guides/GitHub_New_Repo.md#4-protect-main) and fix it.
+If GitHub Desktop lets you commit and push to `main`, your ruleset isn't working. Undo the commit (**History** tab → right-click the commit → **Undo Commit**), go back to [Protect `main`](../Guides/GitHub_New_Repo.md#4-protect-main), and fix it.
 
 ## Part 4: Your first PRs (everyone)
 
@@ -49,22 +57,25 @@ Follow [the PR workflow](../Guides/GitHub_PR_Workflow.md) for each of these.
 
 ### 4a. Add the CLAUDE.md (one person)
 
-Add the `CLAUDE.md` from [Making a new repo](../Guides/GitHub_New_Repo.md#5-clone-it-and-add-a-claudemd) on a branch, open a PR, and have both teammates review and approve it before it's merged.
+Add the `CLAUDE.md` text that [Making a new repo](../Guides/GitHub_New_Repo.md#5-clone-it-and-add-a-claudemd) requires in every repo. Do it on a branch (for example, `initial-claude-md`), open a PR, and have both teammates review and approve it before it's merged.
 
 ### 4b. Podcast proposals (each person)
 
 Each of you, on your own branch:
 
-1. Create `podcasts/<your-github-username>.md` with **2 podcasts** your team could use for Lab 1. For each, give:
+1. Create `podcasts/<your-github-username>.md` with **2 podcasts** your team could use for Lab 1. For each podcast, give details you can find with AI help, like:
    - The name and a link
    - Why its transcripts would be interesting to search and ask questions about
-   - Where transcripts could come from (published transcripts, YouTube captions, or audio you'd transcribe yourself)
+   - Where transcripts could come from, and in what form: published text transcripts, caption files (such as `.vtt`), or audio only, which you'd have to transcribe yourself
+   - About how many episodes it has
 
-   Use Claude to research, but check its claims: make sure the podcast exists and the transcript source is real.
+   Use Claude to research, but check its claims: make sure the podcast exists, the transcript source is real, and the episode count is about right. Claude's knowledge has a cutoff date, so ask it to search the web, and open the links it gives you.
+
+   Some advice as you pick: for Lab 1 your team will need **3 or more podcasts** with **hundreds of episodes** in total, some with caption files (such as `.vtt`) and some that are audio only, which you'll transcribe with Whisper. Running Whisper on your own computer is slow: 200 audio-only episodes can take most of a day on a fast laptop, and longer without a GPU. On Dr. Fisher's laptop, Whisper ran at about 17× realtime, so 430 hours of audio took about 26 hours, mostly in the background. Start early and run it overnight. Shows that publish caption files, like Tech Won't Save Us, cost nothing to add.
 2. Commit, push and open a PR.
-3. **Lead reviewer rotation:** sort your three GitHub usernames alphabetically and call them A, B and C. A is the lead reviewer on B's PR, B leads on C's, and C leads on A's. The third teammate also reads each PR and approves it, because `main` needs two approvals.
-4. Lead reviewers: use Claude and the GitHub MCP to draft comments, as in [Review a teammate's PR](../Guides/GitHub_PR_Workflow.md#4-review-a-teammates-pr). Then post **at least two comments in your own words**. Request at least one change.
-5. Authors: reply to each comment, push a fix, and get the lead reviewer's approval (their **Request changes** blocks the merge until they approve).
+3. Review both of your teammates' PRs and approve them when they're ready. `main` needs two approvals, so every PR needs both of your teammates.
+4. For at least one of your reviews: use Claude and the GitHub MCP to draft comments, as in [Review a teammate's PR](../Guides/GitHub_PR_Workflow.md#4-review-a-teammates-pr). Then post **at least two comments in your own words**. Request at least one change.
+5. Authors: reply to each comment, push a fix, and get approval from anyone who clicked **Request changes** (it blocks the merge until they approve).
 6. **Update from `main` before you merge.** Your three PRs are open at the same time, so once the first one merges, the other two branches are behind `main`. Before you merge, bring in your teammates' merged work:
    1. In GitHub Desktop, on your branch, click **Fetch origin**.
    2. **Branch → Update from main**. Your branch now has every PR merged so far.
@@ -75,7 +86,7 @@ Each of you, on your own branch:
 
 ## Part 5: Improve the course documents (one person, everyone reviews)
 
-The course documents repo is also yours. Every team has Write access to [CSSE417-AI-Apps/documents](https://github.com/CSSE417-AI-Apps/documents), and you'll help keep it clear all term. This is your team's first contribution. It's a PR to a repo your team doesn't own, reviewed and merged by your team, with no instructor approval.
+The course **`documents`** repo is also yours. Dr. Fisher maintains it to guide the course along, but trusts you to help make it better. Every team has Write access to [CSSE417-AI-Apps/documents](https://github.com/CSSE417-AI-Apps/documents). This is your team's first contribution. It's a PR to a repo your team doesn't own, reviewed and merged by your team, with no instructor approval.
 
 At least **one person on your team** makes **one small PR**, and **the other two review it**. More PRs are welcome: if a teammate also makes one, review theirs too.
 
@@ -87,7 +98,7 @@ At least **one person on your team** makes **one small PR**, and **the other two
    Read @Guides/GitHub_PR_Workflow.md and suggest three small wording changes that would make it clearer for a student. Don't edit anything yet.
    ```
 
-   Pick one suggestion and make the change (or have Claude make it, then read the diff). **Small is good:** one sentence or one step, in one file. Nearly every line in these docs could be a little clearer.
+   Pick one suggestion and make the change (or have Claude make it, then read the diff). **Small is good:** one sentence or one step, in one file. Nearly every line in these docs could be a little clearer or **much** more concise. Help with both!
    - Any edit that makes the docs better is welcome. If you aren't sure a change is OK (a date or a requirement, say), ask Dr. Fisher in class.
    - If more than one teammate makes a PR, pick different files or sections, so you don't fight over the same lines.
    - No real names. This repo is public.
@@ -106,22 +117,7 @@ Update `README.md` so it contains:
 
 ## Deliverables
 
-By the due date, your repo should have:
-
-- [ ] The `protect main` ruleset, active, with an empty bypass list
-- [ ] A `CLAUDE.md` with the three required sections (who you are, how to help, git rules), merged through a PR
-- [ ] One `podcasts/<username>.md` PR per teammate, each approved by both teammates, each with at least two review comments from its lead reviewer and a follow-up fix
-- [ ] At least one merged `documents` PR from your team, approved by your two teammates
-- [ ] The wrap-up README from Part 6
-- [ ] No commits pushed straight to `main`. Every change arrived through a merged PR.
-
-## Grading
-
-Grading happens in Moodle. Each of you completes the Lab 0 quiz on Moodle.
-
-### Moodle quiz
-
-The quiz records your grade. Complete it when **all** of these are true:
+Grading happens in Moodle. Each of you completes the Lab 0 quiz on Moodle, which records your grade. Complete it when **all** of these are true:
 
 1. You set up Claude Pro through the Claude Code extension in VS Code and tried it out.
    - You should also install the Claude desktop app from the [Claude download page](https://claude.ai/download). You're paying for Claude Pro anyway, and the app is a bit nicer than the [claude.ai](https://claude.ai/) page.

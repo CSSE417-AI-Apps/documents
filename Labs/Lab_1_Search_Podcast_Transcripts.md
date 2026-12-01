@@ -4,7 +4,7 @@
 
 ## Overview
 
-Pick a podcast. Turn its transcripts into a vector database, then build a website that lets people search the podcast and ask questions about it. Answers use **retrieval-augmented generation (RAG)**: your code finds the most relevant transcript chunks, then sends them to Gemini in a single prompt.
+Pick **3 or more podcasts**. Turn their transcripts into a vector database, then build a website that lets people search the podcasts and ask questions about them. Answers use **retrieval-augmented generation (RAG)**: your code finds the most relevant transcript chunks, then sends them to Gemini in a single prompt.
 
 This is **not** an agent. Each answer is one stateless model call, and your code (not the model) decides what to retrieve. You'll build an agent, a model that chooses which tools to call, in Lab 2.
 

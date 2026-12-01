@@ -93,7 +93,7 @@ This turns the course rule "every change to `main` goes through an approved PR" 
 
 7. Scroll to the bottom and click **Create**.
 
-To check it worked, look for `protect main` with status **Active** under **Settings → Rules → Rulesets**. In [Lab 0](../Labs/Lab_0_Git_Workflow.md) you'll prove it by trying to push straight to `main` and watching GitHub refuse.
+To check it worked, look for `protect main` with status **Active** under **Settings → Rules → Rulesets**. In [Lab 0](../Labs/Lab_0_Git_Workflow.md) you'll prove it by trying to commit straight to `main` and watching GitHub Desktop stop you.
 
 ## 5. Clone it and add a CLAUDE.md
 

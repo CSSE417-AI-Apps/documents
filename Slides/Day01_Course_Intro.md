@@ -32,8 +32,8 @@ Credits setup guide: *(TODO: add link)*
 
 ## Lab 1: Search Podcast Transcripts
 
-- Pick a podcast
-- Build a vector database from its transcripts
-- Build a website to search it and answer questions about it (RAG)
+- Pick 3 or more podcasts
+- Build a vector database from their transcripts
+- Build a website to search them and answer questions about them (RAG)
 
 Details: [Lab 1 instructions](../Labs/Lab_1_Search_Podcast_Transcripts.md)

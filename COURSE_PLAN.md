@@ -11,9 +11,9 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
 
 ### Lab 1: Search Podcast Transcripts website (first lab; gets students started with AI tools)
 - Renamed from "Podcast Agent" (Nov 30, 2026): Lab 1 has no agent. It is stateless RAG: our code retrieves chunks, then one prompt to Gemini. Agents (model chooses tools) are Lab 2.
-- Each team picks a podcast.
-- They build a vector database from its transcripts.
-- They build a website that lets people search the podcast and ask questions about it (RAG answers).
+- Each team picks 3 or more podcasts (hundreds of episodes in total; mix shows whose feeds publish VTT transcripts with audio-only shows that need Whisper).
+- They build a vector database from their transcripts.
+- They build a website that lets people search the podcasts and ask questions about them (RAG answers).
 - Platform: GCP / Vertex AI / Gemini.
 - The implementation lives in a separate repo; this repo holds only the instructions.
 
