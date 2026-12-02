@@ -1,4 +1,4 @@
-<img src="images/csse417_banner.svg" width="900" alt="CSSE 417: Designing and Building AI Systems, Winter 2026-27, Rose-Hulman, Dr. Fisher">
+<img src="images/csse417_banner.svg" width="900" alt="CSSE 417: Designing and Building AI Systems, Rose-Hulman, Dr. Fisher">
 
 ## Quick Links
 

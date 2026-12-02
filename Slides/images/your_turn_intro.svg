@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="360" viewBox="0 0 400 360">
+  <!-- ring of question marks -->
+  <circle cx="200" cy="200" r="165" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-dasharray="10 8"/>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="52" font-weight="800" text-anchor="middle">
+    <text x="57" y="136" fill="#4A90E2">?</text>
+    <text x="144" y="64" fill="#2BB673">?</text>
+    <text x="256" y="64" fill="#E0A800">?</text>
+    <text x="343" y="136" fill="#4A90E2">?</text>
+    <text x="362" y="248" fill="#2BB673">?</text>
+    <text x="38" y="248" fill="#E0A800">?</text>
+  </g>
+
+  <!-- torso -->
+  <rect x="186" y="190" width="28" height="40" fill="#F3CBA5"/>
+  <path d="M110 360 C110 262 150 222 200 222 C250 222 290 262 290 360 Z" fill="#E8572A"/>
+  <path d="M182 222 L200 248 L218 222 Z" fill="#F3CBA5"/>
+
+  <!-- head -->
+  <circle cx="200" cy="152" r="52" fill="#F3CBA5"/>
+  <path d="M148 150 C146 108 175 92 200 92 C228 92 256 108 252 150 C240 128 220 118 196 122 C176 125 160 134 148 150 Z" fill="#1F2937"/>
+  <circle cx="182" cy="158" r="5" fill="#1F2937"/>
+  <circle cx="218" cy="158" r="5" fill="#1F2937"/>
+  <path d="M184 177 Q200 190 216 177" fill="none" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- arm pointing at self -->
+  <path d="M272 360 L268 318 L238 292" fill="none" stroke="#C9461F" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="236" cy="290" r="17" fill="#F3CBA5"/>
+  <line x1="226" y1="286" x2="203" y2="280" stroke="#F3CBA5" stroke-width="10" stroke-linecap="round"/>
+
+</svg>
