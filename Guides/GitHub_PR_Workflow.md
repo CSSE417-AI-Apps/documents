@@ -57,7 +57,7 @@ Commit as often as you like. Each commit is a save point.
    - Anything you're unsure about, so your reviewer knows where to look hardest
 
    Claude can draft this for you: `Summarize the changes on this branch compared to main, for a PR description.` Edit what it writes before you paste it.
-4. Under **Reviewers**, request a review from a teammate, then click **Create pull request**.
+4. Under **Reviewers**, request reviews from **both** teammates (`main` needs two approvals on a team of 3), then click **Create pull request**.
 
 ## 4. Review a teammate's PR
 
