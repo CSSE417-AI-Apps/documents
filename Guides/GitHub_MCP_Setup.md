@@ -54,7 +54,7 @@ Close and reopen your terminal, then check that `claude --version` prints a vers
 
 ## 3. Add the GitHub MCP server
 
-In a terminal, run this as **one line**, with your token in place of `YOUR_TOKEN`:
+In the same terminal you used in [step 1](#1-install-the-claude-code-command-line) (**PowerShell** on Windows, **Terminal** on Mac), run this as **one line**, with your token in place of `YOUR_TOKEN`. The command is the same on every system:
 
 ```bash
 claude mcp add --transport http --scope user github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_TOKEN" --header "X-MCP-Readonly: true"
@@ -75,7 +75,7 @@ Run `claude mcp list` to confirm `github` shows as connected.
 2. Type `/mcp` and check that **github** is listed and connected.
 3. Try these prompts:
    - `Use the GitHub MCP to list the repos in the CSSE417-AI-Apps org.`
-   - `Use the GitHub MCP to show the open pull requests in CSSE417-AI-Apps/<your-repo>.`
+   - `Use the GitHub MCP to show the most recent pull requests in CSSE417-AI-Apps/documents.`
    - `Summarize the last 5 commits on main in CSSE417-AI-Apps/documents.`
 
 The first time Claude uses a GitHub tool, it asks permission. Read the request and approve it.
