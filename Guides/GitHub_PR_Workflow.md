@@ -89,7 +89,7 @@ Reviewing is a real job, not a rubber stamp. **Your approval is your name on the
    For each comment, explain what the reviewer is asking for and suggest a fix. Don't change anything yet.
    ```
 2. Approvals **stay** when you push new commits, so you don't have to start over. If you changed more than something small, ask your reviewers to look again anyway. If a reviewer clicked **Request changes**, they have to approve before you can merge.
-3. When the PR is approved and every conversation is resolved, the **author** clicks **Merge pull request** on github.com, then **Delete branch**.
+3. When the PR is approved and every conversation is resolved, the **author** clicks **Squash and merge** on github.com, checks that the commit message is the PR's title and description, clicks **Confirm squash and merge**, then **Delete branch**.
 
 ## 6. Sync and clean up
 
