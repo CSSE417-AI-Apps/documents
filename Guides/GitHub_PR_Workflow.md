@@ -33,7 +33,7 @@ This is the last GitHub setup guide. When you're done, head back to the [course 
 
 ## 1. Start a branch
 
-1. In GitHub Desktop, click **Fetch origin**. If it changes to **Pull origin**, click that too, so you start from the latest `main`.
+1. In GitHub Desktop, switch to `main` (**Current Branch → main**), then click **Fetch origin**. If it changes to **Pull origin**, click that too, so you start from the latest `main`.
 2. **Current Branch → New Branch**. Base it on `main`.
 3. Give it a short name that says what it's for: `add-transcript-loader`, `fix-search-crash`.
 
@@ -45,7 +45,7 @@ One branch for each change. Small PRs get better reviews than big ones.
 2. In GitHub Desktop, read **every changed line** in the **Changes** tab. If you can't explain a change, ask Claude about it, or undo it.
 3. Write a commit summary that says what changed ("Load transcripts from GCS bucket"), then click **Commit to `<branch>`**.
 
-Commit as often as you like. Each commit is a save point.
+Commit as often as you like. Each commit is a save point **on your laptop**. Nobody else sees it until you push (step 3).
 
 ## 3. Push and open a PR
 
@@ -89,7 +89,7 @@ Reviewing is a real job, not a rubber stamp. **Your approval is your name on the
    For each comment, explain what the reviewer is asking for and suggest a fix. Don't change anything yet.
    ```
 2. Approvals **stay** when you push new commits, so you don't have to start over. If you changed more than something small, ask your reviewers to look again anyway. If a reviewer clicked **Request changes**, they have to approve before you can merge.
-3. When the PR is approved and every conversation is resolved, the **author** clicks **Merge pull request** on github.com, then **Delete branch**.
+3. When the PR is approved and every comment thread is marked resolved (click **Resolve conversation** under each one once it's handled), the **author** clicks **Merge pull request** on github.com, then **Delete branch**.
 
 ## 6. Sync and clean up
 
