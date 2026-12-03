@@ -18,12 +18,12 @@
 | **Week 1** | | |
 | 1 | Monday<br>Nov 30 | • Course introduction<br>• Introduce Lab 1: Search Podcast Transcripts<br>• 🎞️ [Course intro slides](Slides/Day01_Course_Intro.md)<br>• [Lab 1 instructions](Labs/Lab_1_Search_Podcast_Transcripts.md) |
 | 2 | Tuesday<br>Dec 1 | • Git workflow for the course<br>• 📌 **Assign:** [Lab 0: Git Workflow](Labs/Lab_0_Git_Workflow.md)<br>• ⏰ **Due:** [Claude Pro setup](Guides/Claude_Pro_Setup.md) |
-| 3 | Thursday<br>Dec 3 | • Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
-| 4 | Friday<br>Dec 4 | • Flask app and generative text<br>• 🎞️ [Flask app and generative text slides](Slides/P1_Podcast_Search/Phase_1_Flask_App_and_Generative_Text.md)<br>• ⏰ **Due:** [Lab 0: Git Workflow](Labs/Lab_0_Git_Workflow.md) |
+| 3 | Thursday<br>Dec 3 | • Finish [Lab 0](Labs/Lab_0_Git_Workflow.md) in class<br>• Start Lab 1: initialize your `CLAUDE.md` (give Claude the big picture and small goals)<br>• 📌 **Assign:** [Lab 1: Search Podcast Transcripts](Labs/Lab_1_Search_Podcast_Transcripts.md) |
+| 4 | Friday<br>Dec 4 | • ⏰ **Due:** [Lab 0: Git Workflow](Labs/Lab_0_Git_Workflow.md) |
 | **Week 2** | | |
-| 5 | Monday<br>Dec 7 | |
-| 6 | Tuesday<br>Dec 8 | • Firebase app using Google Cloud<br>• 🎞️ [Firebase app using GCP slides](Slides/P1_Podcast_Search/Phase_2_Firebase_App_Using_GCP.md) |
-| 7 | Thursday<br>Dec 10 | |
+| 5 | Monday<br>Dec 7 | • Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
+| 6 | Tuesday<br>Dec 8 | • Flask app and generative text<br>• 🎞️ [Flask app and generative text slides](Slides/P1_Podcast_Search/Phase_1_Flask_App_and_Generative_Text.md) |
+| 7 | Thursday<br>Dec 10 | • Firebase app using Google Cloud<br>• 🎞️ [Firebase app using GCP slides](Slides/P1_Podcast_Search/Phase_2_Firebase_App_Using_GCP.md) |
 | 8 | Friday<br>Dec 11 | |
 | **Week 3** | | |
 | 9 | Monday<br>Dec 14 | |

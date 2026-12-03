@@ -123,6 +123,10 @@ I'm a student in CSSE 417 (Designing and Building AI Systems) at Rose-Hulman, wo
 - **Stay in scope.** Change only what the task needs. Don't rewrite teammates' code unless I ask. Flag anything that affects them.
 - **No secrets in the repo.** API keys and credentials go in a gitignored `.env`. This repo is public.
 
+## Code style
+
+- Every Python script has a `main()` function and ends with `if __name__ == "__main__": main()`. Helper functions get short docstrings. Use this layout unless there's a good reason not to.
+
 ## Git rules (CSSE 417)
 
 - `main` is protected. Every change goes on a **branch** and reaches `main` through a **pull request** that my teammates approve (two approvals on a team of 3). If I'm about to work on `main`, remind me to make a branch first.
