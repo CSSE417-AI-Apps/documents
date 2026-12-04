@@ -8,7 +8,9 @@ You set up the repo yourselves, including the rules that protect `main`, because
 2. [Create the repo in the org](#2-create-the-repo-in-the-org)
 3. [Give your team access](#3-give-your-team-access)
 4. [Protect `main`](#4-protect-main)
-5. [Clone it and add a CLAUDE.md](#5-clone-it-and-add-a-claudemd)
+5. [Use squash merging for PRs](#5-use-squash-merging-for-prs)
+6. [Clone it](#6-clone-it)
+7. [Add a CLAUDE.md](#7-add-a-claudemd)
 
 Before this, finish [joining the course org](GitHub_Org_Setup.md).
 
@@ -95,14 +97,34 @@ This turns the course rule "every change to `main` goes through an approved PR" 
 
 To check it worked, look for `protect main` with status **Active** under **Settings → Rules → Rulesets**. In [Lab 0](../Labs/Lab_0_Git_Workflow.md) you'll prove it by trying to commit straight to `main` and watching GitHub Desktop stop you.
 
-## 5. Clone it and add a CLAUDE.md
+## 5. Use squash merging for PRs
+
+When a PR merges, GitHub squashes all of its commits into **one commit on `main`**, and that commit's message is the PR's title and description. Your `main` history then reads as one clear entry per PR, instead of every "fix typo" and "try again" commit from the branch.
+
+1. On the repo page: **Settings → General**.
+2. Scroll down to the **Pull Requests** section.
+3. Uncheck **Allow merge commits**.
+4. Leave **Allow squash merging** checked, and set **Default commit message** to **Pull request title and description**.
+5. Uncheck **Allow rebase merging**.
+
+GitHub saves each of these as soon as you click it; there's no Save button. It should look like this:
+
+<img src="images/pr_squash_merge_settings.png" width="700" alt="Pull Requests settings: Allow merge commits unchecked, Allow squash merging checked with default commit message Pull request title and description, Allow rebase merging unchecked">
+
+Now the green button on every PR says **Squash and merge**. Since the PR title and description become the commit on `main`, write them well.
+
+## 6. Clone it
 
 Everyone on the team:
 
 1. In GitHub Desktop: **File → Clone repository → GitHub.com**, then pick your new repo. (If it isn't listed yet, click the refresh button in that dialog.)
 2. **Repository → Open in Visual Studio Code**.
 
-One person, on a branch (see the [PR workflow](GitHub_PR_Workflow.md)), adds a `CLAUDE.md` at the top of the repo. Claude Code reads this file at the start of every conversation, so it's where you tell Claude who you are and how to work with you. Start with this and add project details as you go:
+## 7. Add a CLAUDE.md
+
+One person, on a branch (see the [PR workflow](GitHub_PR_Workflow.md)), adds a `CLAUDE.md` at the top of the repo. Claude Code reads this file at the start of every conversation, so it's where you tell Claude who you are and how to work with you.
+
+The easy way is to let Claude make the file. Copy the text below, then in Claude Code say something like *"Create a CLAUDE.md at the top of this repo with exactly these contents:"* and paste it in.
 
 ```markdown
 # <repo name>
@@ -137,9 +159,11 @@ I'm a student in CSSE 417 (Designing and Building AI Systems) at Rose-Hulman, wo
 - When asked to review a pull request, write the review comments in chat for a human to edit and post. Do not post them.
 ```
 
-That `CLAUDE.md` change is your team's first pull request. The **Who you're working with**, **How to help me** and **Git rules** sections must be in it.
+That `CLAUDE.md` change is your team's first pull request.
 
-You can adjust the wording to fit how your team works. Just remember that Dr. Fisher can see every version of this file in your git history, so keep your changes within the spirit of it: Claude is there to help you learn, not to do the project for you. You can also add more now, like project details, how to run the code, or your team's conventions. Or keep this first PR short and add more later. Do whatever is easiest for your team.
+You can adjust the wording to fit how your team works. Just remember that Dr. Fisher can see every version of this file in your git history, so keep your changes within the spirit of it: Claude is there to help you learn.
+
+This file will grow significantly once you start planning real projects.
 
 ---
 

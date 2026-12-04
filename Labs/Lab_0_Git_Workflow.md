@@ -57,7 +57,7 @@ Follow [the PR workflow](../Guides/GitHub_PR_Workflow.md) for each of these.
 
 ### 4a. Add the CLAUDE.md (one person)
 
-Add the `CLAUDE.md` text that [Making a new repo](../Guides/GitHub_New_Repo.md#5-clone-it-and-add-a-claudemd) requires in every repo. Do it on a branch (for example, `initial-claude-md`), open a PR, and have both teammates review and approve it before it's merged.
+Add the `CLAUDE.md` text that [Making a new repo](../Guides/GitHub_New_Repo.md#7-add-a-claudemd) requires in every repo. Do it on a branch (for example, `initial-claude-md`), open a PR, and have both teammates review and approve it before it's merged.
 
 ### 4b. Podcast proposals (each person)
 
