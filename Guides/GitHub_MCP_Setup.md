@@ -54,7 +54,7 @@ Close and reopen your terminal, then check that `claude --version` prints a vers
 
 ## 3. Add the GitHub MCP server
 
-In a terminal, run this as **one line**, with your token in place of `YOUR_TOKEN`:
+In the same terminal where `claude --version` worked (not the Claude Code chat box), run this as **one line**, with your token in place of `YOUR_TOKEN`:
 
 ```bash
 claude mcp add --transport http --scope user github https://api.githubcopilot.com/mcp/ --header "Authorization: Bearer YOUR_TOKEN" --header "X-MCP-Readonly: true"
