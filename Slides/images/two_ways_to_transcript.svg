@@ -16,7 +16,7 @@
   <rect x="40" y="60" width="400" height="150" rx="18" fill="#FDE7DF" stroke="#E8572A" stroke-width="5"/>
   <text x="240" y="108" font-size="30" font-weight="700" fill="#1F2937" text-anchor="middle">The feed has a transcript</text>
   <text x="240" y="152" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">raw_transcripts/</text>
-  <text x="240" y="184" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">{slug}.vtt or .srt</text>
+  <text x="240" y="184" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">{slug}.vtt</text>
 
   <!-- bottom: audio only -->
   <rect x="40" y="290" width="400" height="150" rx="18" fill="#E1EDFB" stroke="#4A90E2" stroke-width="5"/>

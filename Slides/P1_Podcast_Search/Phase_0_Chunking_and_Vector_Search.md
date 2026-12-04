@@ -662,7 +662,7 @@ One collection holds every podcast; the podcast field tells them apart.
 
 ## Copy episode data onto every chunk
 
-Each chunk's metadata includes the episode's `title`, `podcast`, `published`, `audio_url`.
+Each chunk's metadata includes the episode's `title`, `podcast`, `date`, `audio_url`.
 
 - That's repeated about 60 times per episode
 - But a search result can be **shown immediately**, without looking anything else up
