@@ -58,7 +58,7 @@ The rest of this deck walks through these boxes from left to right.
 ## The goal
 
 ```
-$ python search.py "energy and water use of data centers"
+$ python -m phase_0_command_line_search.s6_search "energy and water use of data centers"
 ```
 
 | | Similarity | Podcast | Episode | Time ▶ |
@@ -87,18 +87,20 @@ The real CLI output also prints the passage text and that same link.
 <img src="../images/phase0_stage1_discovery.svg" width="760" alt="Phase 0 stages with Discovery highlighted">
 
 Every podcast publishes a free **RSS feed**: one XML file listing every episode and its mp3.
-We turn each feed into a clean `episodes.json`.
+We list our podcasts in `podcasts.json`, then turn each feed into a clean `episodes.json`.
 
 | Tech Won't Save Us | Practical AI | Open Circuit | BibleProject | My Strange Bible |
 |---|---|---|---|---|
 | 371 (339 h) | 383 (297 h) | 95 (86 h) | 550 (513 h) | 127 (108 h) |
 
 ```
-data/                                  (gitignored: never commit data)
+data/
+  podcasts.json                        1. the podcast list (slug, title, feed URL, enabled)
   {podcast}/episodes.json              1. one dict per episode
 ```
 
 <!--
+podcasts.json is the one file we write by hand; s1 reads it.
 Five podcasts, about 1,500 episodes and 1,340 hours of audio, from five small downloads.
 We'll keep adding lines to this data layout as we go through the stages.
 -->
@@ -118,12 +120,14 @@ We'll keep adding lines to this data layout as we go through the stages.
 ```
 data/
   {podcast}/episodes.json              1. one dict per episode
-  {podcast}/raw_transcripts/{slug}.*   2. the feed transcript as published (.vtt or .srt)
-  {podcast}/audio/{slug}.mp3           2. only if the feed has no transcript
+  {podcast}/raw_transcripts/{slug}.vtt 2. the feed's VTT transcript, as published
+  {podcast}/audio/{slug}.mp3           2. only if there's no VTT (or .m4a: the feed's format)
 ```
 
 <!--
-Audio is about 60 MB per hour, so 30+ GB for our podcasts. That's why data/ is gitignored.
+Audio is about 60 MB per hour, so 30+ GB for our podcasts. That's why audio/ is gitignored.
+podcasts.json, episodes.json and transcripts/ are committed, so teammates share transcripts
+instead of rerunning Whisper. raw_transcripts/, audio/, chunks/ and chromadb/ are gitignored: big or quick to rebuild.
 BibleProject and EMSB: we reused Whisper transcripts made for an earlier project,
 so only the ~120 newer episodes needed audio downloads.
 -->
@@ -183,7 +187,7 @@ We'll come back to 500 vs 1000 with real search results later in the deck.
 - About 70,000 chunks embedded in **10 minutes**
 
 ```
-data/chromadb/chunks_{size}/           5. one ChromaDB per chunk size, all podcasts
+data/chromadb/                         5. one ChromaDB, one collection per chunk size
 ```
 
 <!--
@@ -248,16 +252,15 @@ This is also a natural place to stop lecturing and start building.
 
 ---
 
-## The files: shared settings
+## The files: the podcast list
 
 | Filename | Description | Output |
 |---|---|---|
-| `config.py` | Holds global configuration data | No output. Holds JSON-like data, but in a `.py` file |
+| `data/podcasts.json` | The podcasts we search: slug, title, RSS feed URL, enabled | No output. Written by hand, read by `s1_discover.py` |
 
 <!--
-The podcast list (key, title, RSS feed), chunk sizes, the Whisper model, and helper
-functions that build every path in the data layout. Every other file imports it.
-config.py and search.py sit at the top of the project, because the Phase 1 Flask app imports them too.
+The one input you write yourself. Set "enabled": false to skip a podcast without deleting it.
+No shared config module: each phase folder stands alone.
 -->
 
 ---
@@ -267,13 +270,13 @@ config.py and search.py sit at the top of the project, because the Phase 1 Flask
 | Filename | Description | Output |
 |---|---|---|
 | `s1_discover.py` | Collects podcast and episode details | `episodes.json` |
-| `s2_download.py` | Downloads the feed's transcript, or the audio if there isn't one | `raw_transcripts/{slug}.vtt` (or `.srt`) or `audio/{slug}.mp3` |
-| `s3_transcribe.py` | Converts audio (or a feed VTT/SRT) to timed text | `transcripts/{slug}.json` |
+| `s2_download.py` | Downloads the feed's transcript, or the audio if there isn't one | `raw_transcripts/{slug}.vtt` or `audio/{slug}.mp3` |
+| `s3_transcribe.py` | Converts the VTT, or the audio (Whisper), to timed text | `transcripts/{slug}.json` |
 
 All in `data/{podcast}/`.
 
 <!--
-These three are in phase_0_command_line_search/. s3 is the slow one (Whisper).
+All six scripts are in phase_0_command_line_search/. s3 is the slow one (Whisper).
 -->
 
 ---
@@ -283,11 +286,11 @@ These three are in phase_0_command_line_search/. s3 is the slow one (Whisper).
 | Filename | Description | Output |
 |---|---|---|
 | `s4_chunk.py` | Groups transcript segments into chunks | `data/{podcast}/chunks/{size}/{slug}.json` |
-| `s5_index.py` | Embeds the chunks and stores them in ChromaDB | `data/chromadb/chunks_{size}/` |
-| `search.py` | Searches ChromaDB from the command line | Results in the terminal |
+| `s5_index.py` | Embeds the chunks and stores them in ChromaDB | `data/chromadb/` (collection `chunks_{size}`) |
+| `s6_search.py` | Searches ChromaDB from the command line | Results in the terminal |
 
 <!--
-s4 and s5 are in phase_0_command_line_search/. search.py is at the top, shared with Phase 1.
+Run each one from the repo root: python -m phase_0_command_line_search.s6_search
 -->
 
 ---
@@ -306,24 +309,28 @@ s1_discover, s2_download, s3_transcribe: from an RSS feed to timed transcripts.
 
 `python -m phase_0_command_line_search.s1_discover` → `data/{podcast}/episodes.json`
 
-1. Download each podcast's RSS feed (`requests`)
+1. Read `data/podcasts.json`; download each enabled podcast's RSS feed (`urllib`)
 2. Parse the XML (`xml.etree.ElementTree`); one `<item>` per episode
 3. Keep what later stages need:
 
 ```json
-{"podcast": "tech-wont-save-us",
- "slug": "canada-s-government-is-rushing-ai-adoption-w-hadrian-mertins-kirkwood",
+{"guid": "Buzzsprout-19345841",
+ "slug": "canadas-government-is-rushing-ai-adoption-w-hadrian-mertins",
  "title": "Canada’s Government is Rushing AI Adoption w/ Hadrian Mertins-Kirkwood",
- "published": "2026-06-18T03:00:00-04:00",  "duration_s": 3665,
+ "date": "2026-06-18T03:00:00-04:00",
+ "description": "The Canadian government is going all in on AI, without ...",
  "audio_url": "https://pscrb.fm/rss/p/www.buzzsprout.com/.../19345841-....mp3",
- "transcripts": [{"url": "https://www.buzzsprout.com/1004689/19345841/transcript.vtt",
-                  "type": "text/vtt"}, ...]}
+ "audio_type": "audio/mpeg",  "duration_seconds": 3665,
+ "vtt_url": "https://www.buzzsprout.com/1004689/19345841/transcript.vtt"}
 ```
 
 <!--
-The slug is made from the title (lowercase, hyphens) and names every file for this episode
-in every later stage. transcripts comes from the Podcasting 2.0 tag <podcast:transcript>.
-This stage is cheap (one download per podcast), so it always rewrites episodes.json.
+The slug is made from the title (lowercase, hyphens; apostrophes, including the curly ’, are dropped)
+and names every file for this episode in every later stage.
+vtt_url comes from the Podcasting 2.0 tag <podcast:transcript type="text/vtt">; it's missing when there's no VTT.
+audio_type matters: Story@Rose's audio is .m4a, not .mp3.
+This stage is cheap (one download per podcast), so it always rewrites episodes.json,
+but an episode keeps its slug once it has one (matched by guid). Run it twice: the second run says "0 new".
 To find a podcast's feed URL, search Apple's iTunes Search API by name.
 -->
 
@@ -331,12 +338,12 @@ To find a podcast's feed URL, search Apple's iTunes Search API by name.
 
 ## Two ways to get a transcript: overview
 
-<img src="../images/two_ways_to_transcript.svg" width="900" alt="raw_transcripts/{slug}.vtt or .srt (convert, seconds) and audio/{slug}.mp3 (Whisper, minutes) both become transcripts/{slug}.json">
+<img src="../images/two_ways_to_transcript.svg" width="900" alt="raw_transcripts/{slug}.vtt (convert, seconds) and audio/{slug}.mp3 (Whisper, minutes) both become transcripts/{slug}.json">
 
 s3 turns both paths into **one** format, so every later stage sees the same JSON.
 
 <!--
-s2 always downloads something: the VTT (or SRT) if the feed has a transcript, otherwise the mp3.
+s2 always downloads something: the VTT if the feed has one, otherwise the audio.
 s3 always produces a transcript: a quick conversion, or a slow Whisper run.
 From s4 on, nothing knows or cares which path an episode took.
 -->
@@ -355,13 +362,12 @@ From s4 on, nothing knows or cares which path an episode took.
 **Or run Whisper yourself.** Practical AI before 2025, and Open Circuit:
 `faster-whisper` with `large-v3-turbo` ran about **17× realtime** on a laptop GPU, so a 45-minute episode takes under 3 minutes.
 
-Check your podcast's RSS feed for `<podcast:transcript>` (VTT or SRT) before you transcribe anything.
+Check your podcast's RSS feed for `<podcast:transcript type="text/vtt">` before you transcribe anything.
 
 <!--
 Buzzsprout and Transistor hosts publish transcripts; Megaphone and Simplecast feeds didn't.
-SRT is VTT's older cousin: numbered cues, commas in the times, and speakers written as "SPEAKER_00: ..."
-instead of <v SPEAKER_00>. The same parser reads both. Feeds may also offer JSON (layout differs by host),
-HTML, or plain text (no timestamps); we skip those.
+We only use VTT. Feeds may also offer SRT (VTT's older cousin), JSON (layout differs by host),
+HTML, or plain text (no timestamps). A team whose podcast only has SRT can add a converter.
 Whisper at 17x realtime is still about a day for 400 hours of audio. Start it early and let it run overnight.
 On a CPU, smaller models (small.en) are a better fit.
 -->
@@ -375,10 +381,11 @@ On a CPU, smaller models (small.en) are a better fit.
 | If... | Then |
 |---|---|
 | `transcripts/{slug}.json` already exists | skip it |
-| the feed links a timed transcript (VTT, else SRT) | save it, as published, to `raw_transcripts/` |
-| otherwise | download the mp3 to `audio/` |
+| the episode has a `vtt_url` | save the VTT, as published, to `raw_transcripts/` |
+| otherwise | download the audio to `audio/` (`.mp3`, or `.m4a` from `audio_type`) |
 
 - Downloads stream to `{slug}.mp3.part`, renamed only when complete
+- No `audio_url`? Warn, count it, and move on: don't crash
 - So a crash or Ctrl-C never leaves a half file that looks finished
 
 <!--
@@ -393,7 +400,7 @@ Flags: --audio-only, --transcripts-only, --limit, --force, --podcast.
 
 `python -m phase_0_command_line_search.s3_transcribe` → `transcripts/{slug}.json`
 
-**From a feed VTT or SRT** (seconds): parse the cues, keep the speaker names, split long cues into sentences (≤ 300 characters)
+**From a feed VTT** (seconds): parse the cues, keep the speaker names, split long cues into sentences (≤ 300 characters)
 
 **From an mp3** (minutes): `faster-whisper`
 
@@ -476,7 +483,7 @@ The pages show header lines without a timestamp.
 <img src="../images/phase0_part2_vectors.svg" width="1000" alt="Phase 0 stages with Chunks, Embeddings, and Vector Search highlighted">
 
 <!--
-s4_chunk, s5_index, search.py: from transcripts to a searchable vector database.
+s4_chunk, s5_index, s6_search: from transcripts to a searchable vector database.
 -->
 
 ---
@@ -587,7 +594,7 @@ The podcast name is in the ID because two shows could have an episode with the s
 
 ## s5_index
 
-`python -m phase_0_command_line_search.s5_index --size 1000` → `data/chromadb/chunks_1000/`
+`python -m phase_0_command_line_search.s5_index --size 1000` → collection `chunks_1000` in `data/chromadb/`
 
 For each episode's chunks file:
 
@@ -599,7 +606,7 @@ About **10 minutes** for 70,000 chunks on a laptop CPU. `--force` deletes the co
 
 <!--
 The first run downloads the embedding model (~80 MB) to ~/.cache/chroma.
-Each chunk size gets its own folder, so data/chromadb/chunks_500/ and chunks_1000/ sit side by side.
+Each chunk size gets its own collection, so chunks_500 and chunks_1000 sit side by side in data/chromadb/.
 -->
 
 ---
@@ -631,7 +638,7 @@ which removes the model from your server entirely.
 ```python
 import chromadb
 
-client = chromadb.PersistentClient(path="data/chromadb/chunks_1000")
+client = chromadb.PersistentClient(path="data/chromadb")
 collection = client.get_or_create_collection(
     "chunks_1000", configuration={"hnsw": {"space": "cosine"}})
 
@@ -665,9 +672,9 @@ Chroma metadata values must be simple: strings, numbers, booleans. No lists or d
 
 ---
 
-## search.py
+## s6_search.py
 
-`python search.py "energy and water use of data centers"`
+`python -m phase_0_command_line_search.s6_search "energy and water use of data centers"`
 
 | Option | Meaning |
 |---|---|
@@ -678,7 +685,7 @@ Chroma metadata values must be simple: strings, numbers, booleans. No lists or d
 | `--no-distinct` | allow several chunks from the same episode |
 | (no query) | interactive: keep asking questions |
 
-The `search()` function returns plain dicts (text, similarity, title, start, `play_url`, ...), so the Flask app can reuse it.
+The `search()` function returns plain dicts (text, similarity, title, start, `play_url`, ...), easy to print now and to send as JSON in Phase 1.
 
 <!--
 play_url is the mp3 URL plus #t=SECONDS, so a result can be played at the right moment.
