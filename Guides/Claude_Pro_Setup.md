@@ -141,7 +141,7 @@ A **skill** is a set of instructions for a task you do over and over, saved in `
 
 ### Usage limits
 
-Pro has usage limits that reset every few hours. To make them last:
+Pro has a usage limit that resets every few hours, and a weekly limit on top of that. `/usage` shows both. To make them last:
 
 - Start a **new conversation** (or `/clear`) for each new task. Long conversations use more of your limit.
 - Be specific: point at files with `@` instead of saying "look through everything."
