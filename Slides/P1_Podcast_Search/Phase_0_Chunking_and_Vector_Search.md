@@ -819,21 +819,19 @@ segments on either side of the hit. That's also what you'll send to Gemini in th
 
 ---
 
-## What do gitignore / commit and why
+## What to commit, what to gitignore, and why
 
-Commit:
-1. podcasts.json and episodes.json 
-2. transcripts/ 
+| | Folder / file | Why |
+|---|---|---|
+| **Commit** | `podcasts.json`, `episodes.json` | Small files, and the whole team needs them |
+| **Commit** | `transcripts/` | Whisper takes hours; teammates share transcripts instead of rerunning it |
+| **Ignore** | `audio/` | ~60 MB per hour of audio, 30+ GB in total: too big for GitHub |
+| **Ignore** | `raw_transcripts/` | Already converted into `transcripts/` |
+| **Ignore** | `chunks/`, `chromadb/` | Quick to rebuild from `transcripts/` |
 
-We commit podcasts and episodes because it is a very small file.
-We commit transcripts because it takes hours to run so it is helpful to keep.
+**Rule of thumb:** commit what's small or expensive to recreate. Ignore what's big or cheap to rebuild.
 
-Ignore:
-1. audio/
-2. chunks/
-3. chromadb/
-
-We ignore they are either easy and quick to run or really large files that would not fit on github.
+---
 
 ## Your team's assignment
 
