@@ -57,7 +57,7 @@ Commit as often as you like. Each commit is a save point **on your laptop**. Nob
    - Anything you're unsure about, so your reviewer knows where to look hardest
 
    Claude can draft this for you: `Summarize the changes on this branch compared to main, for a PR description.` Edit what it writes before you paste it.
-4. Under **Reviewers**, request a review from a teammate, then click **Create pull request**.
+4. Under **Reviewers**, request reviews from **both** teammates (`main` needs two approvals on a team of 3), then click **Create pull request**.
 
 ## 4. Review a teammate's PR
 
@@ -82,14 +82,14 @@ Reviewing is a real job, not a rubber stamp. **Your approval is your name on the
 
 ## 5. Respond to review, then merge
 
-1. Reply to every comment. Fix the code, then commit and push to the **same branch**. The PR updates by itself. Claude can read the review for you through the [GitHub MCP](GitHub_MCP_Setup.md):
+1. For each comment, either fix the code or reply explaining why you didn't. Commit and push fixes to the **same branch**, then reply to say what you changed. The PR updates by itself. Claude can read the review for you through the [GitHub MCP](GitHub_MCP_Setup.md):
 
    ```text
    Use the GitHub MCP to read the review comments on PR #7 in CSSE417-AI-Apps/<your-repo>.
    For each comment, explain what the reviewer is asking for and suggest a fix. Don't change anything yet.
    ```
 2. Approvals **stay** when you push new commits, so you don't have to start over. If you changed more than something small, ask your reviewers to look again anyway. If a reviewer clicked **Request changes**, they have to approve before you can merge.
-3. When the PR is approved and every conversation is resolved, the **author** clicks **Squash and merge** on github.com, checks that the commit message is the PR's title and description, clicks **Confirm squash and merge**, then **Delete branch**.
+3. When the PR is approved and every conversation is resolved, the **author** clicks **Squash and merge** on github.com, checks that the commit title matches the PR title (edit the message box if it doesn't), clicks **Confirm squash and merge**, then **Delete branch**.
 
 ## 6. Sync and clean up
 
