@@ -354,7 +354,7 @@ For each moment: the chunk **plus one neighbor on each side**, merged where they
 In order matters: the model can follow the conversation and the argument.
 Neighbors matter: a hit often starts mid-thought.
 Why not the whole transcript? ~15k tokens per hour of audio, 3-4× more, and it's
-Lab 2's long-context topic.
+Lab 3's long-context topic.
 -->
 
 ---
@@ -468,7 +468,7 @@ Every chat API has the same shape with different names. Underneath, the model st
 long sequence of tokens: the API converts the structure into the "chat template" the model was
 trained on, with special markers where each role starts and stops.
 The model remembers nothing between calls: the conversation IS this list, resent every time.
-Lab 2 preview: tool calls and tool results are just more entries in the same list.
+Lab 3 preview: tool calls and tool results are just more entries in the same list.
 -->
 
 ---
@@ -517,7 +517,7 @@ Also: merge "[17:32], [18:06]" into one group of chips.
 |---|---|---|
 | **One call** | prompt in → text out | the summary |
 | **Chat** | one call per turn, **resending the whole conversation**; the model remembers nothing | the follow-ups |
-| **Agent** | the model runs in a loop and **chooses to call tools** (search, fetch, …) | **Lab 2** |
+| **Agent** | the model runs in a loop and **chooses to call tools** (search, fetch, …) | **Lab 3** |
 
 The summary is the **first answer of the chat**: the conversation opens as if you asked
 *"why this episode for my question?"*
@@ -545,7 +545,7 @@ Worst case: ~7 calls × ~5k tokens per conversation, **no matter what someone pa
 <!--
 Never accept context from the browser: someone could paste 100k tokens into a fake history.
 The summary (the first answer) is read from the server's cache, not from the browser.
-Login and per-user cost caps are Lab 2.
+Login and per-user cost caps are Lab 3.
 -->
 
 ---
@@ -572,7 +572,7 @@ Thinking: summarizing excerpts you were handed doesn't need deep reasoning; meas
 - **AI on the search page:** too many calls nobody reads
 - **The whole transcript in every prompt:** 3-4× the tokens; retrieval does the job
 - **Series:** none of our feeds use RSS season tags. Nearby episode titles get most of the value.
-- **Tools / agents:** Lab 2
+- **Tools / agents:** Lab 3
 
 Saying no is part of the design.
 

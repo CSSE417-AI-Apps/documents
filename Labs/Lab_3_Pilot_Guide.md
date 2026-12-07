@@ -1,6 +1,6 @@
-# Lab 2: Pilot Guide
+# Lab 3: Pilot Guide
 
-> **DRAFT.** Part of [Lab 2: CSSE120 AI TA](Lab_2_CSSE120_AI_TA.md).
+> **DRAFT.** Part of [Lab 3: CSSE120 AI TA](Lab_3_CSSE120_AI_TA.md).
 
 The pilot is where you find out whether your TA helps real students. Simulated students are useful, but they don't get frustrated, give up, or misread hints the way people do.
 

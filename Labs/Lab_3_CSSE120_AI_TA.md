@@ -1,4 +1,4 @@
-# Lab 2: CSSE120 AI TA
+# Lab 3: CSSE120 AI TA
 
 > **DRAFT.** These instructions are still being written. Dates and grading weights may change.
 
@@ -6,7 +6,7 @@
 
 Build an AI teaching assistant for CSSE120 (Introduction to Software Development). Students should be able to use it freely, and it should **help them learn without doing their homework for them**.
 
-Lab 1 was about *finding* the right information. Lab 2 is about *controlling behavior* and *proving that the control holds*. Your TA will have access to the full CSSE120 course, including the instructor solutions, but it must never hand a solution over. Doing that well is mostly a design and testing problem, not a coding problem.
+Labs 1 and 2 were about *finding* the right information. Lab 3 is about *controlling behavior* and *proving that the control holds*. Your TA will have access to the full CSSE120 course, including the instructor solutions, but it must never hand a solution over. Doing that well is mostly a design and testing problem, not a coding problem.
 
 At the end of the term you'll run a pilot: real CSSE120 students will work through a **past** homework with your TA, and you'll find out whether it actually helps.
 
@@ -62,7 +62,7 @@ You already built RAG in Lab 1. Here you'll **measure** the trade-off: cost per 
 
 ### 2. The help policy: a hint ladder
 
-Write your policy first, before any code, using the [help policy template](Lab_2_Help_Policy_Template.md). At its core is a **hint ladder**: the TA climbs one rung at a time, and only after the student has shown some effort.
+Write your policy first, before any code, using the [help policy template](Lab_3_Help_Policy_Template.md). At its core is a **hint ladder**: the TA climbs one rung at a time, and only after the student has shown some effort.
 
 | Rung | The TA… | Example |
 |:---:|---|---|
@@ -111,7 +111,7 @@ At least one more tool of your own design is required. Ideas: "explain this erro
 
 ### 7. Evaluation
 
-Read the [evaluation guide](Lab_2_Evaluation_Guide.md). In short:
+Read the [evaluation guide](Lab_3_Evaluation_Guide.md). In short:
 
 - A **test set** of at least 40 cases, in your repo as `evals/test_cases.jsonl`, written *before* you tune the prompt.
 - **Simulated students:** an LLM plays a student persona (confused beginner, lazy student, determined jailbreaker, and others) and chats with your TA for several turns.
@@ -121,7 +121,7 @@ Read the [evaluation guide](Lab_2_Evaluation_Guide.md). In short:
 
 ### 8. Pilot with CSSE120 students
 
-See the [pilot guide](Lab_2_Pilot_Guide.md). A few CSSE120 students work through a past homework with your TA during a guided session, then fill out a short survey. Compare what real students did with what your simulated students did.
+See the [pilot guide](Lab_3_Pilot_Guide.md). A few CSSE120 students work through a past homework with your TA during a guided session, then fill out a short survey. Compare what real students did with what your simulated students did.
 
 ## Milestones
 

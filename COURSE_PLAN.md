@@ -4,22 +4,36 @@ Instructor-facing planning doc. It changes often, and students aren't expected t
 
 ## Projects
 
-Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Labs/Lab_N_*.md`, 20%). "The project" is the **Self-Selected Team Project** (25%) in `LargerAssignments/`, alongside the **Friday Lecture** (5%). Lab 2 (CSSE120 AI TA) is a smaller canned lab like Lab 1; its weeks 6-10 timing is a placeholder.
+Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Labs/Lab_N_*.md`, 20%). "The project" is the **Self-Selected Team Project** (25%) in `LargerAssignments/`, alongside the **Friday Lecture** (5%). Renumbered Dec 7, 2026: Lab 2 is now Search Your Own Corpus (Lab 1's pipeline on a non-podcast source), and the CSSE120 AI TA moved to Lab 3. Lab 3 is a smaller canned lab like Lab 1; its weeks 6-10 timing is a placeholder.
 
 - Friday Lecture: first slot Dec 11, last Feb 19. Teams sign up by PR to the calendar, first come first served, no topic approval. Each team writes its own short quiz (not checked in); up to 3 quizzes that day, together worth the usual 10 points. Dr. Fisher grades and returns them. Slides in any format; optional check-in as `Slides/Friday_Lectures/W2627_Team_NN_Topic`.
 - Team project: no scope limits (any AI topic, any platform), no approval, no real users required. Final presentations in Week 10, not finals week. Milestone dates TBD.
 
 ### Lab 1: Search Podcast Transcripts website (first lab; gets students started with AI tools)
-- Renamed from "Podcast Agent" (Nov 30, 2026): Lab 1 has no agent. It is stateless RAG: our code retrieves chunks, then one prompt to Gemini. Agents (model chooses tools) are Lab 2.
+- Renamed from "Podcast Agent" (Nov 30, 2026): Lab 1 has no agent. It is stateless RAG: our code retrieves chunks, then one prompt to Gemini. Agents (model chooses tools) are Lab 3.
 - Each team picks 3 or more podcasts (hundreds of episodes in total; mix shows whose feeds publish VTT transcripts with audio-only shows that need Whisper).
 - They build a vector database from their transcripts.
 - They build a website that lets people search the podcasts and ask questions about them (RAG answers).
 - Platform: GCP / Vertex AI / Gemini.
 - The implementation lives in a separate repo; this repo holds only the instructions.
 
-### Lab 2: CSSE120_AI_TA (draft instructions written Nov 11, 2026)
-- Student docs: [Lab_2_CSSE120_AI_TA.md](Labs/Lab_2_CSSE120_AI_TA.md), plus a [help policy template](Labs/Lab_2_Help_Policy_Template.md), an [evaluation guide](Labs/Lab_2_Evaluation_Guide.md), and a [pilot guide](Labs/Lab_2_Pilot_Guide.md). Not yet linked from the calendar.
-- Tentative schedule: Weeks 6–10 (M1 Week 6 → M6 Week 10). This assumes Lab 1 finishes by Week 5. Confirm before putting it on the calendar.
+### Lab 2: Search Your Own Corpus (started Dec 7, 2026)
+- Student doc: [Lab_2_Search_Your_Own_Corpus.md](Labs/Lab_2_Search_Your_Own_Corpus.md). Not yet linked from the calendar.
+- Same idea as Lab 1 (vector DB + search + RAG website), on a non-podcast source: song lyrics, books, or TV/movie scripts. Teams of 3.
+- Decided Dec 7, 2026:
+  - Lab 1 is built together in class; Lab 2 is done entirely outside class. It runs in Weeks 4-5, due Friday of Week 5, overlapping the start of Lab 3 (which is done together in class). Exact timings still to be set.
+  - Some Whisper transcription is preferred but not required.
+  - Teams may reuse their Lab 1 code freely.
+- The learning is in what *doesn't* carry over from podcasts: getting the text (some sources need transcribing), chunking that fits the source (verse, paragraph, scene), metadata and filters, and what "jump to the moment" means without timestamps.
+- Copyright matters more here than in Lab 1: lyrics and scripts are copyrighted and student repos are public. The doc steers teams to public-domain or self-transcribed text, keeps the corpus out of git, and asks for short excerpts with attribution on the site.
+- Open questions:
+  - Same teams as Lab 1?
+  - Is the proposal checked early (e.g. early Week 4), or only the final result?
+  - Should a retrieval eval set (the Phase 0 "misses" list) be required here, as a bridge to Lab 3's evals?
+
+### Lab 3: CSSE120_AI_TA (draft instructions written Nov 11, 2026; was Lab 2 until Dec 7)
+- Student docs: [Lab_3_CSSE120_AI_TA.md](Labs/Lab_3_CSSE120_AI_TA.md), plus a [help policy template](Labs/Lab_3_Help_Policy_Template.md), an [evaluation guide](Labs/Lab_3_Evaluation_Guide.md), and a [pilot guide](Labs/Lab_3_Pilot_Guide.md). Not yet linked from the calendar.
+- Tentative schedule: was Weeks 6–10 (M1 Week 6 → M6 Week 10). Now that Lab 2 (outside class, Weeks 4-5) overlaps Lab 3 in class, Lab 3 starts around Week 4, so Lab 1 has to finish by about the end of Week 3. Rework the milestone weeks and confirm before putting it on the calendar.
 - Dr. Fisher to-dos before launch:
   - Collect the CSSE120 corpus (slides, readings, homework specs, solutions, unit tests) and put it in a **private** GCS bucket that the students' projects can read. Student repos are public, so solutions must never be committed.
   - Choose the pilot homework, and make the buggy starting files for it.
@@ -37,7 +51,7 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
 - Decisions so far:
   - Proof of concept only. Dr. Fisher will talk to the CSSE120 instructors, but nobody expects them to adopt it.
   - Pilot: CSSE120 students work through a *prior* homework with the bot as a guided exercise (no live coursework, so no integrity risk).
-  - Lab 1 is the retrieval lab. Lab 2 is about agent behavior and evaluation.
+  - Labs 1 and 2 are the retrieval labs. Lab 3 is about agent behavior and evaluation.
 - Draft architecture:
   - Course knowledge: try long context (load the whole CSSE120 corpus into Gemini with context caching) instead of RAG. This contrasts with Lab 1, and the question "RAG vs. long context, when?" is a lesson on its own.
   - Help policy as an explicit hint ladder: (0) ask what they've tried → (1) Socratic question → (2) point to the relevant lecture/concept → (3) a worked example on a *different* problem → never the solution. The bot tracks which level each student is on.

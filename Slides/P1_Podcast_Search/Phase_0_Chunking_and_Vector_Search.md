@@ -757,7 +757,7 @@ The embedding of "how much water does AI use" is almost as close to the single w
 as to "data centers use a lot of water" (0.52), so thousands of AI chunks compete with the right ones.
 Ways to fix this later: a bigger embedding model (Vertex AI in phase 2), hybrid keyword + vector search,
 or letting Gemini rewrite the question before searching.
-Your list of misses becomes your evaluation set in Lab 2.
+Your list of misses becomes your evaluation set in Lab 3.
 -->
 
 ---
@@ -845,7 +845,7 @@ Then: try your chunk sizes on **5 questions you write yourselves**. Which wins, 
 
 <!--
 Step 5 is deliberate: a CLI search lets you judge retrieval quality without UI bugs in the way.
-The 5 questions are the first taste of evaluation; Lab 2 does it properly.
+The 5 questions are the first taste of evaluation; Lab 3 does it properly.
 -->
 
 ---

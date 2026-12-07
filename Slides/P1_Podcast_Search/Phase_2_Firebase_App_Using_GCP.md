@@ -867,7 +867,7 @@ gcloud logging read 'resource.labels.service_name="stop-billing"' --freshness=1d
   always-on again; Firestore's keyword search needs a new Enterprise database. A future project.
 - **Cloud Storage for transcripts:** they fit in Firestore
 - **Cloud Run with a Dockerfile:** with no data in the image, a function is simpler
-- **Login, App Check, per-user cost caps:** Lab 2. For now: `max_instances=2`, the Phase 1 chat caps, and the kill switch.
+- **Login, App Check, per-user cost caps:** Lab 3. For now: `max_instances=2`, the Phase 1 chat caps, and the kill switch.
 
 ---
 
