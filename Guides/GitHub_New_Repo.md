@@ -87,6 +87,9 @@ This turns the course rule "every change to `main` goes through an approved PR" 
      - Check **Require conversation resolution before merging**
      - Leave **Require an additional approval for unattributed Copilot pull requests** as it is (checked). It doesn't affect this course.
      - Leave the rest of the boxes under it unchecked. In particular, leave **Dismiss stale pull request approvals** off, so you can keep pushing fixes to a PR without losing its approvals.
+   - **Require status checks to pass**. Expand it and set:
+     - **Require branches to be up to date before merging** as this will help make sure the PR's base branch is up to date before merging it.
+     <img src="images/rulese_require_uptodate_branches.png" alt="Require PR's base branch to be up to date before merging" />
    - Leave the other rules unchecked.
 
    The **Require a pull request before merging** settings should look like this:
