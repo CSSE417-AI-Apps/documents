@@ -1,7 +1,5 @@
 # Lab 2: Search Your Own Corpus
 
-> **DRAFT.** These instructions are still being written.
-
 ## Overview
 
 In Lab 1 we built a website together in class to search podcast transcripts and ask questions about them. In Lab 2 your team builds the same kind of site **on your own, outside of class**, for a different kind of text. Class time during Lab 2 goes to Lab 3, which we build together.
@@ -11,6 +9,8 @@ Choose one of these:
 - **Song lyrics:** one or more artists' catalogs
 - **Books:** a series, an author's complete works, or a genre collection
 - **TV shows or movies:** scripts or subtitles for one or more series or film franchises
+- **YouTube videos:** a channel's lectures, talks or tutorials (you can't run Whisper on YouTube videos, but you might be able to get the transcripts another way)
+- **Rose-Hulman courses:** course descriptions from the [course catalog](https://catalog.rose-hulman.edu/catalog/courses/), plus any syllabus information you can collect
 - Something else that is a large body of text people would want to search
 
 The pipeline is the one you already know: get the text, chunk it, embed the chunks into a vector database, then build a website with search and RAG answers from Gemini. It's still **not** an agent: your code decides what to retrieve, and each answer is one stateless model call.
@@ -73,7 +73,7 @@ Your repo's `README.md` must explain:
 
 ## Milestones
 
-The whole lab is due at the end of **Week 5**; see the [course calendar](../README.md#calendar) for the date. Since none of it happens in class, plan your own schedule. A suggested order:
+See the [course calendar](../README.md#calendar) for any due dates or milestone deliverables. Since none of it happens in class, plan your own schedule. A suggested order:
 
 | Step | Description |
 |---|---|
@@ -86,9 +86,9 @@ The whole lab is due at the end of **Week 5**; see the [course calendar](../READ
 
 Grading happens in Moodle. Each of you completes the Lab 2 quiz on Moodle, which records your grade. Complete it when **all** of these are true:
 
-1. *(TODO: final quiz items. Draft:)*
-2. Your team's `<Term>-Search-<Corpus>-Team-<NN>` repo is public in the CSSE417-AI-Apps org, with `main` protected.
-3. No corpus text is committed to the repo, in any branch or in the history.
-4. Your website is deployed and a user can search, filter by metadata, and ask questions with cited answers.
-5. Your `README.md` covers the corpus, how you got the text, your chunking strategy and why, and what was harder than podcasts.
-6. You personally made at least one PR that your teammates approved and that was merged, and you reviewed at least 2 of your teammates' PRs that were merged.
+1. Your team's `<Term>-Search-<Corpus>-Team-<NN>` repo is public in the CSSE417-AI-Apps org, with `main` protected.
+2. No copyrighted corpus text is committed to the repo, in any branch or in the history.
+3. Your website is deployed and a user can search, filter by metadata, and ask questions with cited answers.
+4. Your `README.md` covers the corpus, how you got the text, your chunking strategy and why, and what was harder than podcasts.
+5. You personally made at least one PR that your teammates approved and that was merged, and you reviewed at least 2 of your teammates' PRs that were merged.
+6. Applied in your own way to your own data choice, your site has all the same features that Lab 1 had for podcasts (with flexibility where your data needs it).

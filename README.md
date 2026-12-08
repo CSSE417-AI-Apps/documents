@@ -21,12 +21,12 @@
 | 3 | Thursday<br>Dec 3 | • Finish [Lab 0](Labs/Lab_0_Git_Workflow.md) in class<br>• Start Lab 1: initialize your `CLAUDE.md` (give Claude the big picture and small goals)<br>• 📌 **Assign:** [Lab 1: Search Podcast Transcripts](Labs/Lab_1_Search_Podcast_Transcripts.md) |
 | 4 | Friday<br>Dec 4 | • Lab 1 planning<br>• Discuss [Friday Lectures](LargerAssignments/FridayLecture.md)<br>• 🎞️ [Phase 0 slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md)<br>• ⏰ **Due:** [Lab 0: Git Workflow](Labs/Lab_0_Git_Workflow.md) |
 | **Week 2** | | |
-| 5 | Monday<br>Dec 7 | • `s1_discover`: podcast RSS feeds to `episodes.json`<br>• 🔗 [Find My Feed](https://rss.com/tools/find-my-feed/): look up a podcast's RSS feed URL<br>• Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md)<br>• Be thinking about [Lab 2](Labs/Lab_2_Search_Your_Own_Corpus.md) |
-| 6 | Tuesday<br>Dec 8 | • Flask app and generative text<br>• 🎞️ [Flask app and generative text slides](Slides/P1_Podcast_Search/Phase_1_Flask_App_and_Generative_Text.md) |
-| 7 | Thursday<br>Dec 10 | • Firebase app using Google Cloud<br>• 🎞️ [Firebase app using GCP slides](Slides/P1_Podcast_Search/Phase_2_Firebase_App_Using_GCP.md) |
-| 8 | Friday<br>Dec 11 | |
+| 5 | Monday<br>Dec 7 | • Pick your podcasts: write `podcasts.json`<br>• 🔗 [Find My Feed](https://rss.com/tools/find-my-feed/): look up a podcast's RSS feed URL<br>• `s1_discover`, part 1: `fetch_feeds()` saves each RSS feed as `feed.xml`<br>• 🎞️ [Phase 0 slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md)<br>• Be thinking about [Lab 2](Labs/Lab_2_Search_Your_Own_Corpus.md) |
+| 6 | Tuesday<br>Dec 8 | • `s1_discover`, part 2: `parse_feeds()` turns each `feed.xml` into `show.json` and `episodes.json`, then open a PR<br>• Start `s2_download`: get each episode's VTT or audio<br>• Long runs: keep the computer awake (`caffeinate -i`) |
+| 7 | Thursday<br>Dec 10 | • Finish `s2_download`<br>• Whisper: model options, and the settings we use<br>• Install `faster-whisper` |
+| 8 | Friday<br>Dec 11 | • `s3_transcribe`: run Whisper<br>• Look at the output: every episode has a transcript |
 | **Week 3** | | |
-| 9 | Monday<br>Dec 14 | |
+| 9 | Monday<br>Dec 14 | • How embeddings work<br>• Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
 | 10 | Tuesday<br>Dec 15 | |
 | 11 | Thursday<br>Dec 17 | |
 | 12 | Friday<br>Dec 18 | |
@@ -34,7 +34,7 @@
 | **Week 4** | | |
 | 13 | Monday<br>Jan 4 | |
 | 14 | Tuesday<br>Jan 5 | |
-| 15 | Thursday<br>Jan 7 | |
+| 15 | Thursday<br>Jan 7 | • 🎞️ [Data: Laptop vs Cloud slides](Slides/P1_Podcast_Search/Data_Laptop_vs_Cloud.md) |
 | 16 | Friday<br>Jan 8 | |
 | **Week 5** | | |
 | 17 | Monday<br>Jan 11 | |

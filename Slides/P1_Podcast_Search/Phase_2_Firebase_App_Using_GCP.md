@@ -385,6 +385,7 @@ Firestore limits that matter: vectors up to **2048** numbers, `find_nearest` ret
 - **Vectors move in with the data:** ChromaDB kept them in its own folder; now each chunk
   document holds its 768 numbers
 - New only in the cloud: `indexed` and `chunk_count` on an episode (the backfill's "done" marks)
+- Deep dive, kind by kind: 🎞️ [Data: Laptop vs Cloud](Data_Laptop_vs_Cloud.md)
 
 ---
 

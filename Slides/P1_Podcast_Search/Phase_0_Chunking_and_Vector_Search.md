@@ -269,7 +269,7 @@ No shared config module: each phase folder stands alone.
 
 | Filename | Description | Output |
 |---|---|---|
-| `s1_discover.py` | Collects podcast and episode details | `episodes.json` |
+| `s1_discover.py` | Saves each RSS feed, then collects podcast and episode details from it | `feed.xml`, `show.json`, `episodes.json` |
 | `s2_download.py` | Downloads the feed's transcript, or the audio if there isn't one | `raw_transcripts/{slug}.vtt` or `audio/{slug}.mp3` |
 | `s3_transcribe.py` | Converts the VTT, or the audio (Whisper), to timed text | `transcripts/{slug}.json` |
 
@@ -305,17 +305,45 @@ s1_discover, s2_download, s3_transcribe: from an RSS feed to timed transcripts.
 
 ---
 
-## s1_discover
+## s1_discover: two steps
 
-`python -m phase_0_command_line_search.s1_discover` → `data/{podcast}/episodes.json`
+`python phase_0_command_line_search/s1_discover.py`, run from the repo root
 
-1. Read `data/podcasts.json`; download each enabled podcast's RSS feed (`urllib`)
-2. Parse the XML (`xml.etree.ElementTree`); one `<item>` per episode
-3. Keep what later stages need:
+```python
+def main():
+    fetch_feeds()   # step 1: needs the network
+    parse_feeds()   # step 2: no network; comment out fetch_feeds() to only re-parse
+```
+
+| Step | Reads | Writes (in `data/{folder_name}/`) |
+|---|---|---|
+| `fetch_feeds()` | `data/podcasts.json`, then each `feed_url` (`urllib`) | `feed.xml`: the server's exact bytes |
+| `parse_feeds()` | each saved `feed.xml` (`xml.etree.ElementTree`) | `show.json`: the `<channel>` (the show)<br>`episodes.json`: one dict per `<item>` (episode) |
+
+```json
+{"title": "Tech Won't Save Us", "author": "Paris Marx", "link": "https://techwontsave.us/",
+ "image": "https://storage.buzzsprout.com/...jpg", "description": "Silicon Valley wants to shape our future, ..."}
+```
+
+<!--
+That JSON is show.json for Tech Won't Save Us, taken from the <channel> of its feed.xml.
+Why save feed.xml first? git diff shows what changed in a feed, teammates parse identical input,
+and you can rerun parsing without the network while you fix the parser.
+Each download goes to feed.xml.part and is renamed when complete. A failed feed prints FAILED and the loop moves on.
+show.json has no folder name: the folder already says it. The title appears in podcasts.json
+(typed by hand, a label) and in show.json (from the feed), and that's fine.
+To find a podcast's feed URL: Find My Feed (rss.com/tools/find-my-feed). Its search needs exact words: "jon stewart" works, "jon steward" finds nothing.
+-->
+
+---
+
+## s1_discover: one episode in `episodes.json`
+
+`parse_feeds()` keeps only what later stages need from each `<item>`:
 
 ```json
 {"guid": "Buzzsprout-19345841",
- "slug": "canadas-government-is-rushing-ai-adoption-w-hadrian-mertins",
+ "filename": "8968926ee7e5f03c",
  "title": "Canada’s Government is Rushing AI Adoption w/ Hadrian Mertins-Kirkwood",
  "date": "2026-06-18T03:00:00-04:00",
  "description": "The Canadian government is going all in on AI, without ...",
@@ -325,13 +353,14 @@ s1_discover, s2_download, s3_transcribe: from an RSS feed to timed transcripts.
 ```
 
 <!--
-The slug is made from the title (lowercase, hyphens; apostrophes, including the curly ’, are dropped)
-and names every file for this episode in every later stage.
-vtt_url comes from the Podcasting 2.0 tag <podcast:transcript type="text/vtt">; it's missing when there's no VTT.
+filename is a 16-character hash of the guid:
+hashlib.blake2b(guid.encode("utf-8"), digest_size=8).hexdigest(). Never Python's hash(), which changes every run.
+It names every file for this episode in every later stage, and it comes out the same on every run with no saved state.
+The cost: you can't tell which episode a file is from its name; look up filename in episodes.json.
+Skip episodes with a missing or duplicate guid, with a warning.
+vtt_url comes from the Podcasting 2.0 tag <podcast:transcript type="text/vtt">; it's null when there's no VTT.
 audio_type matters: Story@Rose's audio is .m4a, not .mp3.
-This stage is cheap (one download per podcast), so it always rewrites episodes.json,
-but an episode keeps its slug once it has one (matched by guid). Run it twice: the second run says "0 new".
-To find a podcast's feed URL, search Apple's iTunes Search API by name.
+This stage is cheap, so it always rewrites show.json and episodes.json.
 -->
 
 ---
@@ -396,27 +425,99 @@ Flags: --audio-only, --transcripts-only, --limit, --force, --podcast.
 
 ---
 
+## Long runs: keep the computer awake
+
+Downloading the audio and running Whisper take **hours**. If the laptop sleeps, the run stops.
+
+**Mac:** put `caffeinate -i` in front of the command
+
+```bash
+caffeinate -i python phase_0_command_line_search/s2_download.py
+```
+
+- `-i` stops the Mac from going to sleep when idle, only while the command runs. When it finishes, sleep works again.
+- Keep it plugged in, with the lid open.
+
+**Windows:** there's no `caffeinate`. Set **Settings → System → Power → Sleep** to *Never* while plugged in, then set it back when the run ends.
+
+Stopped anyway? Just rerun: every stage skips the work it already finished.
+
+<!--
+caffeinate is built into macOS. -i prevents idle sleep; closing the lid can still sleep the Mac.
+To keep a log as well: caffeinate -i python -u phase_0_command_line_search/s2_download.py 2>&1 | tee data/logs/s2_download.log
+(-u makes Python print right away instead of buffering, so the log fills in live.)
+On Windows, PowerToys Awake does the same job as caffeinate if you'd rather not change settings.
+-->
+
+---
+
 ## s3_transcribe
 
 `python -m phase_0_command_line_search.s3_transcribe` → `transcripts/{slug}.json`
 
 **From a feed VTT** (seconds): parse the cues, keep the speaker names, split long cues into sentences (≤ 300 characters)
 
-**From an mp3** (minutes): `faster-whisper`
-
-```python
-model = WhisperModel("large-v3-turbo", device="mps", compute_type="float16")
-segments, info = model.transcribe("episode.mp3", language="en",
-                                  vad_filter=True,                   # skip silence and music
-                                  condition_on_previous_text=False)  # avoid repeated-line loops
-```
+**From audio** (minutes): run Whisper, `faster-whisper` with `large-v3-turbo` (next two slides)
 
 Ctrl-C finishes the current episode, then stops. Rerun to continue.
 
 <!--
-device="mps" is the Apple silicon GPU; on other machines use "auto" (CUDA if available, else CPU).
-For the long run: nohup caffeinate -i python -u -m phase_0_command_line_search.s3_transcribe --whisper-only > data/logs/s3_whisper_log.txt &
+For the long run: nohup caffeinate -i python -u phase_0_command_line_search/s3_transcribe.py --whisper-only > data/logs/s3_whisper_log.txt &
 Whisper doesn't identify speakers, so speaker is null for those transcripts.
+-->
+
+---
+
+## Whisper: which model?
+
+Whisper is OpenAI's open speech-to-text model. It runs on **your** machine: free, but slow.
+
+| Model | Parameters | Notes |
+|---|---:|---|
+| `tiny`, `base` | 39 M, 74 M | Fast, but makes many mistakes |
+| `small`, `medium` | 244 M, 769 M | `.en` versions are English-only |
+| `large-v3` | 1,550 M | The most accurate, and the slowest |
+| **`large-v3-turbo`** | **809 M** | `large-v3` with 4 decoder layers instead of 32: much faster, nearly as accurate |
+
+The **same models** come in several packages: `openai-whisper` (the original, PyTorch), **`faster-whisper`** (CTranslate2: faster, less memory, no PyTorch), `whisper.cpp`, `mlx-whisper` (Apple).
+
+**We picked `faster-whisper` + `large-v3-turbo`:** close to the best accuracy, at a speed a laptop can handle.
+
+<!--
+Benchmarks on an M4 Pro MacBook: small.en on CPU 5x realtime, large-v3-turbo on CPU 6x,
+large-v3-turbo on the Apple GPU 17x. A 45-minute episode takes under 3 minutes on the GPU.
+Our team's 211 episodes without VTT are roughly 240+ hours of audio:
+about 14 hours at 17x, about 40 hours at 6x. On a CPU-only laptop, test with --limit first,
+and consider a smaller model or fewer episodes.
+Pick the device for the machine: "mps" on Apple silicon (experimental in ctranslate2),
+"cuda" with compute_type="float16" on an NVIDIA GPU, otherwise "cpu".
+-->
+
+---
+
+## Whisper: the call
+
+```python
+model = WhisperModel("large-v3-turbo", device=device, compute_type=compute_type)
+segments, info = model.transcribe(audio_path,
+                                  language="en",                     # skip language detection
+                                  vad_filter=True,                   # skip silence and music: fewer made-up lines
+                                  beam_size=5,                       # try 5 candidate texts at each step, keep the best
+                                  condition_on_previous_text=False)  # avoid the same line repeated forever
+spoken = [{"start": round(s.start, 2), "end": round(s.end, 2),
+           "speaker": None, "text": s.text.strip()}
+          for s in segments if s.text.strip()]
+```
+
+- Times are rounded to **2 decimals**, the text is **stripped**, and **empty segments are dropped**
+- `speaker` is `None`: Whisper doesn't know who is talking
+- The transcript's `source` is `"faster-whisper large-v3-turbo"`, so you can tell later which transcripts came from Whisper
+
+<!--
+transcribe() returns a generator: the real work happens in the list comprehension, one segment at a time.
+VAD = voice activity detection. Without it, Whisper tends to invent text during music and silence.
+condition_on_previous_text=True (the default) feeds the last text back in as a prompt;
+when Whisper makes a mistake, it can then repeat the same line for minutes.
 -->
 
 ---
