@@ -51,10 +51,16 @@ You can optionally add your team name to the end if you'd like. So the two choic
 2. **Owner:** CSSE417-AI-Apps (not your personal account).
 3. **Repository name:** the name from step 1.
 4. **Visibility:** **Public**.
-5. Check **Add a README file**. The repo needs a first commit on `main` before you can protect `main`.
+5. Turn **Add README** **On**. The repo needs a first commit on `main` before you can protect `main`.
 6. **Add .gitignore:** pick the template for your language (for example, **Python**), if the instructions name one.
 7. **Add license:** **MIT License**. It's a short, standard open-source license that lets anyone reuse your code as long as they keep your copyright notice.
 8. Click **Create repository**.
+
+Before you click **Create repository**, the Configuration section should look like this. **Make sure Add README is On.** It's the step teams miss most often.
+
+<img src="images/new_repo_add_readme_on.png" width="600" alt="New repository Configuration section: visibility Public, no template, Add README toggled On (marked with a red arrow), .gitignore set to Python, and MIT License">
+
+If you already made the repo without a README, add any file to `main` (for example, **Add file → Create new file → README.md** on the repo page) before step 4.
 
 ## 3. Give your team access
 
@@ -87,11 +93,12 @@ This turns the course rule "every change to `main` goes through an approved PR" 
      - Check **Require conversation resolution before merging**
      - Leave **Require an additional approval for unattributed Copilot pull requests** as it is (checked). It doesn't affect this course.
      - Leave the rest of the boxes under it unchecked. In particular, leave **Dismiss stale pull request approvals** off, so you can keep pushing fixes to a PR without losing its approvals.
+     - **Allowed merge methods:** open the dropdown and leave only **Squash** checked (see [section 5](#5-use-squash-merging-for-prs)).
    - Leave the other rules unchecked.
 
    The **Require a pull request before merging** settings should look like this:
 
-   <img src="images/ruleset_require_pr_settings.png" width="700" alt="Require a pull request before merging, expanded: Required approvals 2, Require conversation resolution before merging checked">
+   <img src="images/ruleset_require_pr_settings.png" width="700" alt="Require a pull request before merging, expanded: Required approvals 2, Require conversation resolution before merging and Require an additional approval for unattributed Copilot pull requests checked, other boxes unchecked, Allowed merge methods dropdown open with only Squash selected">
 
 7. Scroll to the bottom and click **Create**.
 

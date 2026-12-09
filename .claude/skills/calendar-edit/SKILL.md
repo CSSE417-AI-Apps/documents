@@ -9,7 +9,7 @@ The calendar is the Markdown table under `## 📅 Calendar` in the root `README.
 
 ## Row types
 
-- **Meeting row:** `| 21 | Tuesday<br>Jan 19 | • topic<br>• 🎞️ [slides](...) |`. Day is the meeting count (1..39). Date is the full weekday name, then `<br>`, then the abbreviated month and day (Nov, Dec, Jan, Feb).
+- **Meeting row:** `| 20 | Tuesday<br>Jan 19 | • topic<br>• 🎞️ [slides](...) |`. Day is the meeting count (1..38 in W2627). Date is the full weekday name, then `<br>`, then the abbreviated month and day (Nov, Dec, Jan, Feb).
 - **Week divider:** `| **Week N** | | |`, placed before the first meeting of each week.
 - **Special rows:** `**Holiday Break**`, the MLK no-class row (blank Day cell), and `**Finals Week**`. These don't get Day numbers.
 - **Institutional notes** go in italics after another `<br>` in the Date cell (e.g. `*Last day to add a class*`).

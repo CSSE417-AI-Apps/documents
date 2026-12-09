@@ -33,7 +33,7 @@ Course design notes, open decisions, and the evolving plan live in `COURSE_PLAN.
 - The calendar is in the root `README.md`, so it's the first thing students see on GitHub. It's just "the calendar" for now; in future years it will be archived as the Winter 2026-2027 calendar.
 - Format is a **Markdown table** modeled on Dr. Fisher's earlier HTML calendars (most recent: `/Users/davidfisher/Documents/Rose/github/course-calendars/ME435/fall_2026_2027.html`). No HTML pages — Markdown only.
 - The class meets **Monday, Tuesday, Thursday, Friday**. Don't put the meeting time on the calendar.
-- The `Day` column counts class meetings (1..39) and is separate from the `Week` divider rows. Keep meeting order intact when holidays make weeks irregular.
+- The `Day` column counts class meetings (1..38 in W2627) and is separate from the `Week` divider rows. Keep meeting order intact when holidays make weeks irregular.
 - Every displayed weekday must match its date. Check this (e.g. with `cal`) after any calendar edit.
 
 ### Winter 2026-2027 dates (source: Rose-Hulman 2026-27 academic calendar)
@@ -52,7 +52,7 @@ Course design notes, open decisions, and the evolving plan live in `COURSE_PLAN.
 | Feb 22-25 | Final exams |
 | Mon Mar 1 | Final grades due 9:00 a.m.; term ends |
 
-Meeting weeks: Weeks 1-3 = Nov 30 – Dec 18 (12 meetings), holiday break, Weeks 4-10 = Jan 4 – Feb 19 (Week 6 has 3 meetings because of MLK Day). **39 meetings total**, then finals week.
+Meeting weeks: Weeks 1-3 = Nov 30 – Dec 17 (11 meetings; Fri Dec 18 is a day off for the Exam 1 oral exams), holiday break, Weeks 4-10 = Jan 4 – Feb 19 (Week 6 has 3 meetings because of MLK Day). **38 meetings total**, then finals week.
 
 ## Platform / tools
 

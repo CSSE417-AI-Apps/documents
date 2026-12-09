@@ -22,48 +22,48 @@
 | 4 | Friday<br>Dec 4 | • Lab 1 planning<br>• Discuss [Friday Lectures](LargerAssignments/FridayLecture.md)<br>• 🎞️ [Phase 0 slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md)<br>• ⏰ **Due:** [Lab 0: Git Workflow](Labs/Lab_0_Git_Workflow.md) |
 | **Week 2** | | |
 | 5 | Monday<br>Dec 7 | • Pick your podcasts: write `podcasts.json`<br>• 🔗 [Find My Feed](https://rss.com/tools/find-my-feed/): look up a podcast's RSS feed URL<br>• `s1_discover`, part 1: `fetch_feeds()` saves each RSS feed as `feed.xml`<br>• 🎞️ [Phase 0 slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md)<br>• Be thinking about [Lab 2](Labs/Lab_2_Search_Your_Own_Corpus.md) |
-| 6 | Tuesday<br>Dec 8 | • `s1_discover`, part 2: `parse_feeds()` turns each `feed.xml` into `show.json` and `episodes.json`, then open a PR<br>• Start `s2_download`: get each episode's VTT or audio<br>• Long runs: keep the computer awake (`caffeinate -i`) |
-| 7 | Thursday<br>Dec 10 | • Finish `s2_download`<br>• Whisper: model options, and the settings we use<br>• Install `faster-whisper` |
-| 8 | Friday<br>Dec 11 | • `s3_transcribe`: run Whisper<br>• Look at the output: every episode has a transcript |
+| 6 | Tuesday<br>Dec 8 | • `s1_discover`, part 2: `parse_feeds()` turns each `feed.xml` into `show.json` and `episodes.json` |
+| 7 | Thursday<br>Dec 10 | • PR Practice: review and merge the `s1_discover` PR<br>• Whisper: model options, and the settings we use |
+| 8 | Friday<br>Dec 11 | • `s2_download`: get each episode's VTT or audio<br>• Long runs: keep the computer awake (`caffeinate -i`)<br>• Install `faster-whisper` (here or Monday) |
 | **Week 3** | | |
-| 9 | Monday<br>Dec 14 | • How embeddings work<br>• Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
-| 10 | Tuesday<br>Dec 15 | |
+| 9 | Monday<br>Dec 14 | • Install `faster-whisper`, if not done Friday<br>• `s3_transcribe`: run Whisper |
+| 10 | Tuesday<br>Dec 15 | • How embeddings work<br>• Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
 | 11 | Thursday<br>Dec 17 | |
-| 12 | Friday<br>Dec 18 | |
+| | Friday<br>Dec 18 | 🗣️ *No class: a day off for the Exam 1 oral exams (Dec 17 and 18)* |
 | 🎄 **Holiday Break** | | *No class Dec 21 – Jan 1. Classes resume Monday Jan 4.* |
 | **Week 4** | | |
-| 13 | Monday<br>Jan 4 | |
-| 14 | Tuesday<br>Jan 5 | |
-| 15 | Thursday<br>Jan 7 | • 🎞️ [Data: Laptop vs Cloud slides](Slides/P1_Podcast_Search/Data_Laptop_vs_Cloud.md) |
-| 16 | Friday<br>Jan 8 | |
+| 12 | Monday<br>Jan 4 | |
+| 13 | Tuesday<br>Jan 5 | |
+| 14 | Thursday<br>Jan 7 | • 🎞️ [Data: Laptop vs Cloud slides](Slides/P1_Podcast_Search/Data_Laptop_vs_Cloud.md) |
+| 15 | Friday<br>Jan 8 | |
 | **Week 5** | | |
-| 17 | Monday<br>Jan 11 | |
-| 18 | Tuesday<br>Jan 12 | |
-| 19 | Thursday<br>Jan 14 | |
-| 20 | Friday<br>Jan 15 | |
+| 16 | Monday<br>Jan 11 | |
+| 17 | Tuesday<br>Jan 12 | |
+| 18 | Thursday<br>Jan 14 | |
+| 19 | Friday<br>Jan 15 | |
 | **Week 6** | | |
 | | Monday<br>Jan 18 | 🕊️ *No class: Martin Luther King, Jr. Day* |
-| 21 | Tuesday<br>Jan 19 | |
-| 22 | Thursday<br>Jan 21 | |
-| 23 | Friday<br>Jan 22 | |
+| 20 | Tuesday<br>Jan 19 | |
+| 21 | Thursday<br>Jan 21 | |
+| 22 | Friday<br>Jan 22 | |
 | **Week 7** | | |
-| 24 | Monday<br>Jan 25 | |
-| 25 | Tuesday<br>Jan 26 | |
-| 26 | Thursday<br>Jan 28 | |
-| 27 | Friday<br>Jan 29 | |
+| 23 | Monday<br>Jan 25 | |
+| 24 | Tuesday<br>Jan 26 | |
+| 25 | Thursday<br>Jan 28 | |
+| 26 | Friday<br>Jan 29 | |
 | **Week 8** | | |
-| 28 | Monday<br>Feb 1 | |
-| 29 | Tuesday<br>Feb 2 | |
-| 30 | Thursday<br>Feb 4 | |
-| 31 | Friday<br>Feb 5<br>*Last day to drop (W)* | |
+| 27 | Monday<br>Feb 1 | |
+| 28 | Tuesday<br>Feb 2 | |
+| 29 | Thursday<br>Feb 4 | |
+| 30 | Friday<br>Feb 5<br>*Last day to drop (W)* | |
 | **Week 9** | | |
-| 32 | Monday<br>Feb 8 | |
-| 33 | Tuesday<br>Feb 9 | |
-| 34 | Thursday<br>Feb 11 | |
-| 35 | Friday<br>Feb 12 | |
+| 31 | Monday<br>Feb 8 | |
+| 32 | Tuesday<br>Feb 9 | |
+| 33 | Thursday<br>Feb 11 | |
+| 34 | Friday<br>Feb 12 | |
 | **Week 10** | | |
-| 36 | Monday<br>Feb 15 | |
-| 37 | Tuesday<br>Feb 16 | |
-| 38 | Thursday<br>Feb 18 | |
-| 39 | Friday<br>Feb 19 | |
+| 35 | Monday<br>Feb 15 | |
+| 36 | Tuesday<br>Feb 16 | |
+| 37 | Thursday<br>Feb 18 | |
+| 38 | Friday<br>Feb 19 | |
 | 🎓 **Finals Week** | Feb 22–25 | *Final exam period* |

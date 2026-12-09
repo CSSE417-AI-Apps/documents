@@ -6,7 +6,7 @@ Instructor-facing planning doc. It changes often, and students aren't expected t
 
 Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Labs/Lab_N_*.md`, 20%). "The project" is the **Self-Selected Team Project** (25%) in `LargerAssignments/`, alongside the **Friday Lecture** (5%). Renumbered Dec 7, 2026: Lab 2 is now Search Your Own Corpus (Lab 1's pipeline on a non-podcast source), and the CSSE120 AI TA moved to Lab 3. Lab 3 is a smaller canned lab like Lab 1; its weeks 6-10 timing is a placeholder.
 
-- Friday Lecture: first slot Dec 11, last Feb 19. Teams sign up by PR to the calendar, first come first served, no topic approval. Each team writes its own short quiz (not checked in); up to 3 quizzes that day, together worth the usual 10 points. Dr. Fisher grades and returns them. Slides in any format; optional check-in as `Slides/Friday_Lectures/W2627_Team_NN_Topic`.
+- Friday Lecture: first slot Dec 11, last Feb 19 (no class Dec 18). Teams sign up by PR to the calendar, first come first served, no topic approval. Each team writes its own short quiz (not checked in); up to 3 quizzes that day, together worth the usual 10 points. Dr. Fisher grades and returns them. Slides in any format; optional check-in as `Slides/Friday_Lectures/W2627_Team_NN_Topic`.
 - Team project: no scope limits (any AI topic, any platform), no approval, no real users required. Final presentations in Week 10, not finals week. Milestone dates TBD.
 
 ### Lab 1: Search Podcast Transcripts website (first lab; gets students started with AI tools)
@@ -62,6 +62,21 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
   - Evals: simulated students (an LLM playing a confused student, a lazy student, a jailbreaker) chat with the TA. An LLM judge scores each chat for leaks, correctness, and helpfulness. Then the human pilot plus a survey.
 - Draft milestones: (1) help policy doc + test set → (2) baseline bot (long context + system prompt) → (3) hint ladder + guardrail → (4) tools → (5) automated eval report → (6) pilot with CSSE120 students + final report
 - Still open: one shared bot vs. one per team; which CSSE120 materials and homeworks to load
+
+### Chunk and Rank Challenge (started Dec 9, 2026)
+- Student doc: [ChunkAndRankChallenge.md](LargerAssignments/ChunkAndRankChallenge.md) (marked DRAFT). Not yet linked from the calendar.
+- Repo: [Chunk-and-Rank-Challenge](https://github.com/CSSE417-AI-Apps/Chunk-and-Rank-Challenge), for the queries, corpus list, submissions, scoring code and a local Flask leaderboard. Its `CLAUDE.md` is the full implementation spec; the code isn't built yet.
+- Builds on Lab 1 Phase 0. Teams' code goes in a `chunk_and_rank_challenge/` folder of their Lab 1 repo (no new repo). Every team searches *Tech Won't Save Us* (about 370 episodes) for the same 5 questions. Each team's humans submit a top 5 per question (the gold standard), and its system submits a top 10 (the run). Runs are scored with NDCG@10 (pytrec_eval) against the other teams' pooled picks: rank points 5 to 1, summed, with the scored team's own picks left out. Team 01 judges too, and its unchanged Lab 1 search is the baseline.
+- It gives every team a shared retrieval eval set, which bears on Lab 2's open question above.
+- Decided Dec 9, 2026:
+  - Corpus cutoff: one week before the gold-standard deadline, then frozen.
+  - Team 01 judges like any team, and its run is the baseline.
+  - A question is scored once 2 teams have judged it.
+  - Dates go on the calendar, not in the doc.
+  - The challenge is scored on a leaderboard, but the doc says nothing about score and grade: it's for fun.
+  - Two surprise questions, held back and added after the final runs, to show overfitting. Their text stays out of the public repos until then.
+- The two surprise questions were drafted Dec 9, 2026 in the private `notes` repo (`ChunkAndRankChallenge/`). Never put their text in a public repo before release.
+- Still open: dates (Lab 2 already fills Weeks 4-5 outside class).
 
 ### Later projects
 - TBD

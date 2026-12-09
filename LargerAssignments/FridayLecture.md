@@ -14,7 +14,7 @@ If 3 teams present on the same Friday, you get 15 minutes, max. If only 1 or 2 t
 
 ## Pick a day and a topic
 
-- Fridays from **Dec 11 through Feb 19** (Week 10) are open. Up to **3 teams** per Friday.
+- Fridays from **Dec 11 through Feb 19** (Week 10) are open, except Dec 18 (no class). Up to **3 teams** per Friday.
 - **First come, first served,** for both the day and the topic. No approval needed. If you'd like feedback on your idea, ask Dr. Fisher.
 - **Sign up with a pull request to this repo.** Add a line to your Friday's row in the [course calendar](../README.md):
 
