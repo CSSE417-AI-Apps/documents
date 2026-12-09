@@ -23,7 +23,7 @@
     <text x="40" y="226">document: "Being the son of</text>
     <text x="40" y="250">           God. …"</text>
     <text x="40" y="282">metadata:</text>
-    <text x="60" y="308">podcast, slug,</text>
+    <text x="60" y="308">podcast, filename,</text>
     <text x="60" y="332">start: 748.31, end: 823.67</text>
     <text x="60" y="358" fill="#E8572A">title, published,</text>
     <text x="60" y="382" fill="#E8572A">audio_url, podcast_title</text>
@@ -37,10 +37,10 @@
     <rect x="490" y="110" width="400" height="430" rx="14" fill="#FEF6DC" stroke="#E0A800" stroke-width="3"/>
     <rect x="490" y="110" width="400" height="54" rx="14" fill="#E0A800"/>
     <rect x="490" y="140" width="400" height="24" fill="#E0A800"/>
-    <text x="690" y="145" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">chunks/1000/{slug}.json</text>
+    <text x="690" y="145" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">chunks/1000/{filename}.json</text>
     <text x="510" y="198">id: "bibleproject/…/015"</text>
     <text x="510" y="226">podcast: "bibleproject"</text>
-    <text x="510" y="254">slug: "jesus-as-the-psalm-2-…"</text>
+    <text x="510" y="254">filename: "jesus-as-the-psalm…"</text>
     <text x="510" y="282">start: 748.31</text>
     <text x="510" y="310">end: 823.67</text>
     <text x="510" y="338">segment_first: 181</text>
@@ -56,14 +56,14 @@
     <rect x="960" y="140" width="400" height="24" fill="#4A90E2"/>
     <text x="1160" y="145" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#FFFFFF">Firestore document</text>
     <text x="980" y="198" fill="#E8572A">ID: bibleproject__…__015</text>
-    <text x="980" y="226">podcast, slug</text>
+    <text x="980" y="226">podcast, filename</text>
     <text x="980" y="254" fill="#E8572A">index: 15</text>
     <text x="980" y="282">start: 748.31, end: 823.67</text>
     <text x="980" y="310">segment_first: 181</text>
     <text x="980" y="338">segment_last: 196</text>
     <text x="980" y="366">text: "Being the son of God. …"</text>
     <text x="980" y="402" fill="#E8572A" font-weight="bold">lines: 16 × {start, end,</text>
-    <text x="1124" y="426" fill="#E8572A" font-weight="bold">text, speaker}</text>
+    <text x="1124" y="426" fill="#E8572A" font-weight="bold">text, speaker?}</text>
     <text x="980" y="462" fill="#E8572A" font-weight="bold">embedding: 768 numbers</text>
     <text x="980" y="488" fill="#6B7280">[0.0317, 0.0004, …]</text>
     <text x="980" y="526" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#6B7280">episode fields: one batched read</text>

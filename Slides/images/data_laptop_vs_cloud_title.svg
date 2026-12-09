@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 230" width="1300" height="230" font-family="Helvetica, Arial, sans-serif">
+  <!-- left: data/ folder -->
+  <g transform="translate(260,80)">
+    <path d="M-62,-40 L-19,-40 L-7,-26 L62,-26 L62,45 L-62,45 Z" fill="#E0A800"/>
+    <rect x="-62" y="-15" width="124" height="60" rx="6" fill="#F2C94C"/>
+  </g>
+  <text x="260" y="172" text-anchor="middle" font-size="30" font-weight="bold" fill="#1F2937" font-family="Menlo, monospace">data/</text>
+  <text x="260" y="206" text-anchor="middle" font-size="22" fill="#6B7280">files on your laptop</text>
+
+  <!-- right: Firestore -->
+  <g transform="translate(1040,10)">
+    <path d="M-54,40 L-54,112 A54,18 0 0 0 54,112 L54,40" fill="#E0A800"/>
+    <ellipse cx="0" cy="40" rx="54" ry="18" fill="#F2C94C"/>
+    <path d="M-54,64 A54,18 0 0 0 54,64 M-54,88 A54,18 0 0 0 54,88" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+  </g>
+  <text x="1040" y="172" text-anchor="middle" font-size="30" font-weight="bold" fill="#1F2937">Firestore</text>
+  <text x="1040" y="206" text-anchor="middle" font-size="22" fill="#6B7280">documents in the cloud</text>
+</svg>
