@@ -276,7 +276,7 @@ A budget only **sends email**; it doesn't stop spending. So, **before anything t
 3. **Test the kill switch with fake budget messages** before you trust it.
 4. Give your API's service account only the roles it needs (least privilege).
 
-**Who pays:** Dr. Fisher has applied to the Google Cloud Teaching Credits Program for free student credits, but no answer has come yet. Until one does, **one person on each team puts a personal credit card** on the team's Google Cloud project (the Blaze plan). Sorry! That's why we're so careful: a **$10 budget**, and a kill switch that stops billing at $8. A careful team spends a few dollars for the whole lab.
+**Who pays:** Dr. Fisher has applied to the Google Cloud Teaching Credits Program for free student credits, but no answer has come yet. Until one does, **one person on each team puts a personal credit card** on the team's Google Cloud project (the Blaze plan). Your team splits the bill, and we'll close billing at the end of the quarter. Sorry! That's why we're so careful: a **$10 budget**, and a kill switch that stops billing at $8. A careful team spends a few dollars for the whole lab.
 
 ### Data and search in the cloud
 

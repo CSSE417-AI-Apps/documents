@@ -28,7 +28,7 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
   - Decide whether "at least one podcast without transcripts" in the lab doc should become "one per team member," now that every member runs Whisper.
 
 ### Lab 2: Search Your Own Corpus (started Dec 7, 2026)
-- Student doc: [Lab_2_Search_Your_Own_Corpus.md](Labs/Lab_2_Search_Your_Own_Corpus.md). Not yet linked from the calendar.
+- Student doc: [Lab_2_Search_Your_Own_Corpus.md](Labs/Lab_2_Search_Your_Own_Corpus.md). Linked from the calendar (Day 5) and the Quick Links.
 - Same idea as Lab 1 (vector DB + search + RAG website), on a non-podcast source: song lyrics, books, or TV/movie scripts. Teams of 3.
 - Decided Dec 7, 2026:
   - Lab 1 is built together in class; Lab 2 is done entirely outside class. It runs in Weeks 4-5, due Friday of Week 5, overlapping the start of Lab 3 (which is done together in class). Exact timings still to be set.
@@ -36,9 +36,15 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
   - Teams may reuse their Lab 1 code freely.
 - The learning is in what *doesn't* carry over from podcasts: getting the text (some sources need transcribing), chunking that fits the source (verse, paragraph, scene), metadata and filters, and what "jump to the moment" means without timestamps.
 - Copyright matters more here than in Lab 1: lyrics and scripts are copyrighted and student repos are public. The doc steers teams to public-domain or self-transcribed text, keeps the corpus out of git, and asks for short excerpts with attribution on the site.
+- Decided Dec 10, 2026 (doc rewritten to match, awaiting review):
+  - Same phases as Lab 1, but **no Phase 3**: Lab 2 ends with a deployed site loaded once by the backfill. The scheduled pipeline is Lab 1 only.
+  - Three Moodle quizzes: Phase 0, Phase 1, Phase 2. Their source text is in the private `notes` repo (`Deliverables/`). The proposal is part of the Phase 0 quiz.
+  - Copyright rule: don't commit copyrighted text, because the repo is public and connected to Rose-Hulman. Otherwise commit clean text the way Lab 1 commits transcripts. Copyrighted text is gitignored; teammates rebuild it with the committed scripts.
+  - Each teammate owns part of the corpus (like owning a podcast's Whisper run in Lab 1).
+  - Teams need a `CLAUDE.md`, adapted from Lab 1's, in a new repo made with the New Repo guide.
+  - Payment is the same as Lab 1: if the teaching credits don't come through, each team splits its bill, and billing is closed at the end of the quarter.
 - Open questions:
   - Same teams as Lab 1?
-  - Is the proposal checked early (e.g. early Week 4), or only the final result?
   - Should a retrieval eval set (the Phase 0 "misses" list) be required here, as a bridge to Lab 3's evals?
 
 ### Lab 3: CSSE120_AI_TA (draft instructions written Nov 11, 2026; was Lab 2 until Dec 7)
@@ -74,7 +80,7 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
 - Still open: one shared bot vs. one per team; which CSSE120 materials and homeworks to load
 
 ### Chunk and Rank Challenge (started Dec 9, 2026)
-- Student doc: [ChunkAndRankChallenge.md](LargerAssignments/ChunkAndRankChallenge.md) (marked DRAFT). Not yet linked from the calendar.
+- Student doc: [ChunkAndRankChallenge.md](LargerAssignments/ChunkAndRankChallenge.md) (marked DRAFT). Linked from the Quick Links and from Dec 17 and 18 on the calendar (the asynchronous activity, still to be written).
 - Repo: [Chunk-and-Rank-Challenge](https://github.com/CSSE417-AI-Apps/Chunk-and-Rank-Challenge), for the queries, corpus list, submissions, scoring code and a local Flask leaderboard. Its `CLAUDE.md` is the full implementation spec; the code isn't built yet.
 - Builds on Lab 1 Phase 0. Teams' code goes in a `chunk_and_rank_challenge/` folder of their Lab 1 repo (no new repo). Every team searches *Tech Won't Save Us* (about 370 episodes) for the same 5 questions. Each team's humans submit a top 5 per question (the gold standard), and its system submits a top 10 (the run). Runs are scored with NDCG@10 (pytrec_eval) against the other teams' pooled picks: rank points 5 to 1, summed, with the scored team's own picks left out. Team 01 judges too, and its unchanged Lab 1 search is the baseline.
 - It gives every team a shared retrieval eval set, which bears on Lab 2's open question above.
@@ -87,6 +93,9 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
   - Two surprise questions, held back and added after the final runs, to show overfitting. Their text stays out of the public repos until then.
 - The two surprise questions were drafted Dec 9, 2026 in the private `notes` repo (`ChunkAndRankChallenge/`). Never put their text in a public repo before release.
 - Still open: dates (Lab 2 already fills Weeks 4-5 outside class).
+- Planned Dec 10, 2026:
+  - **Presentation day:** each team presents its Chunk and Rank work. On the calendar as a placeholder on Day 18 (Thu Jan 14, Week 5). Add it to the student doc (milestones and maybe deliverables) once the format is set.
+  - **Asynchronous activity for Dec 17 and 18** (no physical class): an extensive lecture Dr. Fisher will write in a separate session. Both days on the calendar say "details coming soon."
 
 ### Later projects
 - TBD

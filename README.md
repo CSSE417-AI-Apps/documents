@@ -2,14 +2,20 @@
 
 ## Quick Links
 
-&emsp;&emsp;📜 [Syllabus](https://moodle.rose-hulman.edu/mod/book/view.php?id=5766744) (on Moodle)<br>
-&emsp;&emsp;<img src="images/claude_spark.svg" width="16" alt="Claude"> [Claude Pro setup](Guides/Claude_Pro_Setup.md)<br>
-&emsp;&emsp;<img src="images/github_mark.svg" width="16" alt="GitHub"> GitHub setup: [join the course org](Guides/GitHub_Org_Setup.md) · [make a new repo](Guides/GitHub_New_Repo.md) · [GitHub MCP](Guides/GitHub_MCP_Setup.md) · [PR workflow](Guides/GitHub_PR_Workflow.md)<br>
-&emsp;&emsp;☁️ Google Cloud credits setup *(coming soon)*<br>
-&emsp;&emsp;🛠️ [Labs](Labs/)<br>
-&emsp;&emsp;🏗️ [Self-selected team project](LargerAssignments/SelfSelectedTeamProject.md)<br>
-&emsp;&emsp;🎤 [Friday lecture](LargerAssignments/FridayLecture.md)<br>
-&emsp;&emsp;🎞️ [Lecture slides](Slides/)
+- 📜 [Syllabus](https://moodle.rose-hulman.edu/mod/book/view.php?id=5766744) (on Moodle)
+- ⚙️ **Setup**
+  - <img src="images/claude_spark.svg" width="16" alt="Claude"> Claude: [Claude Pro setup](Guides/Claude_Pro_Setup.md)
+  - <img src="images/github_mark.svg" width="16" alt="GitHub"> GitHub setup: [join the course org](Guides/GitHub_Org_Setup.md)
+    - Workflow: [make a new repo](Guides/GitHub_New_Repo.md) · [GitHub MCP](Guides/GitHub_MCP_Setup.md) · [PR workflow](Guides/GitHub_PR_Workflow.md)
+- 🛠️ [Labs](Labs/)
+  - [Lab 0: Git Workflow](Labs/Lab_0_Git_Workflow.md)
+  - [Lab 1: Search Podcast Transcripts](Labs/Lab_1_Search_Podcast_Transcripts.md)
+  - [Lab 2: Search Your Own Corpus](Labs/Lab_2_Search_Your_Own_Corpus.md)
+- 🗂️ [Larger assignments](LargerAssignments/)
+  - 🏆 [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md)
+  - 🏗️ [Self-selected team project](LargerAssignments/SelfSelectedTeamProject.md)
+  - 🎤 [Friday lecture](LargerAssignments/FridayLecture.md)
+- 🎞️ [Lecture slides](Slides/)
 
 ## Calendar
 
@@ -28,8 +34,8 @@
 | **Week 3** | | |
 | 9 | Monday<br>Dec 14 | • Install `faster-whisper`, if not done Friday<br>• `s3_transcribe`: run Whisper |
 | 10 | Tuesday<br>Dec 15 | • How embeddings work<br>• Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
-| 11 | Thursday<br>Dec 17 | |
-| | Friday<br>Dec 18 | 🗣️ *No class: a day off for the Exam 1 oral exams (Dec 17 and 18)* |
+| 11 | Thursday<br>Dec 17 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead (details coming soon) |
+| | Friday<br>Dec 18 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead (details coming soon) |
 | 🎄 **Holiday Break** | | *No class Dec 21 – Jan 1. Classes resume Monday Jan 4.* |
 | **Week 4** | | |
 | 12 | Monday<br>Jan 4 | |
@@ -39,7 +45,7 @@
 | **Week 5** | | |
 | 16 | Monday<br>Jan 11 | |
 | 17 | Tuesday<br>Jan 12 | |
-| 18 | Thursday<br>Jan 14 | |
+| 18 | Thursday<br>Jan 14 | • [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) presentations: each team presents its work *(placeholder date)* |
 | 19 | Friday<br>Jan 15 | |
 | **Week 6** | | |
 | | Monday<br>Jan 18 | 🕊️ *No class: Martin Luther King, Jr. Day* |
