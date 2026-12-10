@@ -16,6 +16,16 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
 - They build a website that lets people search the podcasts and ask questions about them (RAG answers).
 - Platform: GCP / Vertex AI / Gemini.
 - The implementation lives in a separate repo; this repo holds only the instructions.
+- Lab doc rewritten Dec 10, 2026: a map of the four phases that links to the slide decks (and reuses their images from `Slides/images/`), with every deliverable gathered at the bottom.
+- Grading (decided Dec 10, 2026): three Moodle quizzes, one per milestone: Phase 0, Phase 1, Phases 2 and 3. Their source text is in the private `notes` repo (`Deliverables/`). Each quiz has team requirements and individual requirements.
+- Whisper (decided Dec 10, 2026): each team member owns at least 1 podcast. Only that person downloads its audio and runs Whisper, then merges the transcripts. Every member also runs `s1` → `s6` on their own computer, because ChromaDB isn't committed.
+- The Chunk and Rank Challenge is decoupled from Lab 1 (Dec 10, 2026). The Lab 1 doc only gives its big picture and a link. The Phase 0 "5 questions + misses" work moved to the challenge.
+- To-do:
+  - Copy the Phases 2 and 3 deliverables into the lab doc after review.
+  - Copy the split Chunk and Rank deliverables into its doc.
+  - Write Phase 3 slides, then check that quiz's Phase 3 items against them.
+  - Change "2+ podcasts" to "3+" in the instructors' team repo's two `CLAUDE.md` files.
+  - Decide whether "at least one podcast without transcripts" in the lab doc should become "one per team member," now that every member runs Whisper.
 
 ### Lab 2: Search Your Own Corpus (started Dec 7, 2026)
 - Student doc: [Lab_2_Search_Your_Own_Corpus.md](Labs/Lab_2_Search_Your_Own_Corpus.md). Not yet linked from the calendar.
@@ -101,4 +111,4 @@ Naming (decided Nov 30, 2026): the guided, canned assignments are **Labs** (`Lab
 
 ## Open decisions
 - Grading breakdown
-- Google Cloud Teaching Credits: applied, waiting on a decision
+- Google Cloud Teaching Credits: applied several times, no answer yet. Decided Dec 10, 2026: until credits come through, one student per team puts a personal credit card on the team's project (Blaze), with a $10 budget and the kill switch at $8. Lab 1 Phase 2 says so under "Who pays."

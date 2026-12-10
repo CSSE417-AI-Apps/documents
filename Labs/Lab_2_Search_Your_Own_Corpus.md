@@ -51,7 +51,7 @@ At least part of your corpus should need real processing to become clean text, s
 
 > [!CAUTION]
 > **Copyright.** Your repo is public, and most lyrics, scripts and recent books are copyrighted.
-> - **Never commit the corpus to your repo.** Keep it in your Google Cloud Storage bucket and add the local data folder to `.gitignore` on day one, as in Lab 1.
+> - **Never commit the corpus to your repo.** Add your local data folder to `.gitignore` on day one. Store the corpus however you choose; we recommend doing it the way you did in Lab 1.
 > - Public-domain text (such as Project Gutenberg) is the safest choice. If you transcribe audio or video, use media that you own or that is freely available.
 > - Your website should show **short excerpts** with a source citation (song, book and chapter, episode), not whole songs, chapters or scripts.
 > - Follow each site's terms of use. Many lyrics and script sites forbid scraping.

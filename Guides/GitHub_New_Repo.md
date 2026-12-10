@@ -108,6 +108,8 @@ To check it worked, look for `protect main` with status **Active** under **Setti
 
 When a PR merges, GitHub squashes all of its commits into **one commit on `main`**, and that commit's message is the PR's title and description. Your `main` history then reads as one clear entry per PR, instead of every "fix typo" and "try again" commit from the branch.
 
+Your `protect main` ruleset already *requires* squash merges into `main`. These settings make **Squash and merge** the only button on a PR and set the commit message it uses.
+
 1. On the repo page: **Settings → General**.
 2. Scroll down to the **Pull Requests** section.
 3. Uncheck **Allow merge commits**.

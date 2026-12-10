@@ -936,7 +936,7 @@ segments on either side of the hit. That's also what you'll send to Gemini in th
 
 ## Your team's assignment
 
-1. Pick **2 to n podcasts**
+1. Pick **3 or more podcasts**
 2. Get **text with timestamps** for **200+ episodes** (some via feed transcripts, some via Whisper)
 3. Write the chunker; open the output and read a few chunks. Pick **2 (or more)** chunk sizes.
 4. Load them into ChromaDB
