@@ -36,7 +36,7 @@ This file lists the Python packages the project needs.
 
 ```text
 faster-whisper==1.2.1
-av==15.1.0
+av==15.1.0 # faster-whisper 1.2.1 currently breaks with av>=16 so use an older version
 ```
 
 ### `check_whisper.py` (in `phase_0_command_line_search/`)
