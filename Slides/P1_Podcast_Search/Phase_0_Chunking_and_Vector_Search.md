@@ -58,7 +58,7 @@ The rest of this deck walks through these boxes from left to right.
 ## The goal
 
 ```
-$ python -m phase_0_command_line_search.s6_search "energy and water use of data centers"
+$ python phase_0_command_line_search/s6_search.py "energy and water use of data centers"
 ```
 
 | | Similarity | Podcast | Episode | Time ▶ |
@@ -95,8 +95,8 @@ We list our podcasts in `podcasts.json`, then turn each feed into a clean `episo
 
 ```
 data/
-  podcasts.json                        1. the podcast list (slug, title, feed URL, enabled)
-  {podcast}/episodes.json              1. one dict per episode
+  podcasts.json                                  1. the podcast list (folder_name, title, feed URL)
+  {folder_name}/episodes.json                    1. one dict per episode
 ```
 
 <!--
@@ -119,9 +119,9 @@ We'll keep adding lines to this data layout as we go through the stages.
 
 ```
 data/
-  {podcast}/episodes.json              1. one dict per episode
-  {podcast}/raw_transcripts/{slug}.vtt 2. the feed's VTT transcript, as published
-  {podcast}/audio/{slug}.mp3           2. only if there's no VTT (or .m4a: the feed's format)
+  {folder_name}/episodes.json                    1. one dict per episode
+  {folder_name}/raw_transcripts/{filename}.vtt   2. the feed's VTT transcript, as published
+  {folder_name}/audio/{filename}.mp3             2. only if there's no VTT (or .m4a: the feed's format)
 ```
 
 <!--
@@ -138,18 +138,18 @@ so only the ~120 newer episodes needed audio downloads.
 
 <img src="../images/phase0_stage3_transcripts.svg" width="760" alt="Phase 0 stages with Transcripts highlighted">
 
-- **Feed transcript?** Convert it: seconds per episode
+- **Feed transcript?** Convert it: about a second per episode
 - **Only audio?** Run **Whisper**, OpenAI's open speech-to-text model, on your own machine
-  - `faster-whisper` with `large-v3-turbo`: about **17× realtime** on a laptop GPU
-  - 430 hours of audio ≈ **26 hours** of computing. Start early; run it overnight.
+  - `faster-whisper` with `large-v3-turbo`: about **12× realtime** on an Apple silicon GPU, about **4.5×** on a CPU
+  - 430 hours of audio ≈ **36 hours** of computing on the GPU. Start early; run it overnight.
 
 ```
-  {podcast}/transcripts/{slug}.json    3. {slug, source, text, segments}
+  {folder_name}/transcripts/{filename}.json      3. {guid, title, source, segments}
 ```
 
 <!--
-Benchmarks on an M4 Pro MacBook: small.en on CPU 5x realtime, large-v3-turbo on CPU 6x,
-large-v3-turbo on the Apple GPU 17x. A 45-minute episode takes under 3 minutes.
+Timed on an M4 Pro MacBook (2 minutes of audio): large-v3-turbo 12.3x realtime on the Apple GPU, 4.5x on the CPU.
+A 45-minute episode takes about 4 minutes on the GPU, about 10 on the CPU.
 Everything after this step takes minutes, which is why it's its own stage.
 -->
 
@@ -168,7 +168,7 @@ Cut each transcript into short pieces, so search can find **the moment**, not ju
 | Best for | specific questions | broad topics, reading in context |
 
 ```
-  {podcast}/chunks/{size}/{slug}.json  4. {id, text, start, end, ...}
+  {folder_name}/chunks/{size}/{filename}.json    4. {id, text, start, end, ...}
 ```
 
 <!--
@@ -222,7 +222,7 @@ only compares direction, which is what an embedding's "meaning" is.
 
 A **mindset** we'll follow all quarter, not just in Phase 0.
 
-- Each stage is its own script: `python -m phase_0_command_line_search.s4_chunk`
+- Each stage is its own script: `python phase_0_command_line_search/s4_chunk.py`
 - Reads the previous stage's folder, writes its own
 - **Skips work that's already done**, so a crash halfway costs nothing
 - `--limit 10`: try it on 10 episodes first · `--force`: redo it anyway
@@ -256,7 +256,7 @@ This is also a natural place to stop lecturing and start building.
 
 | Filename | Description | Output |
 |---|---|---|
-| `data/podcasts.json` | The podcasts we search: slug, title, RSS feed URL, enabled | No output. Written by hand, read by `s1_discover.py` |
+| `data/podcasts.json` | The podcasts we search: folder_name, title, RSS feed URL | No output. Written by hand, read by `s1_discover.py` |
 
 <!--
 The one input you write yourself. Set "enabled": false to skip a podcast without deleting it.
@@ -270,10 +270,10 @@ No shared config module: each phase folder stands alone.
 | Filename | Description | Output |
 |---|---|---|
 | `s1_discover.py` | Saves each RSS feed, then collects podcast and episode details from it | `feed.xml`, `show.json`, `episodes.json` |
-| `s2_download.py` | Downloads the feed's transcript, or the audio if there isn't one | `raw_transcripts/{slug}.vtt` or `audio/{slug}.mp3` |
-| `s3_transcribe.py` | Converts the VTT, or the audio (Whisper), to timed text | `transcripts/{slug}.json` |
+| `s2_download.py` | Downloads the feed's transcript, or the audio if there isn't one | `raw_transcripts/{filename}.vtt` or `audio/{filename}.mp3` |
+| `s3_transcribe.py` | Converts the VTT, or the audio (Whisper), to timed text | `transcripts/{filename}.json` |
 
-All in `data/{podcast}/`.
+All in `data/{folder_name}/`.
 
 <!--
 All six scripts are in phase_0_command_line_search/. s3 is the slow one (Whisper).
@@ -285,12 +285,12 @@ All six scripts are in phase_0_command_line_search/. s3 is the slow one (Whisper
 
 | Filename | Description | Output |
 |---|---|---|
-| `s4_chunk.py` | Groups transcript segments into chunks | `data/{podcast}/chunks/{size}/{slug}.json` |
+| `s4_chunk.py` | Groups transcript segments into chunks | `data/{folder_name}/chunks/{size}/{filename}.json` |
 | `s5_index.py` | Embeds the chunks and stores them in ChromaDB | `data/chromadb/` (collection `chunks_{size}`) |
 | `s6_search.py` | Searches ChromaDB from the command line | Results in the terminal |
 
 <!--
-Run each one from the repo root: python -m phase_0_command_line_search.s6_search
+Run each one from the repo root: python phase_0_command_line_search/s6_search.py
 -->
 
 ---
@@ -367,7 +367,7 @@ This stage is cheap, so it always rewrites show.json and episodes.json.
 
 ## Two ways to get a transcript: overview
 
-<img src="../images/two_ways_to_transcript.svg" width="900" alt="raw_transcripts/{slug}.vtt (convert, seconds) and audio/{slug}.mp3 (Whisper, minutes) both become transcripts/{slug}.json">
+<img src="../images/two_ways_to_transcript.svg" width="900" alt="raw_transcripts/{filename}.vtt (convert, seconds) and audio/{filename}.mp3 (Whisper, minutes) both become transcripts/{filename}.json">
 
 s3 turns both paths into **one** format, so every later stage sees the same JSON.
 
@@ -381,15 +381,17 @@ From s4 on, nothing knows or cares which path an episode took.
 
 ## Two ways to get a transcript: details
 
-**The feed publishes one.** Tech Won't Save Us links a VTT file for 370 of 371 episodes:
+**The feed publishes one.** Tech Won't Save Us links a VTT file for 373 of 374 episodes:
 
 ```
 00:00:07.040 --> 00:00:13.519
 <v SPEAKER_02>But it's part of this narrative of AIs are separate autonomous ...
 ```
 
-**Or run Whisper yourself.** Practical AI before 2025, and Open Circuit:
-`faster-whisper` with `large-v3-turbo` ran about **17× realtime** on a laptop GPU, so a 45-minute episode takes under 3 minutes.
+We keep the times and the words, and drop the `<v SPEAKER_02>` tag.
+
+**Or run Whisper yourself.** Good Hang and The Weekly Show have no transcripts:
+`faster-whisper` with `large-v3-turbo` runs about **12× realtime** on a laptop GPU, so a 45-minute episode takes about 4 minutes.
 
 Check your podcast's RSS feed for `<podcast:transcript type="text/vtt">` before you transcribe anything.
 
@@ -397,73 +399,54 @@ Check your podcast's RSS feed for `<podcast:transcript type="text/vtt">` before 
 Buzzsprout and Transistor hosts publish transcripts; Megaphone and Simplecast feeds didn't.
 We only use VTT. Feeds may also offer SRT (VTT's older cousin), JSON (layout differs by host),
 HTML, or plain text (no timestamps). A team whose podcast only has SRT can add a converter.
-Whisper at 17x realtime is still about a day for 400 hours of audio. Start it early and let it run overnight.
-On a CPU, smaller models (small.en) are a better fit.
+Whisper at 12x realtime is still about a day and a half for 400 hours of audio. Start it early and let it run overnight.
+On a CPU-only laptop (about 4.5x), try one episode with --limit 1 first, to see how long yours takes.
 -->
 
 ---
 
 ## s2_download
 
-`python -m phase_0_command_line_search.s2_download`: for each episode in `episodes.json`:
+`python phase_0_command_line_search/s2_download.py`, for each episode:
 
 | If... | Then |
 |---|---|
-| `transcripts/{slug}.json` already exists | skip it |
-| the episode has a `vtt_url` | save the VTT, as published, to `raw_transcripts/` |
-| otherwise | download the audio to `audio/` (`.mp3`, or `.m4a` from `audio_type`) |
+| `transcripts/{filename}.json` exists | skip it: a teammate made it |
+| it has a `vtt_url` | save the VTT to `raw_transcripts/` |
+| otherwise | save the audio to `audio/` (`.mp3`, `.m4a`) |
 
-- Downloads stream to `{slug}.mp3.part`, renamed only when complete
-- No `audio_url`? Warn, count it, and move on: don't crash
-- So a crash or Ctrl-C never leaves a half file that looks finished
-
-<!--
-Raw transcripts are kept unchanged so stage 3 can re-convert them later (for example,
-with better speaker handling) without downloading again.
-Flags: --audio-only, --transcripts-only, --limit, --force, --podcast.
--->
-
----
-
-## Long runs: keep the computer awake
-
-Downloading the audio and running Whisper take **hours**. If the laptop sleeps, the run stops.
-
-**Mac:** put `caffeinate -i` in front of the command
-
-```bash
-caffeinate -i python phase_0_command_line_search/s2_download.py
-```
-
-- `-i` stops the Mac from going to sleep when idle, only while the command runs. When it finishes, sleep works again.
-- Keep it plugged in, with the lid open.
-
-**Windows:** there's no `caffeinate`. Set **Settings → System → Power → Sleep** to *Never* while plugged in, then set it back when the run ends.
-
-Stopped anyway? Just rerun: every stage skips the work it already finished.
+- Downloads go to a `.part` file, renamed only when complete: after a crash or Ctrl-C, just run it again
+- No VTT and no `audio_url`? Count it and move on: don't crash
 
 <!--
-caffeinate is built into macOS. -i prevents idle sleep; closing the lid can still sleep the Mac.
-To keep a log as well: caffeinate -i python -u phase_0_command_line_search/s2_download.py 2>&1 | tee data/logs/s2_download.log
-(-u makes Python print right away instead of buffering, so the log fills in live.)
-On Windows, PowerToys Awake does the same job as caffeinate if you'd rather not change settings.
+Files are named {filename}.vtt and {filename}.mp3 (or the extension from audio_type).
+Options: a podcast's folder_name (only that podcast), --limit N (N downloads in total, newest first,
+taking turns between podcasts), --force (download again).
+The transcript check comes first because transcripts are committed but audio isn't:
+checking only for the audio would download a teammate's whole podcast again for nothing.
+Raw transcripts are kept unchanged so stage 3 can convert them again later without downloading again.
 -->
 
 ---
 
 ## s3_transcribe
 
-`python -m phase_0_command_line_search.s3_transcribe` → `transcripts/{slug}.json`
+`python phase_0_command_line_search/s3_transcribe.py` → `transcripts/{filename}.json`
 
-**From a feed VTT** (seconds): parse the cues, keep the speaker names, split long cues into sentences (≤ 300 characters)
+- **VTT** (about a second): parse the cues, drop `<v ...>` tags, one segment per cue
+- **Audio** (minutes): Whisper (next slides)
 
-**From audio** (minutes): run Whisper, `faster-whisper` with `large-v3-turbo` (next two slides)
+| Add | To run |
+|---|---|
+| `story-at-rose` | only the podcast you own |
+| `--limit 1` | one new transcript: test your speed |
 
-Ctrl-C finishes the current episode, then stops. Rerun to continue.
+Ctrl-C any time: rerun to continue.
 
 <!--
-For the long run: nohup caffeinate -i python -u phase_0_command_line_search/s3_transcribe.py --whisper-only > data/logs/s3_whisper_log.txt &
-Whisper doesn't identify speakers, so speaker is null for those transcripts.
+Ctrl-C loses only the episode in progress, never leaves a half-written transcript (it's written to a .part file, then renamed).
+Episodes that already have a transcript are skipped, so a rerun only does what's left.
+Each Whisper episode prints its speed, e.g. "45 min of audio in 3.9 min (11.6x realtime)".
 -->
 
 ---
@@ -484,13 +467,33 @@ The **same models** come in several packages: `openai-whisper` (the original, Py
 **We picked `faster-whisper` + `large-v3-turbo`:** close to the best accuracy, at a speed a laptop can handle.
 
 <!--
-Benchmarks on an M4 Pro MacBook: small.en on CPU 5x realtime, large-v3-turbo on CPU 6x,
-large-v3-turbo on the Apple GPU 17x. A 45-minute episode takes under 3 minutes on the GPU.
+Timed on an M4 Pro MacBook (2 minutes of audio): large-v3-turbo 12.3x realtime on the Apple GPU, 4.5x on the CPU.
+small was 16.6x on the GPU, only a little faster and less accurate, so turbo is worth it.
 Our team's 211 episodes without VTT are roughly 240+ hours of audio:
-about 14 hours at 17x, about 40 hours at 6x. On a CPU-only laptop, test with --limit first,
-and consider a smaller model or fewer episodes.
-Pick the device for the machine: "mps" on Apple silicon (experimental in ctranslate2),
-"cuda" with compute_type="float16" on an NVIDIA GPU, otherwise "cpu".
+about 20 hours at 12x, about 53 hours at 4.5x. On a CPU-only laptop, test with --limit 1 first,
+and consider fewer episodes.
+-->
+
+---
+
+## Whisper: load the model
+
+```python
+compute_type = "int8" if device == "cpu" else "float16"
+model = WhisperModel("large-v3-turbo", device=device, compute_type=compute_type)
+```
+
+| Laptop | `device` | `compute_type` |
+|---|---|---|
+| Apple silicon Mac | `"mps"` (the Apple GPU) | `"float16"` |
+| Windows, Intel Mac | `"cpu"` | `"int8"` |
+
+- GPUs are fast with **16-bit floats**. On a CPU, float16 is converted to slow float32, so we use **8-bit integers**: much faster, nearly the same text.
+
+<!--
+The first load downloads the model (1.6 GB). @functools.cache loads it once per run, not once per episode.
+The Apple GPU backend (mps) is experimental in ctranslate2, which is why it prints a warning.
+check_whisper.py falls back to the CPU if mps fails.
 -->
 
 ---
@@ -498,83 +501,122 @@ Pick the device for the machine: "mps" on Apple silicon (experimental in ctransl
 ## Whisper: the call
 
 ```python
-model = WhisperModel("large-v3-turbo", device=device, compute_type=compute_type)
 segments, info = model.transcribe(audio_path,
-                                  language="en",                     # skip language detection
-                                  vad_filter=True,                   # skip silence and music: fewer made-up lines
-                                  beam_size=5,                       # try 5 candidate texts at each step, keep the best
-                                  condition_on_previous_text=False)  # avoid the same line repeated forever
-spoken = [{"start": round(s.start, 2), "end": round(s.end, 2),
-           "speaker": None, "text": s.text.strip()}
+                                  language="en",
+                                  beam_size=5,
+                                  vad_filter=True,
+                                  condition_on_previous_text=False)
+result = [{"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip()}
           for s in segments if s.text.strip()]
 ```
 
+- `transcribe()` returns a **generator**: nothing happens until the list comprehension loops over it, so that's where the minutes go
 - Times are rounded to **2 decimals**, the text is **stripped**, and **empty segments are dropped**
-- `speaker` is `None`: Whisper doesn't know who is talking
 - The transcript's `source` is `"faster-whisper large-v3-turbo"`, so you can tell later which transcripts came from Whisper
 
+The four options are on the next slide.
+
 <!--
-transcribe() returns a generator: the real work happens in the list comprehension, one segment at a time.
-VAD = voice activity detection. Without it, Whisper tends to invent text during music and silence.
-condition_on_previous_text=True (the default) feeds the last text back in as a prompt;
-when Whisper makes a mistake, it can then repeat the same line for minutes.
+info has the audio's duration (info.duration), which s3 uses to print the realtime speed.
+-->
+
+---
+
+## Whisper: the four options
+
+| Option | Default → ours | Why |
+|---|---|---|
+| `language` | guess → `"en"` | A wrong guess ruins the **whole episode** |
+| `beam_size` | `5` → `5` | Already the default: written so you see it |
+| `vad_filter` | `False` → `True` | Skip silence and music: **fewer made-up lines** |
+| `condition_on_previous_text` | `True` → `False` | One mistake can't **repeat** for minutes |
+
+The last two fight the same problem: Whisper sometimes **makes things up**.
+
+<!--
+language: the default (None) guesses from the first 30 seconds. Every show is English, and a guess
+made during a music intro can pick the wrong language for the whole episode.
+beam_size: 1 is greedy decoding: faster, a little less accurate (two slides on).
+vad_filter also makes it faster: Whisper skips the parts with no speech.
+Defaults are from faster-whisper 1.2.1's WhisperModel.transcribe(). Check them yourself:
+help(WhisperModel.transcribe), or ask Claude to read the installed source.
+Skipping language detection also saves a little time on every episode.
+In the original openai-whisper Python API the default is greedy decoding; its command line uses beam size 5.
+-->
+
+---
+
+## How Whisper makes things up
+
+Whisper is a language model for speech: it always writes the **most likely text**, even when nobody is talking.
+
+**Silence and music → invented lines.** Whisper learned from huge amounts of captioned web audio, so in a quiet stretch it may "hear" a line like *"Thanks for watching!"*
+→ `vad_filter=True`: a small separate model (Silero **VAD**, voice activity detection) finds the speech first, and Whisper only hears those parts.
+
+**One mistake feeds the next → a loop.** Whisper works in 30-second windows. With `condition_on_previous_text=True`, each window is given the previous window's text as a hint. A bad line can be copied into the next window, then the next...
+→ `False`: each window starts fresh. The cost: names may be spelled less consistently from window to window.
+
+<!--
+After VAD, faster-whisper maps the times back onto the original audio, so the timestamps still match the mp3.
+VAD is why onnxruntime is installed: Silero VAD runs on ONNX Runtime.
+faster-whisper also has its own safety nets: if a window's text compresses too well (compression_ratio_threshold=2.4,
+a sign of repetition) or the model is unsure (log_prob_threshold=-1), it tries that window again at a higher temperature.
+-->
+
+---
+
+## Beam search: 5 guesses at once
+
+Whisper writes the text one **token** (a word or a piece of one) at a time.
+
+- **Greedy** (`beam_size=1`): take the single most likely next token, every time. Fast, but an early wrong turn can't be undone.
+- **Beam search** (`beam_size=5`): keep the **5 best partial texts**, extend each one, keep the best 5 again... At the end, pick the best **whole** text.
+
+```
+The audio says: "it's hard to recognize speech"
+
+greedy:  "it's hard to wreck"  → "...wreck a nice"     → "...wreck a nice beach"    stuck with "wreck"
+beam 5:  "...recognize" and "...wreck" both stay alive → "it's hard to recognize speech" scores best overall
+```
+
+Wider beams are slower and only a little more accurate. 5 is the usual choice.
+
+<!--
+The example is the classic speech-recognition joke ("wreck a nice beach"), made up to show the idea, not real Whisper output.
+An experiment a team could try: time one episode with beam_size=1 and with 5, and compare the transcripts.
 -->
 
 ---
 
 ## What a transcript looks like
 
-Both paths produce the same shape: text **and timed segments**.
+Both paths produce the same shape: **timed segments** of what was said.
 
 ```json
 {
-  "slug": "2025-was-the-year-of-agents-what-s-coming-in-2026",
-  "source": "feed_vtt",
+  "guid": "Buzzsprout-12640803",
+  "title": "ChatGPT Is Not Intelligent w/ Emily M. Bender",
+  "source": "vtt",
   "segments": [
-    {"start": 0, "end": 0, "speaker": "Episode info", "text": "Podcast episode title: 2025 Was the Year of ..."},
-    {"start": 0, "end": 0, "speaker": "Episode info", "text": "Podcast episode description: Chris and Daniel ..."},
-    {"start": 149.74, "end": 161.03, "speaker": "Daniel", "text": "I'm already a year ahead, I guess. ..."},
-    {"start": 161.04, "end": 161.84, "speaker": "Chris",  "text": "I'm okay with that."}
+    {"start": 5.12, "end": 6.799, "text": "Like that doesn't mean anything."},
+    {"start": 7.04, "end": 13.519, "text": "But it's part of this narrative of AIs are ..."},
+    {"start": 13.599, "end": 15.839, "text": "And so we have to nurture them and raise them right."}
   ]
 }
 ```
 
-About **450 segments** per episode, about **100 characters** each.
+- `title` is only there so a person opening the file can tell which episode it is
+- **No speakers.** Tech Won't Save Us only says `SPEAKER_02`, and Whisper gives none, so every transcript has the same shape
+- About **470 segments** per VTT episode (about 120 characters each). Whisper makes shorter ones: about 960 (75 characters).
+
 Keep the timestamps. Every later stage depends on them.
 
 <!--
-Practical AI's feed names its speakers (Daniel, Chris, and "Sponsor" for ad reads).
-Tech Won't Save Us uses SPEAKER_00, SPEAKER_01. Whisper gives no speakers at all (speaker: null).
+The file is tech-wont-save-us/transcripts/1ea9774160a0e83b.json. A Whisper transcript looks the same,
+with "source": "faster-whisper large-v3-turbo" and times rounded to 2 decimals.
+If your podcast's VTT names its speakers, keeping them is a team decision: then the Whisper transcripts won't have them.
 If your podcast publishes transcripts without timestamps, you can still search,
 but you can't jump the player to the right moment. That's a real tradeoff for your team.
--->
-
----
-
-## The header: the title and description, "read out" at 0:00
-
-Search finds what was **said**. But people also search for a **title** ("Psalm 3", "Ed Zitron"),
-and a description summarizes the whole episode in a few sentences.
-
-So `s3` starts every transcript with **header lines**:
-
-- `Podcast episode title: ...` then `Podcast episode description: ...` (long descriptions: more lines of ≤300 characters)
-- `start = end = 0` and speaker **`Episode info`**: as if someone read them out very quickly
-- The **labels** tell the embedding model what each part is
-
-Every later stage just treats them as transcript: chunked, embedded, searched, shown, sent to Gemini.
-**Nothing special anywhere else.**
-
-<!--
-Rerunning s3 refreshes the header of every existing transcript from episodes.json (seconds, no Whisper),
-so a changed description shows up; then rerun s4 and s5 with --force.
-Measured with MiniLM, 1000-character chunks, all ~1,500 episodes (2026-11-25):
-  "Psalm 3 A Deposed King": not in the top 5 without a header -> #3 with it
-  "Psalm 3: A Deposed King's Desperate Plea" (full title) -> #1;  "Psalm 5: David Pleads His Case" -> #1 (0.737)
-  "Episode titled Psalm 5" -> #5, behind the Psalm 1-2, 3 and 4 headers: a small model barely tells
-  "Psalm 3" from "Psalm 5". Numbers and exact names are what keyword (hybrid) search is good at.
-  "Ed Zitron" -> three headers that name him, top 3.
-The pages show header lines without a timestamp.
 -->
 
 ---
@@ -644,9 +686,37 @@ Shorter chunks get cut mid-thought more often, so they get a bit more overlap.
 
 ---
 
+## The header: the title and description, "read out" at 0:00
+
+Search finds what was **said**. But people also search for a **title** ("Psalm 3", "Ed Zitron"),
+and a description summarizes the whole episode in a few sentences.
+
+So **s4** starts every episode with **header lines**, from `episodes.json`, before it chunks:
+
+- `Podcast episode title: ...` then `Podcast episode description: ...` (long descriptions: more lines of ≤300 characters)
+- `start = end = 0`: as if someone read them out very quickly
+- The **labels** tell the embedding model what each part is
+
+The transcript files don't change: they hold only what was said.
+Every later stage just treats the header as transcript: chunked, embedded, searched, shown, sent to Gemini.
+
+<!--
+Why s4 and not s3: if a description is edited in the feed, no committed transcript changes.
+Rerun s1 (new episodes.json), then s4 and s5 with --force.
+Measured with MiniLM, 1000-character chunks, all ~1,500 episodes (2026-11-25):
+  "Psalm 3 A Deposed King": not in the top 5 without a header -> #3 with it
+  "Psalm 3: A Deposed King's Desperate Plea" (full title) -> #1;  "Psalm 5: David Pleads His Case" -> #1 (0.737)
+  "Episode titled Psalm 5" -> #5, behind the Psalm 1-2, 3 and 4 headers: a small model barely tells
+  "Psalm 3" from "Psalm 5". Numbers and exact names are what keyword (hybrid) search is good at.
+  "Ed Zitron" -> three headers that name him, top 3.
+The pages show header lines without a timestamp.
+-->
+
+---
+
 ## s4_chunk
 
-`python -m phase_0_command_line_search.s4_chunk --size 1000` → `chunks/1000/{slug}.json`
+`python phase_0_command_line_search/s4_chunk.py --size 1000` → `chunks/1000/{filename}.json`
 
 ```python
 def chunk_segments(segments, size, overlap):
@@ -672,9 +742,9 @@ Because it's so fast, try several sizes and compare them with real searches.
 
 ```json
 {
-  "id": "tech-wont-save-us/chatgpt-is-not-intelligent-w-emily-m-bender/037",
+  "id": "tech-wont-save-us/1ea9774160a0e83b/037",
   "podcast": "tech-wont-save-us",
-  "slug": "chatgpt-is-not-intelligent-w-emily-m-bender",
+  "filename": "1ea9774160a0e83b",
   "text": "And so then when we're looking at these kind of chatbots and ...",
   "start": 1704.72,
   "end": 1745.36,
@@ -688,14 +758,14 @@ Because it's so fast, try several sizes and compare them with real searches.
 
 <!--
 Stable IDs matter: the indexer checks "is this ID already in the database?" to skip finished episodes.
-The podcast name is in the ID because two shows could have an episode with the same slug.
+The podcast name is in the ID because a guid is only promised to be unique within one feed, so two shows could share a filename.
 -->
 
 ---
 
 ## s5_index
 
-`python -m phase_0_command_line_search.s5_index --size 1000` → collection `chunks_1000` in `data/chromadb/`
+`python phase_0_command_line_search/s5_index.py --size 1000` → collection `chunks_1000` in `data/chromadb/`
 
 For each episode's chunks file:
 
@@ -746,7 +816,7 @@ collection = client.get_or_create_collection(
 collection.add(
     ids=[c["id"] for c in chunks],
     documents=[c["text"] for c in chunks],      # Chroma embeds these
-    metadatas=[{"podcast": c["podcast"], "slug": c["slug"],
+    metadatas=[{"podcast": c["podcast"], "filename": c["filename"],
                 "start": c["start"], "end": c["end"],
                 "title": ep["title"], "audio_url": ep["audio_url"]}
                for c in chunks],
@@ -775,13 +845,13 @@ Chroma metadata values must be simple: strings, numbers, booleans. No lists or d
 
 ## s6_search.py
 
-`python -m phase_0_command_line_search.s6_search "energy and water use of data centers"`
+`python phase_0_command_line_search/s6_search.py "energy and water use of data centers"`
 
 | Option | Meaning |
 |---|---|
 | `-k 5` | how many results |
 | `--podcast practical-ai` | search one podcast |
-| `--slug ...` | search inside one episode |
+| `--filename ...` | search inside one episode |
 | `--size 500` | which chunk-size collection |
 | `--no-distinct` | allow several chunks from the same episode |
 | (no query) | interactive: keep asking questions |

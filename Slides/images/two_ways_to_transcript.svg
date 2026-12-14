@@ -16,13 +16,13 @@
   <rect x="40" y="60" width="400" height="150" rx="18" fill="#FDE7DF" stroke="#E8572A" stroke-width="5"/>
   <text x="240" y="108" font-size="30" font-weight="700" fill="#1F2937" text-anchor="middle">The feed has a transcript</text>
   <text x="240" y="152" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">raw_transcripts/</text>
-  <text x="240" y="184" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">{slug}.vtt</text>
+  <text x="240" y="184" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">{filename}.vtt</text>
 
   <!-- bottom: audio only -->
   <rect x="40" y="290" width="400" height="150" rx="18" fill="#E1EDFB" stroke="#4A90E2" stroke-width="5"/>
   <text x="240" y="338" font-size="30" font-weight="700" fill="#1F2937" text-anchor="middle">Audio only</text>
   <text x="240" y="382" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">audio/</text>
-  <text x="240" y="414" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">{slug}.mp3</text>
+  <text x="240" y="414" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">{filename}.mp3</text>
 
   <!-- arrows converge on one format -->
   <path d="M440,135 C600,135 620,230 752,230" fill="none" stroke="#9CA3AF" stroke-width="8" marker-end="url(#head)"/>
@@ -36,6 +36,6 @@
   <rect x="770" y="160" width="390" height="180" rx="18" fill="#FCF1CF" stroke="#E0A800" stroke-width="5"/>
   <text x="965" y="210" font-size="30" font-weight="700" fill="#1F2937" text-anchor="middle">JSON transcript</text>
   <text x="965" y="254" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">transcripts/</text>
-  <text x="965" y="286" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">{slug}.json</text>
+  <text x="965" y="286" font-size="24" fill="#1F2937" text-anchor="middle" font-family="Menlo, Consolas, monospace">{filename}.json</text>
   <text x="965" y="320" font-size="20" fill="#6B7280" text-anchor="middle" font-family="Menlo, Consolas, monospace">{start, end, speaker, text}</text>
 </svg>

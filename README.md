@@ -7,6 +7,7 @@
   - <img src="images/claude_spark.svg" width="16" alt="Claude"> Claude: [Claude Pro setup](Guides/Claude_Pro_Setup.md)
   - <img src="images/github_mark.svg" width="16" alt="GitHub"> GitHub setup: [join the course org](Guides/GitHub_Org_Setup.md)
     - Workflow: [make a new repo](Guides/GitHub_New_Repo.md) · [GitHub MCP](Guides/GitHub_MCP_Setup.md) · [PR workflow](Guides/GitHub_PR_Workflow.md)
+  - 🎙️ Whisper: [Whisper setup](Guides/Whisper_Setup.md)
 - 🛠️ [Labs](Labs/)
   - [Lab 0: Git Workflow](Labs/Lab_0_Git_Workflow.md)
   - [Lab 1: Search Podcast Transcripts](Labs/Lab_1_Search_Podcast_Transcripts.md)
@@ -32,7 +33,7 @@
 | 7 | Thursday<br>Dec 10 | • PR Practice: review and merge the `s1_discover` PR<br>• Whisper: model options, and the settings we use |
 | 8 | Friday<br>Dec 11 | • `s2_download`: get each episode's VTT or audio<br>• Long runs: keep the computer awake (`caffeinate -i`)<br>• Install `faster-whisper` (here or Monday) |
 | **Week 3** | | |
-| 9 | Monday<br>Dec 14 | • Install `faster-whisper`, if not done Friday<br>• `s3_transcribe`: run Whisper |
+| 9 | Monday<br>Dec 14 | • Install Whisper and check it works: [Whisper setup guide](Guides/Whisper_Setup.md)<br>• `s3_transcribe`: run Whisper |
 | 10 | Tuesday<br>Dec 15 | • How embeddings work<br>• Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
 | 11 | Thursday<br>Dec 17 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead (details coming soon) |
 | | Friday<br>Dec 18 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead (details coming soon) |
