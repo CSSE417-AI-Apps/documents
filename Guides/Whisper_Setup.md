@@ -84,6 +84,7 @@ def whisper_devices():
         # The Apple silicon GPU is experimentally supported, but device="auto" never picks it, so ask for mps by name
         devices.append(("mps", "float16"))
     devices.append(("cpu", "int8"))
+    print("My devices:", devices)
     return devices
 
 
@@ -91,7 +92,12 @@ def transcribe(device, compute_type):
     """Load Whisper on device and return the text it hears in hello_world.wav."""
     print(f"Loading Whisper {MODEL} on {device} ({compute_type}) ...")
     model = WhisperModel(MODEL, device=device, compute_type=compute_type)
-    segments, _ = model.transcribe(AUDIO, language="en")
+    segments, _ = model.transcribe(
+        AUDIO,
+        language="en",                     # every show is English; skips language detection
+        vad_filter=True,                   # skip silence and music: faster, fewer invented lines
+        condition_on_previous_text=False,  # stops one mistake from repeating for minutes
+    )
     return " ".join(s.text.strip() for s in segments)  # Whisper does its work here, inside main()'s try
 
 
@@ -101,16 +107,24 @@ if __name__ == "__main__":
 
 ### `hello_world.wav` (in `phase_0_command_line_search/`)
 
-Download [**hello_world.wav**](https://github.com/CSSE417-AI-Apps/documents/raw/main/Guides/files/hello_world.wav) and move it next to `check_whisper.py`. **Don't play it.** Whisper will tell you what it says.
+Download [**hello_world.wav**](https://github.com/CSSE417-AI-Apps/documents/raw/main/Guides/files/hello_world.wav) and save it in `phase_0_command_line_search/`, next to `check_whisper.py`. **Don't play it.** Whisper will tell you what it says.
+
+Your browser may suggest a longer name like `Guides_files_hello_world`. Change it to just `hello_world` (it's still a `.wav`):
+
+<img src="images/save_as_hello_world_wav.png" width="600" alt="Save As dialog suggesting Guides_files_hello_world, with the Guides_files_ part highlighted to delete">
+
+In VS Code, the folder should now look like this:
+
+<img src="images/vscode_phase_0_with_hello_world_wav.png" width="230" alt="VS Code Explorer showing phase_0_command_line_search with check_whisper.py and hello_world.wav, and requirements.txt in the repo root">
 
 Last, check that `.gitignore` has a `.venv/` line. Add it if it's missing.
 
 ## 3. Run it: it fails
 
-Open `check_whisper.py` and click **Run** (▶, top right of the editor). It fails, because Whisper isn't installed yet:
+Open `check_whisper.py` and click **Run** (▶, top right of the editor). It fails, because Whisper isn't installed yet. (`ctranslate2` is the engine Whisper runs on. It installs with Whisper.)
 
 ```text
-ModuleNotFoundError: No module named 'faster_whisper'
+ModuleNotFoundError: No module named 'ctranslate2'
 ```
 
 ## 4. Make a `.venv`
@@ -143,6 +157,7 @@ Click **Run** (▶) again. The first run downloads the model (1.6 GB), so it tak
 
 ```text
 (.venv) you@laptop your-repo % .../.venv/bin/python .../phase_0_command_line_search/check_whisper.py
+My devices: [('mps', 'float16'), ('cpu', 'int8')]
 Loading Whisper large-v3-turbo on mps (float16) ...
 [...] [ctranslate2] [...] [warning] The Apple Metal (MPS) backend is experimental.
 Whisper heard: ...

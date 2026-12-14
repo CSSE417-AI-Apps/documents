@@ -506,13 +506,13 @@ segments, info = model.transcribe(audio_path,
                                   beam_size=5,
                                   vad_filter=True,
                                   condition_on_previous_text=False)
-result = [{"start": round(s.start, 2), "end": round(s.end, 2), "text": s.text.strip()}
+result = [{"start": round(s.start), "end": round(s.end), "text": s.text.strip()}
           for s in segments if s.text.strip()]
 ```
 
 - `transcribe()` returns a **generator**: nothing happens until the list comprehension loops over it, so that's where the minutes go
-- Times are rounded to **2 decimals**, the text is **stripped**, and **empty segments are dropped**
-- The transcript's `source` is `"faster-whisper large-v3-turbo"`, so you can tell later which transcripts came from Whisper
+- Times are rounded to **whole seconds** (the player jumps to a whole second anyway), the text is **stripped**, and **empty segments are dropped**
+- The transcript's `source` is `"Whisper"` (or `"VTT"`), so you can tell later which transcripts came from Whisper
 
 The four options are on the next slide.
 
@@ -596,11 +596,11 @@ Both paths produce the same shape: **timed segments** of what was said.
 {
   "guid": "Buzzsprout-12640803",
   "title": "ChatGPT Is Not Intelligent w/ Emily M. Bender",
-  "source": "vtt",
+  "source": "VTT",
   "segments": [
-    {"start": 5.12, "end": 6.799, "text": "Like that doesn't mean anything."},
-    {"start": 7.04, "end": 13.519, "text": "But it's part of this narrative of AIs are ..."},
-    {"start": 13.599, "end": 15.839, "text": "And so we have to nurture them and raise them right."}
+    {"start": 5, "end": 7, "text": "Like that doesn't mean anything."},
+    {"start": 7, "end": 14, "text": "But it's part of this narrative of AIs are ..."},
+    {"start": 14, "end": 16, "text": "And so we have to nurture them and raise them right."}
   ]
 }
 ```
@@ -613,7 +613,7 @@ Keep the timestamps. Every later stage depends on them.
 
 <!--
 The file is tech-wont-save-us/transcripts/1ea9774160a0e83b.json. A Whisper transcript looks the same,
-with "source": "faster-whisper large-v3-turbo" and times rounded to 2 decimals.
+with "source": "Whisper". Both round times to whole seconds: the VTT said 5.12 --> 6.799.
 If your podcast's VTT names its speakers, keeping them is a team decision: then the Whisper transcripts won't have them.
 If your podcast publishes transcripts without timestamps, you can still search,
 but you can't jump the player to the right moment. That's a real tradeoff for your team.
