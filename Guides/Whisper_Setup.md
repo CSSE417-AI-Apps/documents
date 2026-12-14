@@ -48,6 +48,7 @@ import os
 import platform
 import sys
 
+import ctranslate2  # the engine faster-whisper runs on; installed with it
 from faster_whisper import WhisperModel
 
 MODEL = "large-v3-turbo"
@@ -55,20 +56,35 @@ AUDIO = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hello_world.wa
 
 
 def main():
-    """Transcribe hello_world.wav on the GPU if it works with no setup, else on the CPU."""
+    """Transcribe hello_world.wav on the best device that works on this laptop."""
     if not os.path.exists(AUDIO):
         sys.exit(f"Can't find {AUDIO}\nPut hello_world.wav in the same folder as this script.")
 
-    if platform.system() == "Darwin" and platform.machine() == "arm64":  # GPU built in (mps)
+    for device, compute_type in whisper_devices():
         try:
-            text = transcribe("mps", "float16")  # GPUs are fast with 16-bit floats
+            print("Whisper heard:", transcribe(device, compute_type))
+            return
         except Exception as error:
-            print(f"The GPU didn't work ({error}). Trying the CPU instead.")
-            text = transcribe("cpu", "int8")
-    else:
-        # The CPU works everywhere. An NVIDIA GPU ("cuda") needs CUDA 12 installed first.
-        text = transcribe("cpu", "int8")  # CPUs are fast with 8-bit integers
-    print("Whisper heard:", text)
+            print(f"Whisper didn't work on {device} ({error}).")
+    sys.exit("Whisper didn't work on any device.")
+
+
+def whisper_devices():
+    """Return the (device, compute_type) pairs to try, best first.
+
+    An NVIDIA GPU (cuda) is fastest, but it also needs the CUDA 12 libraries installed. The count
+    below only sees the GPU, so if those libraries are missing, cuda fails and main() moves on.
+    Apple silicon Macs have a built-in GPU (mps). GPUs are fast with 16-bit floats.
+    The CPU works everywhere and is fast with 8-bit integers, so it is always the last choice.
+    """
+    devices = []
+    if ctranslate2.get_cuda_device_count() > 0:
+        devices.append(("cuda", "float16"))
+    if platform.system() == "Darwin" and platform.machine() == "arm64":
+        # The Apple silicon GPU is experimentally supported, but device="auto" never picks it, so ask for mps by name
+        devices.append(("mps", "float16"))
+    devices.append(("cpu", "int8"))
+    return devices
 
 
 def transcribe(device, compute_type):
@@ -132,13 +148,21 @@ Loading Whisper large-v3-turbo on mps (float16) ...
 Whisper heard: ...
 ```
 
-On Windows and Intel Macs it says `cpu (int8)`, with no warning. Now you know what `hello_world.wav` says.
+On Windows and Intel Macs it says `cpu (int8)`, with no warning, or `cuda (float16)` if you set up an [NVIDIA GPU](#optional-use-an-nvidia-gpu). Now you know what `hello_world.wav` says.
 
 ## 6. Commit, then one PR
 
 1. **Everyone:** in GitHub Desktop, commit the new files on your branch: `Add Whisper setup check`. If anything inside `.venv/` is listed, fix `.gitignore` first.
 2. **One teammate:** publish the branch and open a PR ([PR workflow](GitHub_PR_Workflow.md#3-push-and-open-a-pr)). The others review it.
 3. **Everyone else, after it merges:** switch to `main`, **Fetch origin**, **Pull origin**, then delete your branch (**Branch → Delete**). Your `.venv` stays.
+
+## Optional: use an NVIDIA GPU
+
+Whisper runs much faster on an NVIDIA GPU. That helps later, when you transcribe whole podcast episodes.
+
+1. Run `nvidia-smi` in a terminal. If it says *not recognized*, you don't have an NVIDIA GPU. Stay on the CPU.
+2. If it shows a table, install NVIDIA's **cuBLAS for CUDA 12** and **cuDNN 9 for CUDA 12**. They must be CUDA **12**, not 13. See [faster-whisper's GPU notes](https://github.com/SYSTRAN/faster-whisper#gpu) for ways to install them.
+3. Run `check_whisper.py` again. It should say `cuda (float16)`. If a library is missing, it prints `Whisper didn't work on cuda (...)` and uses the CPU instead.
 
 ---
 
