@@ -73,7 +73,7 @@ Reviewing is a real job, not a rubber stamp. **Your approval is your name on the
    For each comment, give the file and line. Don't post anything.
    ```
 
-3. To run the code, check out the branch in GitHub Desktop (**Current Branch** → pick it) and try it.
+3. To run the code, click **Fetch origin** in GitHub Desktop, then check out the branch (**Current Branch** → pick it) and try it.
 4. Decide which of Claude's comments you agree with. Rewrite them in your own words and add your own. Claude misses things and sometimes flags problems that aren't real.
 5. On github.com, click a line in **Files changed** to comment on it. When you're done, click **Review changes** and choose:
    - **Request changes** if something needs fixing before merge
