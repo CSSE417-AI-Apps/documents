@@ -35,7 +35,7 @@
 | **Week 3** | | |
 | 9 | Monday<br>Dec 14 | • Install Whisper and check it works: [Whisper setup guide](Guides/Whisper_Setup.md)<br>• `s3_transcribe`: run Whisper |
 | 10 | Tuesday<br>Dec 15 | • How embeddings work<br>• Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
-| 11 | Thursday<br>Dec 17 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead (details coming soon) |
+| 11 | Thursday<br>Dec 17 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead<br>• 🎥 [Chunk and Embed lecture video](https://rose-hulman.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=b99997d9-11bb-4e52-b120-b5220129f56c)<br>• 🎞️ [Chunk and Embed slides](https://docs.google.com/presentation/d/11RCdqMg1BcFX2RiS_Bcpv1varokYkpuy_jZbxyg2WWw/edit?usp=sharing) |
 | | Friday<br>Dec 18 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead (details coming soon) |
 | 🎄 **Holiday Break** | | *No class Dec 21 – Jan 1. Classes resume Monday Jan 4.* |
 | **Week 4** | | |
