@@ -68,7 +68,7 @@ You can update your run as often as you like until the final deadline. The leade
 
 [*Tech Won't Save Us*](https://techwontsave.us/) is a weekly interview show, hosted by Paris Marx, that takes a critical look at the tech industry, AI included.
 
-- The official list of episodes is [`corpus/episodes.json`](https://github.com/CSSE417-AI-Apps/Chunk-and-Rank-Challenge/blob/main/corpus/episodes.json): about 370 episodes and 340 hours of audio. It holds every episode published up to **one week before the gold-standard deadline**, minus a few duplicates (re-releases and short previews of full episodes, listed in `corpus/excluded.json`). Until that cutoff we may add new episodes to it, so pull the challenge repo now and then. After the cutoff, the list is frozen. It's in the same format as your Lab 1 `episodes.json`.
+- The official list of episodes is [`corpus/episodes.json`](https://github.com/CSSE417-AI-Apps/Chunk-and-Rank-Challenge/blob/main/corpus/episodes.json): about 370 episodes and 340 hours of audio. It holds every episode published through **Jan 1, 2027**, minus a few duplicates (re-releases and short previews of full episodes, listed in `corpus/excluded.json`). Until that cutoff we may add new episodes to it, so pull the challenge repo now and then. After the cutoff, the list is frozen. It's in the same format as your Lab 1 `episodes.json`.
 - Episodes are identified by their **guid**, the id from the podcast's RSS feed, such as `Buzzsprout-3471391`. Your Lab 1 `episodes.json` already has it. Two formats appear in this feed (`Buzzsprout-…` and long hex ids like `0a804580-…`). Treat them as plain strings.
 - **Get the text with your Lab 1 pipeline.** If *Tech Won't Save Us* isn't one of your Lab 1 podcasts, add it to `data/podcasts.json` (folder name `tech-wont-save-us`, feed `https://rss.buzzsprout.com/1004689.rss`) and run s1–s3. The feed publishes a VTT transcript for all but one episode, so this takes minutes, not hours. The one exception needs Whisper (about an hour of audio), or you can skip it.
 - **Index exactly the corpus.** The feed keeps adding episodes after the cutoff, so filter your episodes to the guids in `corpus/episodes.json`.
@@ -98,7 +98,7 @@ The questions are long and personal on purpose, because that's how people really
 
 After the final run deadline, we'll add **two new questions** that nobody has seen to `queries.json` (`query6` and `query7`). Your final system answers them **unchanged**: the same code, at the commit your `about.json` links to. Then your team judges them like the others. The leaderboard shows your mean on the five public questions and, separately, on the two surprise questions. If a system only works for the five, it will show.
 
-## Part 1: The gold standard (humans only)
+## Part 1: The gold standard (humans decide)
 
 ### What to submit
 
@@ -126,7 +126,7 @@ GoldStandard/Team<NN>/gs_query5.json
 ### How to judge
 
 1. **Picture the person asking.** For each question, write down what a great answer episode would give them.
-2. **Find candidates.** Use any search tool: your Lab 1 search with several phrasings, `grep` on the transcripts, the titles and descriptions in `corpus/episodes.json` (the leaderboard's Corpus page searches them for you), or the show's website. Make a shortlist of about 10 per question.
+2. **Find candidates.** Use any tools you like, AI included: your Lab 1 search with several phrasings, `grep` on the transcripts, the titles and descriptions in `corpus/episodes.json` (the leaderboard's Corpus page searches them for you), or the show's website. Make a shortlist of about 10 per question.
 3. **Read or listen.** For each candidate, read the transcript around the matching moments, or listen to those minutes. Titles mislead in both directions: a perfect discussion can hide in an episode whose title is about something else.
 4. **Rank on your own, then together.** Each teammate ranks their top 5, then the team meets and agrees on one order. The disagreements are the interesting part: talk them through.
 
@@ -134,7 +134,7 @@ What makes an episode relevant? Send the asker to the episode that answers their
 
 ### Rules for judging
 
-- **Humans decide.** Tools may *find* candidates. Don't ask an AI to pick, rank or summarize episodes for you ("which episodes best answer…"). The point of a gold standard is human judgment.
+- **Humans decide.** Use any tools you like, AI included, to find, summarize and compare candidates. But the final 5 and their order must be your team's own choice, not an AI's ranking copied in. The point of a gold standard is human judgment.
 - Read or listen to the relevant part of every episode you pick.
 - **Don't look at other teams' gold standards until yours is merged.** A consensus is only as good as its judges are independent.
 
@@ -366,7 +366,7 @@ Five questions is a tiny test set, and it's easy to tune a system to these five 
 Grading happens in Moodle. Each of you completes the Chunk and Rank Challenge quiz on Moodle, which records your grade. Complete it when **all** of these are true:
 
 1. Your team's gold standard (all 5 files) is merged into the challenge repo.
-2. You personally judged at least two of the questions: you read or listened to the candidate episodes and helped choose your team's top 5. No AI picked, ranked or summarized episodes for your gold standard.
+2. You personally judged at least two of the questions: you read or listened to the candidate episodes and helped choose your team's top 5. AI tools may have helped along the way, but the final picks and their order were your team's own human choice.
 3. Your team's final run (all 5 files and `about.json`) is merged into the challenge repo. Your code produced it, with no hand edits, and `about.json` links to that commit in your Lab 1 repo.
 4. Your team's runs and gold standards for the two surprise questions are merged, and the runs came from your final code, unchanged.
 5. Your team's `chunk_and_rank_challenge/README.md` has an **experiment log**: your baseline and every change you tried, each with its mean NDCG@10 and per-question scores from `score.py`. It includes at least one idea that didn't help, and a short explanation of why your final system works.
