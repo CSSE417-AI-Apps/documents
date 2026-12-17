@@ -39,7 +39,7 @@
 | | Friday<br>Dec 18 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead (details coming soon) |
 | 🎄 **Holiday Break** | | *No class Dec 21 – Jan 1. Classes resume Monday Jan 4.* |
 | **Week 4** | | |
-| 12 | Monday<br>Jan 4 | |
+| 12 | Monday<br>Jan 4 | • [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md): judge your gold-standard question<br>• 📋 [Day 12 instructions](DailyInstructions/Day12_GoldStandardAssignment.md) |
 | 13 | Tuesday<br>Jan 5 | |
 | 14 | Thursday<br>Jan 7 | • 🎞️ [Data: Laptop vs Cloud slides](Slides/P1_Podcast_Search/Data_Laptop_vs_Cloud.md) |
 | 15 | Friday<br>Jan 8 | |

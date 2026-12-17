@@ -21,6 +21,7 @@ This repo holds **student-facing course documents only**, all in Markdown render
 - `Guides/`: setup guides (GCP credits, tools)
 - `Labs/`: smaller guided labs, `Lab_N_Title.md` (`Lab_1_Search_Podcast_Transcripts.md`, ...)
 - `LargerAssignments/`: the self-selected team project (25%) and the Friday lecture (5%)
+- `DailyInstructions/`: one day's in-class or async activity, `DayNN_Title.md` (`Day12_GoldStandardAssignment.md`), including code for students to copy and paste
 - `Slides/`: Marp-flavored lecture decks. See `Slides/CLAUDE.md` for the format rules.
 - `.claude/skills/`: project skills (`calendar-edit` for any change to the calendar)
 

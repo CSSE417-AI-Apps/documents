@@ -37,7 +37,7 @@ Then make your system better: chunking, embedding models, keyword and hybrid sea
 
   That layout is a starting point. Rename, change or add scripts as you need (a BM25 index, a reranker), and follow Lab 1's rules for what to commit.
 - **Repo for your submissions:** the shared [Chunk-and-Rank-Challenge](https://github.com/CSSE417-AI-Apps/Chunk-and-Rank-Challenge) repo. Your team owns two folders in it: `GoldStandard/Team<NN>/` and `RunSubmission/Team<NN>/`.
-- Every change, in both repos, goes through [the PR workflow](../Guides/GitHub_PR_Workflow.md), with your teammates' approval.
+- Every change, in both repos, goes through [the PR workflow](../Guides/GitHub_PR_Workflow.md). Your Lab 1 repo still needs your teammates' approval. The challenge repo doesn't need any: once its automatic check passes, you squash and merge your own PR.
 
 ## Learning objectives
 
@@ -57,7 +57,7 @@ See the [course calendar](../README.md#calendar) for the due dates.
 |---|---|
 | 1. Gold standard | Your team's 5 gold-standard files |
 | 2. First run | Any run at all. Your Lab 1 search, unchanged, is fine: it proves your pipeline works end to end. |
-| 3. Final run | Your best run, and its `about.json` |
+| 3. Final run | Your best run |
 | 4. Surprise questions | After the final run deadline: your runs and gold standards for [two new questions](#two-surprise-questions) |
 
 You can update your run as often as you like until the final deadline. The leaderboard always uses what's merged on `main`.
@@ -68,7 +68,7 @@ You can update your run as often as you like until the final deadline. The leade
 
 [*Tech Won't Save Us*](https://techwontsave.us/) is a weekly interview show, hosted by Paris Marx, that takes a critical look at the tech industry, AI included.
 
-- The official list of episodes is [`corpus/episodes.json`](https://github.com/CSSE417-AI-Apps/Chunk-and-Rank-Challenge/blob/main/corpus/episodes.json): about 370 episodes and 340 hours of audio. It holds every episode published through **Jan 1, 2027**, minus a few duplicates (re-releases and short previews of full episodes, listed in `corpus/excluded.json`). Until that cutoff we may add new episodes to it, so pull the challenge repo now and then. After the cutoff, the list is frozen. It's in the same format as your Lab 1 `episodes.json`.
+- The official list of episodes is [`corpus/episodes.json`](https://github.com/CSSE417-AI-Apps/Chunk-and-Rank-Challenge/blob/main/corpus/episodes.json): about 370 episodes and 340 hours of audio. It holds every episode published through **Dec 17, 2026**, minus a few duplicates (re-releases and short previews of full episodes, listed in `corpus/excluded.json`). The list is frozen: no new episodes will be added. It's in the same format as your Lab 1 `episodes.json`.
 - Episodes are identified by their **guid**, the id from the podcast's RSS feed, such as `Buzzsprout-3471391`. Your Lab 1 `episodes.json` already has it. Two formats appear in this feed (`Buzzsprout-…` and long hex ids like `0a804580-…`). Treat them as plain strings.
 - **Get the text with your Lab 1 pipeline.** If *Tech Won't Save Us* isn't one of your Lab 1 podcasts, add it to `data/podcasts.json` (folder name `tech-wont-save-us`, feed `https://rss.buzzsprout.com/1004689.rss`) and run s1–s3. The feed publishes a VTT transcript for all but one episode, so this takes minutes, not hours. The one exception needs Whisper (about an hour of audio), or you can skip it.
 - **Index exactly the corpus.** The feed keeps adding episodes after the cutoff, so filter your episodes to the guids in `corpus/episodes.json`.
@@ -96,7 +96,7 @@ The questions are long and personal on purpose, because that's how people really
 
 ### Two surprise questions
 
-After the final run deadline, we'll add **two new questions** that nobody has seen to `queries.json` (`query6` and `query7`). Your final system answers them **unchanged**: the same code, at the commit your `about.json` links to. Then your team judges them like the others. The leaderboard shows your mean on the five public questions and, separately, on the two surprise questions. If a system only works for the five, it will show.
+After the final run deadline, we'll add **two new questions** that nobody has seen to `queries.json` (`query6` and `query7`). Your final system answers them **unchanged**: the same code that made your final run. Then your team judges them like the others. The leaderboard shows your mean on the five public questions and, separately, on the two surprise questions. If a system only works for the five, it will show.
 
 ## Part 1: The gold standard (humans decide)
 
@@ -121,20 +121,20 @@ GoldStandard/Team<NN>/gs_query5.json
 ]
 ```
 
-(Those are fake guids.) Exactly 5, all different, all from the corpus. **No comma after the last guid**: JSON doesn't allow one. You may add a `notes.md` with a line per pick explaining why you chose it and where in the episode the answer is. The scorer doesn't read it, but it helps your team agree.
+(Those are fake guids.) Exactly 5, all different, all from the corpus. **No comma after the last guid**: JSON doesn't allow one.
 
 ### How to judge
 
 1. **Picture the person asking.** For each question, write down what a great answer episode would give them.
 2. **Find candidates.** Use any tools you like, AI included: your Lab 1 search with several phrasings, `grep` on the transcripts, the titles and descriptions in `corpus/episodes.json` (the leaderboard's Corpus page searches them for you), or the show's website. Make a shortlist of about 10 per question.
 3. **Read or listen.** For each candidate, read the transcript around the matching moments, or listen to those minutes. Titles mislead in both directions: a perfect discussion can hide in an episode whose title is about something else.
-4. **Rank on your own, then together.** Each teammate ranks their top 5, then the team meets and agrees on one order. The disagreements are the interesting part: talk them through.
+4. **Rank your top 5.** Each question has one judge on your team, assigned on [Day 12](../DailyInstructions/Day12_GoldStandardAssignment.md). Talk your picks over with your teammates if you like, but the final 5 and their order are the judge's call.
 
 What makes an episode relevant? Send the asker to the episode that answers their question best. One that spends real time on it beats one with a passing mention, but the whole episode doesn't have to be about it. Judge whether it **addresses the question**, not whether you agree with the guests.
 
 ### Rules for judging
 
-- **Humans decide.** Use any tools you like, AI included, to find, summarize and compare candidates. But the final 5 and their order must be your team's own choice, not an AI's ranking copied in. The point of a gold standard is human judgment.
+- **Humans decide.** Use any tools you like, AI included, to find, summarize and compare candidates. But the final 5 and their order must be your own choice, not an AI's ranking copied in. The point of a gold standard is human judgment.
 - Read or listen to the relevant part of every episode you pick.
 - **Don't look at other teams' gold standards until yours is merged.** A consensus is only as good as its judges are independent.
 
@@ -142,26 +142,13 @@ What makes an episode relevant? Send the asker to the episode that answers their
 
 ### What to submit
 
-For each question, your system's **10 best episodes, best first**, plus an `about.json`:
+For each question, your system's **10 best episodes, best first**:
 
 ```text
 RunSubmission/Team<NN>/run_query1.json      10 guids, best first
 ...
 RunSubmission/Team<NN>/run_query5.json
-RunSubmission/Team<NN>/about.json
 ```
-
-```json
-{
-  "team_name": "Night Owls",
-  "method": "Sentence chunks of ~800 characters; e5-base embeddings; best chunk per episode",
-  "code": "https://github.com/CSSE417-AI-Apps/W2627-Search-Podcast-Transcripts-Team-05/tree/3f2c1ab/chunk_and_rank_challenge"
-}
-```
-
-- `method`: one line, shown on the leaderboard so the class can see what worked.
-- `code`: a link to your `chunk_and_rank_challenge/` folder at the commit that produced the run.
-- `team_name`: optional.
 
 Your code should write the run files itself. Roughly:
 
@@ -303,10 +290,9 @@ Submissions are pull requests to the challenge repo. The loop is the usual one f
 4. Run `python validate.py --team <NN>` and fix every error.
 5. Commit, push, and **Create Pull Request**. Fill in the checklist in the PR description.
 6. GitHub checks your files automatically. A red ✗ means the check failed: click **Details** to see why.
-7. A teammate reviews and approves. Your team owns your folders, so the approval has to come from someone on your team.
-8. **Squash and merge.**
+7. **No approval is needed** in this repo. Once the check passes, **squash and merge** your own PR. A teammate's review is still welcome, especially on a run.
 
-Only your own team's folders are yours to change. A PR that touches anything else needs an instructor's approval.
+Only your own team's two folders are yours to change.
 
 ## Ideas to try
 
@@ -366,11 +352,11 @@ Five questions is a tiny test set, and it's easy to tune a system to these five 
 Grading happens in Moodle. Each of you completes the Chunk and Rank Challenge quiz on Moodle, which records your grade. Complete it when **all** of these are true:
 
 1. Your team's gold standard (all 5 files) is merged into the challenge repo.
-2. You personally judged at least two of the questions: you read or listened to the candidate episodes and helped choose your team's top 5. AI tools may have helped along the way, but the final picks and their order were your team's own human choice.
-3. Your team's final run (all 5 files and `about.json`) is merged into the challenge repo. Your code produced it, with no hand edits, and `about.json` links to that commit in your Lab 1 repo.
+2. You personally judged the question(s) assigned to you on [Day 12](../DailyInstructions/Day12_GoldStandardAssignment.md): you read or listened to the candidate episodes and chose the top 5. AI tools may have helped along the way, but the final picks and their order were your own human choice.
+3. Your team's final run (all 5 files) is merged into the challenge repo. Your code produced it, with no hand edits.
 4. Your team's runs and gold standards for the two surprise questions are merged, and the runs came from your final code, unchanged.
 5. Your team's `chunk_and_rank_challenge/README.md` has an **experiment log**: your baseline and every change you tried, each with its mean NDCG@10 and per-question scores from `score.py`. It includes at least one idea that didn't help, and a short explanation of why your final system works.
-6. You personally made at least one PR that your teammates approved and that was merged (in either repo), and you reviewed at least one teammate's PR that was merged.
+6. You personally made at least one merged PR in your Lab 1 repo that your teammates approved, and you reviewed at least one teammate's PR that was merged.
 
 The leaderboard is for fun: compete hard, and share what works.
 
