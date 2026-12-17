@@ -352,7 +352,7 @@ Five questions is a tiny test set, and it's easy to tune a system to these five 
 Grading happens in Moodle. Each of you completes the Chunk and Rank Challenge quiz on Moodle, which records your grade. Complete it when **all** of these are true:
 
 1. Your team's gold standard (all 5 files) is merged into the challenge repo.
-2. You personally judged the question(s) assigned to you on [Day 12](../DailyInstructions/Day12_GoldStandardAssignment.md): you read or listened to the candidate episodes and chose the top 5. AI tools may have helped along the way, but the final picks and their order were your own human choice.
+2. You personally judged at least one of the questions (assigned on [Day 12](../DailyInstructions/Day12_GoldStandardAssignment.md)): you read or listened to the candidate episodes and chose its top 5. AI tools may have helped along the way, but the final picks and their order were your own human choice.
 3. Your team's final run (all 5 files) is merged into the challenge repo. Your code produced it, with no hand edits.
 4. Your team's runs and gold standards for the two surprise questions are merged, and the runs came from your final code, unchanged.
 5. Your team's `chunk_and_rank_challenge/README.md` has an **experiment log**: your baseline and every change you tried, each with its mean NDCG@10 and per-question scores from `score.py`. It includes at least one idea that didn't help, and a short explanation of why your final system works.

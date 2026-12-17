@@ -4,6 +4,8 @@ Today you're a **judge** in the [Chunk and Rank Challenge](../LargerAssignments/
 
 Every team's picks are pooled into the gold standard that scores every team's search system. Your picks set the target the class aims at, so take care with them.
 
+**Due:** Monday, Jan 4 (the first day back from break).
+
 **You submit:** one file for your question, merged into the [Chunk-and-Rank-Challenge](https://github.com/CSSE417-AI-Apps/Chunk-and-Rank-Challenge) repo:
 
 ```text
