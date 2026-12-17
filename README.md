@@ -36,41 +36,41 @@
 | 9 | Monday<br>Dec 14 | • Install Whisper and check it works: [Whisper setup guide](Guides/Whisper_Setup.md)<br>• `s3_transcribe`: run Whisper |
 | 10 | Tuesday<br>Dec 15 | • How embeddings work<br>• Chunking and vector search<br>• 🎞️ [Chunking and vector search slides](Slides/P1_Podcast_Search/Phase_0_Chunking_and_Vector_Search.md) |
 | 11 | Thursday<br>Dec 17 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead<br>• 🎥 [Chunk and Embed lecture video](https://rose-hulman.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=b99997d9-11bb-4e52-b120-b5220129f56c)<br>• 🎞️ [Chunk and Embed slides](https://docs.google.com/presentation/d/11RCdqMg1BcFX2RiS_Bcpv1varokYkpuy_jZbxyg2WWw/edit?usp=sharing) |
-| | Friday<br>Dec 18 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead<br>• 📋 [Day 12 instructions: judge your gold-standard question](DailyInstructions/Day12_GoldStandardAssignment.md)<br>• 🎥 [Create your personal Gold Standard answers](https://rose-hulman.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=7b071a93-01e3-47d9-bbbb-b523011d047e) |
+| 12 | Friday<br>Dec 18 | 🗣️ **No physical class, don't come:** there will be an asynchronous learning activity for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) instead<br>• 📋 [Day 12 instructions: judge your gold-standard question](DailyInstructions/Day12_GoldStandardAssignment.md)<br>• 🎥 [Create your personal Gold Standard answers](https://rose-hulman.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=7b071a93-01e3-47d9-bbbb-b523011d047e) |
 | 🎄 **Holiday Break** | | *No class Dec 21 – Jan 1. Classes resume Monday Jan 4.* |
 | **Week 4** | | |
-| 12 | Monday<br>Jan 4 | • ⏰ **Due:** your personal Gold Standard answers for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) ([Day 12 instructions](DailyInstructions/Day12_GoldStandardAssignment.md)) |
-| 13 | Tuesday<br>Jan 5 | |
-| 14 | Thursday<br>Jan 7 | • 🎞️ [Data: Laptop vs Cloud slides](Slides/P1_Podcast_Search/Data_Laptop_vs_Cloud.md) |
-| 15 | Friday<br>Jan 8 | |
+| 13 | Monday<br>Jan 4 | • ⏰ **Due:** your personal Gold Standard answers for the [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) ([Day 12 instructions](DailyInstructions/Day12_GoldStandardAssignment.md)) |
+| 14 | Tuesday<br>Jan 5 | |
+| 15 | Thursday<br>Jan 7 | • 🎞️ [Data: Laptop vs Cloud slides](Slides/P1_Podcast_Search/Data_Laptop_vs_Cloud.md) |
+| 16 | Friday<br>Jan 8 | |
 | **Week 5** | | |
-| 16 | Monday<br>Jan 11 | |
-| 17 | Tuesday<br>Jan 12 | |
-| 18 | Thursday<br>Jan 14 | • [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) presentations: each team presents its work *(placeholder date)* |
-| 19 | Friday<br>Jan 15 | |
+| 17 | Monday<br>Jan 11 | |
+| 18 | Tuesday<br>Jan 12 | |
+| 19 | Thursday<br>Jan 14 | • [Chunk and Rank Challenge](LargerAssignments/ChunkAndRankChallenge.md) presentations: each team presents its work *(placeholder date)* |
+| 20 | Friday<br>Jan 15 | |
 | **Week 6** | | |
 | | Monday<br>Jan 18 | 🕊️ *No class: Martin Luther King, Jr. Day* |
-| 20 | Tuesday<br>Jan 19 | |
-| 21 | Thursday<br>Jan 21 | |
-| 22 | Friday<br>Jan 22 | |
+| 21 | Tuesday<br>Jan 19 | |
+| 22 | Thursday<br>Jan 21 | |
+| 23 | Friday<br>Jan 22 | |
 | **Week 7** | | |
-| 23 | Monday<br>Jan 25 | |
-| 24 | Tuesday<br>Jan 26 | |
-| 25 | Thursday<br>Jan 28 | |
-| 26 | Friday<br>Jan 29 | |
+| 24 | Monday<br>Jan 25 | |
+| 25 | Tuesday<br>Jan 26 | |
+| 26 | Thursday<br>Jan 28 | |
+| 27 | Friday<br>Jan 29 | |
 | **Week 8** | | |
-| 27 | Monday<br>Feb 1 | |
-| 28 | Tuesday<br>Feb 2 | |
-| 29 | Thursday<br>Feb 4 | |
-| 30 | Friday<br>Feb 5<br>*Last day to drop (W)* | |
+| 28 | Monday<br>Feb 1 | |
+| 29 | Tuesday<br>Feb 2 | |
+| 30 | Thursday<br>Feb 4 | |
+| 31 | Friday<br>Feb 5<br>*Last day to drop (W)* | |
 | **Week 9** | | |
-| 31 | Monday<br>Feb 8 | |
-| 32 | Tuesday<br>Feb 9 | |
-| 33 | Thursday<br>Feb 11 | |
-| 34 | Friday<br>Feb 12 | |
+| 32 | Monday<br>Feb 8 | |
+| 33 | Tuesday<br>Feb 9 | |
+| 34 | Thursday<br>Feb 11 | |
+| 35 | Friday<br>Feb 12 | |
 | **Week 10** | | |
-| 35 | Monday<br>Feb 15 | |
-| 36 | Tuesday<br>Feb 16 | |
-| 37 | Thursday<br>Feb 18 | |
-| 38 | Friday<br>Feb 19 | |
+| 36 | Monday<br>Feb 15 | |
+| 37 | Tuesday<br>Feb 16 | |
+| 38 | Thursday<br>Feb 18 | |
+| 39 | Friday<br>Feb 19 | |
 | 🎓 **Finals Week** | Feb 22–25 | *Final exam period* |
